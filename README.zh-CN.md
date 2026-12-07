@@ -4,6 +4,10 @@
 
 FormMaking 是基于 Vue 3 和 TypeScript 的可视化表单设计器。你可以拖拽字段、设置属性和交互，生成表单 Schema，再将它交给渲染器在业务页面中展示、填写和提交。
 
+**[在线体验](https://gavinzhulei.github.io/vue-form-making)**
+
+[![FormMaking 设计器演示：拖拽字段、编辑属性、预览填写并提交表单](./docs/assets/designer-zh.gif)](https://gavinzhulei.github.io/vue-form-making)
+
 项目采用 pnpm monorepo 管理。字段、容器、属性编辑器、事件动作和样式都支持扩展，你可以使用内置字段，也可以接入自己的 Vue 业务控件。
 
 支持以下 UI 库：
