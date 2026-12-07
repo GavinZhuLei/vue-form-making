@@ -1,0 +1,8 @@
+{
+  "data": {
+    "items": [
+      { "name": "张三", "department": "产品部" },
+      { "name": "李四", "department": "研发部" }
+    ]
+  }
+}

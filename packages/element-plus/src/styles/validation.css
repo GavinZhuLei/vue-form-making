@@ -1,0 +1,13 @@
+/* 复用原生 FormItem 的错误边框，不引入原生表单布局或校验。 */
+.fm-element-invalid:not(.is-disabled).el-input > .el-input__wrapper,
+.fm-element-invalid:not(.is-disabled).el-textarea > .el-textarea__inner,
+.fm-element-invalid:not(.is-disabled).el-input-number
+  > .el-input:not(.is-disabled)
+  > .el-input__wrapper,
+.fm-element-invalid.el-select > .el-select__wrapper:not(.is-disabled),
+.fm-element-invalid.el-cascader:not(.is-disabled)
+  > .el-input:not(.is-disabled)
+  > .el-input__wrapper,
+.fm-element-invalid.el-range-editor:not(.is-disabled) {
+  box-shadow: 0 0 0 1px var(--el-color-danger) inset;
+}

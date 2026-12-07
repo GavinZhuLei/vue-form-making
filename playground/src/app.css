@@ -1,0 +1,4 @@
+/* 只编译示例自身的工具类；SDK 样式由组件自动加载。 */
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@reference '@form-making/ui/tailwind.css';
+@source './**/*.{vue,ts}';

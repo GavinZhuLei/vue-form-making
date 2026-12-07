@@ -1,0 +1,60 @@
+{
+  "name": "@form-making/element-plus",
+  "version": "1.0.0-beta.1",
+  "description": "Element Plus 字段定义、控件与设计器配置。",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "form-making-source": "./src/index.ts",
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "tsx ../../scripts/prepare-package.ts element-plus && vite build && vue-tsc -p tsconfig.build.json && tsx ../../scripts/build-types.ts element-plus",
+    "dev": "vite build --watch",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@form-making/core": "4.0.0-beta.1",
+    "@form-making/renderer": "4.0.0-beta.1",
+    "@form-making/ui": "1.0.0-beta.1",
+    "element-plus": "2.14.8",
+    "lucide-vue-next": "^1.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.7",
+    "vite": "^5.4.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.3.11"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "exports": {
+      ".": {
+        "types": "./dist/types/index.d.ts",
+        "import": "./dist/index.js",
+        "require": "./dist/index.cjs"
+      }
+    }
+  }
+}

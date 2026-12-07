@@ -1,0 +1,10 @@
+@import 'element-plus/theme-chalk/dark/css-vars.css';
+
+/* 保留官方暗色变量，将原生控件的配色方案限制在 Element Plus 内容区。 */
+html.dark {
+  color-scheme: revert;
+}
+
+html.dark .playground-element-plus {
+  color-scheme: dark;
+}

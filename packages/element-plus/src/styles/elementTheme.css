@@ -1,0 +1,24 @@
+/* 仅适配带主题标记的控件与浮层，不覆盖宿主其他 Element Plus 实例。 */
+.fm-element-theme .el-button--primary:not(.is-plain):not(.is-text):not(.is-link) {
+  --el-button-text-color: var(--primary-foreground);
+  --el-button-hover-text-color: var(--primary-foreground);
+  --el-button-active-text-color: var(--primary-foreground);
+}
+
+/* 原生日期面板在本层声明区间变量，需要在面板内接入主色层级。 */
+.fm-element-theme .el-date-picker,
+.fm-element-theme .el-date-range-picker {
+  --el-datepicker-inrange-bg-color: var(--el-color-primary-light-9);
+  --el-datepicker-inrange-hover-bg-color: var(--el-color-primary-light-8);
+}
+
+/* 选项高亮单独接入主色，不改动面板底色和通用填充变量。 */
+.fm-element-theme .el-select-dropdown__item.is-hovering:not(.is-disabled) {
+  background-color: var(--el-color-primary-light-9);
+}
+.fm-element-theme .el-cascader-panel {
+  --el-cascader-node-background-hover: var(--el-color-primary-light-9);
+}
+.fm-element-theme .el-tree {
+  --el-tree-node-hover-bg-color: var(--el-color-primary-light-9);
+}

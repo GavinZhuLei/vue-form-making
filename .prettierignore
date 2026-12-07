@@ -1,0 +1,7 @@
+**/dist/**
+**/node_modules/**
+**/*.tsbuildinfo
+pnpm-lock.yaml
+
+# README 保留手工排版，中英文使用相同规则。
+**/README*.md
