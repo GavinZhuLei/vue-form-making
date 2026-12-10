@@ -3,23 +3,18 @@ name: 部署 Playground
 on:
   push:
     branches: [v4]
+  workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -31,6 +26,21 @@ jobs:
       - run: pnpm --filter playground build --mode github-pages --base=/vue-form-making/
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages
           path: playground/dist
+
+  # 独立 job 在上传完成后部署，避免同一 job 立即查询时产物尚不可见。
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v5
         id: deployment
+        with:
+          artifact_name: github-pages
