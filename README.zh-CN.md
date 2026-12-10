@@ -1,9 +1,11 @@
 <h1 align="center">
-  <img src="./docs/assets/logo.svg" alt="" width="64" height="48" align="absmiddle" />
+  <img src="./docs/assets/readme-logo.svg" alt="" width="48" height="42" align="absmiddle" />
   FormMaking
 </h1>
 
-简体中文 | [English](./README.md)
+<p align="center">
+  简体中文 | <a href="./README.md">English</a>
+</p>
 
 FormMaking 是基于 Vue 3 和 TypeScript 的可视化表单设计器。你可以拖拽字段、设置属性和交互，生成表单 Schema，再将它交给渲染器在业务页面中展示、填写和提交。
 

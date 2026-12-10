@@ -1,9 +1,11 @@
 <h1 align="center">
-  <img src="./docs/assets/logo.svg" alt="" width="64" height="48" align="absmiddle" />
+  <img src="./docs/assets/readme-logo.svg" alt="" width="48" height="42" align="absmiddle" />
   FormMaking
 </h1>
 
-[简体中文](./README.zh-CN.md) | English
+<p align="center">
+  <a href="./README.zh-CN.md">简体中文</a> | English
+</p>
 
 FormMaking is a visual form designer for Vue 3 and TypeScript. Drag fields onto the canvas, configure properties and interactions, and generate a form Schema. Pass it to the renderer to display the form, collect values, and submit data in your application.
 

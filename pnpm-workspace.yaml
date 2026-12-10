@@ -12,3 +12,8 @@ overrides:
   '@form-making/ui': '1.0.0-beta.2'
   '@form-making/renderer': '4.0.0-beta.2'
   '@form-making/designer': '4.0.0-beta.2'
+minimumReleaseAgeExclude:
+  - '@form-making/core'
+  - '@form-making/ui'
+  - '@form-making/renderer'
+  - '@form-making/designer'
