@@ -20,21 +20,26 @@ const emit = defineEmits<{
   'cell-click': [node: FieldNode, event: MouseEvent]
   'cell-contextmenu': [node: FieldNode, event: MouseEvent]
 }>()
+
 const presentation = computed(() => cellProps(props.node))
 const styles = computed(() => ({
   ...styleSheetInlineStyles(resolveFieldStyles(props.node.styles)),
   verticalAlign: presentation.value.verticalAlign ?? 'top',
 }))
+
 function ownsEvent(event: Event) {
   return (
     (event.target as Element).closest('table') === (event.currentTarget as Element).closest('table')
   )
 }
+
 function preventParentDrag(event: Event) {
   if (props.designing && ownsEvent(event)) event.stopPropagation()
 }
+
 function hover(event: PointerEvent) {
   if (!props.designing) return
+
   const target = event.target as Element
   const cell = event.currentTarget as Element
   const field = target.closest('[data-node-id]')
@@ -47,23 +52,31 @@ function hover(event: PointerEvent) {
     if (!cell.hasAttribute('data-table-hovered')) cell.setAttribute('data-table-hovered', 'true')
   } else cell.removeAttribute('data-table-hovered')
 }
+
 function leave(event: PointerEvent) {
   const cell = event.currentTarget as Element
+
   cell.removeAttribute('data-table-hovered')
 }
+
 function click(event: MouseEvent) {
   if (!props.designing || !ownsEvent(event)) return
+
   const target = event.target as Element
   if (target !== event.currentTarget && !target.matches('.fm-table-cell-content')) return
+
   event.stopPropagation()
   emit('cell-click', props.node, event)
 }
+
 function contextmenu(event: MouseEvent) {
   if (!props.designing || !ownsEvent(event)) return
+
   const cell = event.currentTarget as Element
   const field = (event.target as Element).closest('[data-node-id]')
   // 子字段的控件、标签和工具栏均属于字段自身，不触发宿主单元格菜单。
   if (field && cell.contains(field) && field.getAttribute('data-node-id') !== props.node.id) return
+
   event.preventDefault()
   event.stopPropagation()
   emit('cell-contextmenu', props.node, event)

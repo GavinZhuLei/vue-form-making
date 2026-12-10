@@ -44,15 +44,18 @@ function isNonSingleMode({ field }: PanelConfigContext): boolean {
  */
 export const selectField = defineField<SelectFieldProps>({
   type: 'select',
+
   validateValue: (value, field) =>
     value === null ||
     (field.props?.mode === 'multiple' || field.props?.mode === 'tags'
       ? isOptionValueArray(value)
       : isOptionValue(value)),
+
   valueType: (field) =>
     field.props?.mode === 'multiple' || field.props?.mode === 'tags'
       ? 'object'
       : optionValueType(field.props?.options),
+
   title: t('title'),
   icon: { kind: 'component', component: ChevronsUpDown },
   component: SelectControl,
@@ -100,6 +103,7 @@ export const selectField = defineField<SelectFieldProps>({
       clearable: {
         label: t('props.clearable'),
         disabled: isNonSingleMode,
+
         normalize: (context) => (isNonSingleMode(context) ? true : context.value),
       },
       maxCount: {

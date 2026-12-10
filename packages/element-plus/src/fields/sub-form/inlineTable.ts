@@ -14,6 +14,7 @@ export function inlineColumnWidth(node: FieldNode): string | number | undefined 
 /** 列头复用字段的左右内边距，上下内边距固定为零，保持与 footer 等高。 */
 export function inlineColumnHeaderStyles(node: FieldNode) {
   const styles = resolveFieldStyles(node.styles)
+
   return {
     padding: styles.padding,
     ...(styles.paddingLeft !== undefined ? { paddingLeft: styles.paddingLeft } : {}),
@@ -27,5 +28,6 @@ export function inlineColumnHeaderStyles(node: FieldNode) {
 export function inlineActionsWidth(props: import('./types').InlineSubFormProps) {
   const count = Number(props.allowCopy) + Number(props.allowDelete) + (props.allowSort ? 2 : 0)
   const buttonWidth = { xs: 24, sm: 28, md: 32, lg: 36 }[props.size ?? 'md']
+
   return 24 + count * buttonWidth + Math.max(count - 1, 0) * 4
 }

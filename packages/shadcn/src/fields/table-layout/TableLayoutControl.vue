@@ -42,8 +42,10 @@ const emit = defineEmits<{
   'cell-click': [node: FieldNode, event: MouseEvent]
   'cell-contextmenu': [node: FieldNode, event: MouseEvent]
 }>()
+
 const context = inject<FieldContainerContext>(FIELD_CONTAINER_CONTEXT_KEY)!
 const attrs = useAttrs()
+
 const importantSuffix = /\s*!\s*important\s*$/i
 
 function cssValue(value: string): string {
@@ -52,6 +54,7 @@ function cssValue(value: string): string {
 
 function canWrapWidth(value: string): boolean {
   const width = cssValue(value)
+
   return /^(?:[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[a-z]+|%)$|(?:calc|min|max|clamp)\()/i.test(width)
 }
 
@@ -61,6 +64,7 @@ function usesWidthVariable(value: string): boolean {
 
 function boundWidth(value: string, bound: 'min' | 'max'): string {
   const priority = importantSuffix.test(value) ? ' !important' : ''
+
   return `${bound}(100%, ${cssValue(value)})${priority}`
 }
 
@@ -69,21 +73,26 @@ function layoutStyles() {
   const outer: Record<string, string | number> =
     typeof normalized === 'object' ? { ...normalized } : {}
   const source = resolveFieldStyles(context.node.styles)
+
   // 表格尺寸经过滚动外框约束换算；基础装饰仍读取作用域样式表的级联结果。
   for (const key of ['width', 'minWidth', 'maxWidth', 'min-width', 'max-width']) {
     if (source[key] !== undefined && outer[key] === undefined) outer[key] = source[key]!
   }
+
   const decoration: Record<string, string | number> = {}
+
   for (const key of Object.keys(outer)) {
     if (/^(padding|border|background)/.test(key)) {
       decoration[key] = outer[key]!
       delete outer[key]
     }
   }
+
   const minWidth = outer.minWidth ?? outer['min-width']
   const maxWidth = outer.maxWidth ?? outer['max-width']
   const width = outer.width
   const content: Record<string, string | number> = {}
+
   delete outer['min-width']
   delete outer['max-width']
   // 外框参与父布局，宽内容和装饰留在滚动视口内。
@@ -115,11 +124,16 @@ function layoutStyles() {
   } else if (typeof maxWidth === 'string' && usesWidthVariable(maxWidth)) {
     content.maxWidth = maxWidth
   }
+
   return { outer, content, decoration }
 }
+
 const appearance = computed(() => layoutStyles())
+
 const root = useTemplateRef<HTMLElement>('root')
+
 const classDecoration = shallowRef<Record<string, string>>()
+
 const decorationProperties = [
   'background',
   'background-blend-mode',
@@ -138,26 +152,33 @@ watchPostEffect((onCleanup) => {
   const view = element?.ownerDocument.defaultView
   if (!element || !view || !context.node || !attrs.class) {
     classDecoration.value = undefined
+
     return
   }
+
   let frame: number | undefined
   let decorationSignature = ''
+
   const update = () => {
     frame = undefined
     const outerStyle = element.getAttribute('style')
+
     element.removeAttribute('data-table-styled')
     // 在原节点上求出装饰属性的层叠结果，样式类与伪元素仍只匹配外框。
     for (const [key, value] of Object.entries(inline)) {
       const property = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
       const css = String(value)
+
       element.style.setProperty(
         property,
         cssValue(css),
         importantSuffix.test(css) ? 'important' : '',
       )
     }
+
     const computedStyle = view.getComputedStyle(element)
     const decoration: Record<string, string> = {}
+
     for (const key of decorationProperties) {
       const value = computedStyle.getPropertyValue(key)
       if (value) decoration[key] = value
@@ -172,27 +193,36 @@ watchPostEffect((onCleanup) => {
       classDecoration.value = decoration
     }
   }
+
   const schedule = () => {
     if (frame === undefined) frame = view.requestAnimationFrame(update)
   }
+
   update()
   const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(schedule)
+
   resize?.observe(element)
   view.addEventListener('resize', schedule)
   const events = ['pointerenter', 'pointerleave', 'focusin', 'focusout']
+
   for (const event of events) element.addEventListener(event, schedule)
+
   const scope = element.closest('[data-fm-style-scope]')?.getAttribute('data-fm-style-scope')
+
   const onSheetChange = (event: Event) => {
     if (
       !(event.target instanceof Element) ||
       event.target.getAttribute('data-fm-style-sheet') !== scope
     )
       return
+
     const keys = (event as CustomEvent<{ keys: string[] }>).detail.keys
     if (
       keys.some((key) => {
         if (!key.startsWith('field:') && !key.startsWith('container:')) return true
+
         const separator = key.indexOf(':')
+
         return (
           element.closest(
             `.${resolveLocalStyleClass(key.slice(separator + 1), key.startsWith('field:') ? 'field' : 'container')}`,
@@ -202,6 +232,7 @@ watchPostEffect((onCleanup) => {
     )
       schedule()
   }
+
   element.ownerDocument.addEventListener(STYLE_SHEET_CHANGE_EVENT, onSheetChange)
   const sheet = scope && element.ownerDocument.querySelector(`[data-fm-style-sheet="${scope}"]`)
   const mutation =
@@ -219,6 +250,7 @@ watchPostEffect((onCleanup) => {
       attributeFilter: ['class', 'style', 'data-theme'],
     })
   }
+
   onCleanup(() => {
     if (frame !== undefined) view.cancelAnimationFrame(frame)
     resize?.disconnect()
@@ -226,36 +258,48 @@ watchPostEffect((onCleanup) => {
     element.ownerDocument.removeEventListener(STYLE_SHEET_CHANGE_EVENT, onSheetChange)
     view.removeEventListener('resize', schedule)
     for (const event of events) element.removeEventListener(event, schedule)
+
     element.removeAttribute('data-table-styled')
   })
 })
+
 const slots = useSlots()
+
 // Vue 编译后的稳定插槽由各自的响应式依赖驱动；滚动组件转发后会丢失这项优化。
 // 未带稳定标记的手写或动态插槽以函数身份作为失效键，确保替换内容不会被缓存挡住。
 function slotKey(name: 'default' | 'cell-tools') {
   return (slots as { _?: number })._ === 1 ? undefined : slots[name]
 }
+
 const designing = computed(() => context.surface === 'design')
+
 const scrollArea = useTemplateRef<InstanceType<typeof ScrollArea>>('scrollArea')
 const tableElement = useTemplateRef<HTMLTableElement>('tableElement')
+
 const hasHorizontalOverflow = shallowRef(false)
+
 watchPostEffect((onCleanup) => {
   const viewport = scrollArea.value?.viewportEl
   const table = tableElement.value
   if (designing.value || !viewport || !table) return
+
   // 没有横向滚动空间时，让手势传给外层视口。
   const update = () => {
     hasHorizontalOverflow.value = viewport.scrollWidth > viewport.clientWidth
   }
+
   update()
   if (typeof ResizeObserver === 'undefined') return
+
   const observer = new ResizeObserver(update)
+
   observer.observe(viewport)
   observer.observe(table, { box: 'border-box' })
   const decoration = table.closest('[data-table-decoration]')
   if (decoration) observer.observe(decoration, { box: 'border-box' })
   onCleanup(() => observer.disconnect())
 })
+
 const selectedIds = computed(() => new Set(props.selectedCellIds))
 // 容器仅修改列宽时沿用 children 引用，避免重新分组和通知单元格。
 const fields = computed(() => context.fields)
@@ -276,12 +320,16 @@ const total = computed(() => props.columnWidths.reduce((a, b) => a + b, 0))
 const minimum = computed(() => (MIN_COLUMN_WIDTH * total.value) / Math.min(...props.columnWidths))
 const rows = computed(() => {
   const result = Array.from({ length: props.rowCount }, () => [] as FieldNode[])
+
   for (const cell of fields.value) result[cellProps(cell).row]?.push(cell)
+
   return result.map((row) => row.sort((a, b) => cellProps(a).column - cellProps(b).column))
 })
+
 function click(cell: FieldNode, event: MouseEvent) {
   emit('cell-click', cell, event)
 }
+
 function contextmenu(cell: FieldNode, event: MouseEvent) {
   emit('cell-contextmenu', cell, event)
 }

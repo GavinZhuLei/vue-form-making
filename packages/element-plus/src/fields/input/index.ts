@@ -70,6 +70,7 @@ export const inputField = defineField<InputFieldProps>({
       minLength: { label: t('props.minLength'), setter: 'number', setterProps: lengthSetter },
       showWordLimit: {
         label: t('props.showWordLimit'),
+
         visible: ({ field }) =>
           field.props?.type !== 'password' &&
           typeof field.props?.maxLength === 'number' &&
@@ -77,21 +78,25 @@ export const inputField = defineField<InputFieldProps>({
       },
       showPassword: {
         label: t('props.showPassword'),
+
         visible: ({ field }) => field.props?.type === 'password',
       },
       autofocus: { label: t('props.autofocus'), setter: 'boolean' },
       inlineStart: {
         label: t('props.inlineStart'),
+
         visible: ({ field }) => field.props?.type !== 'textarea',
       },
       inlineEnd: {
         label: t('props.inlineEnd'),
+
         visible: ({ field }) => field.props?.type !== 'textarea',
       },
       rows: {
         label: t('props.rows'),
         setter: 'number',
         setterProps: lengthSetter,
+
         visible: ({ field }) => field.props?.type === 'textarea',
       },
     },

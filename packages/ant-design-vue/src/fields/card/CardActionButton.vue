@@ -12,6 +12,7 @@ const props = defineProps<{
   disabled?: boolean
   footer?: boolean
 }>()
+
 const appearance = computed(() => {
   const {
     label: _label,
@@ -20,6 +21,7 @@ const appearance = computed(() => {
     disabled: _disabled,
     ...appearance
   } = props.action.props ?? {}
+
   return props.footer && appearance.shape === 'circle'
     ? { ...appearance, shape: 'default' }
     : appearance

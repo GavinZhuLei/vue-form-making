@@ -14,6 +14,7 @@ import { useElementLocale } from '../../utils/useElementLocale'
 
 defineProps<{ modelValue?: string[]; disabled?: boolean }>()
 const emit = defineEmits<{ 'update:modelValue': [value: string[]] }>()
+
 const locale = useElementLocale()
 const { themeClass, themeStyle, popperProps } = useElementPopperTheme()
 </script>

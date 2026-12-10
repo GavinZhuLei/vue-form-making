@@ -15,7 +15,9 @@ export const rateField = defineField<RateFieldProps>({
   icon: { kind: 'component', component: Star },
   component: RateControl,
   valueType: 'number',
+
   validateValue: (value) => value === null || (typeof value === 'number' && Number.isFinite(value)),
+
   events: valueEvents,
   defaultSchema: {
     name: 'rate',

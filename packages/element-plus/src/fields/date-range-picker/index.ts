@@ -18,7 +18,9 @@ export const dateRangePickerField = defineField<DateRangePickerFieldProps>({
   component: DateRangePickerControl,
   printComponent: DateRangePickerPrint,
   valueType: 'object',
+
   validateValue: (value, field) => validateDateValue(value, field.props ?? {}, true),
+
   events: focusValueEvents,
   defaultSchema: {
     name: 'dateRangePicker',
@@ -60,15 +62,21 @@ export const dateRangePickerField = defineField<DateRangePickerFieldProps>({
         setter: DateRangePickerControl,
         setterProps: {
           type: ({ field }) => field.props?.type as DateRangePickerFieldProps['type'],
+
           startPlaceholder: ({ field }) =>
             field.props?.startPlaceholder as DateRangePickerFieldProps['startPlaceholder'],
+
           endPlaceholder: ({ field }) =>
             field.props?.endPlaceholder as DateRangePickerFieldProps['endPlaceholder'],
+
           unlinkPanels: ({ field }) =>
             field.props?.unlinkPanels as DateRangePickerFieldProps['unlinkPanels'],
+
           format: ({ field }) => field.props?.format as DateRangePickerFieldProps['format'],
+
           valueFormat: ({ field }) =>
             field.props?.valueFormat as DateRangePickerFieldProps['valueFormat'],
+
           clearable: ({ field }) =>
             field.props?.clearable as DateRangePickerFieldProps['clearable'],
         },

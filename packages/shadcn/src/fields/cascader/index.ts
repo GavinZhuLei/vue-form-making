@@ -43,20 +43,24 @@ function isSingle(context: PanelConfigContext): boolean {
 
 export const cascaderField = defineField<CascaderFieldProps>({
   type: 'cascader',
+
   validateValue: (value, field) => {
     if (value === null) return true
     if (field.props?.multiple === true && field.props?.emitPath !== false)
       return Array.isArray(value) && value.every(isOptionValueArray)
+
     return field.props?.multiple === true || field.props?.emitPath !== false
       ? isOptionValueArray(value)
       : isOptionValue(value)
   },
+
   valueType: (field) =>
     field.props?.multiple === true || field.props?.emitPath !== false
       ? 'object'
       : field.props?.optionsMode === 'dataSource'
         ? 'object'
         : optionValueType(field.props?.options),
+
   title: t('title'),
   icon: { kind: 'component', component: ListTree },
   component: CascaderControl,

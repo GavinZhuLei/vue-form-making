@@ -5,7 +5,9 @@ import type { CheckboxFieldProps } from './index'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{ value: unknown; fieldProps: Readonly<CheckboxFieldProps> }>()
+
 const { t } = useRendererLocale()
+
 const mark = computed(() =>
   props.value === true ? '✓' : props.value === false ? '✗' : t('print.empty'),
 )

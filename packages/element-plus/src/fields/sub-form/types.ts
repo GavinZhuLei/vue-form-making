@@ -1,4 +1,5 @@
 import type { FormSize } from '@form-making/ui'
+
 export interface SubFormProps {
   defaultValue?: Record<string, unknown>[]
   modelValue?: Record<string, unknown>[]
@@ -10,6 +11,7 @@ export interface SubFormProps {
   disabled?: boolean
   size?: FormSize
 }
+
 export interface InlineSubFormProps extends SubFormProps {
   /** 正文单元格统一垂直对齐，默认顶部对齐。 */
   verticalAlign?: 'top' | 'center' | 'bottom'

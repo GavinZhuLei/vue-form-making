@@ -17,13 +17,16 @@ export const datePickerField = defineField<DatePickerFieldProps>({
   icon: { kind: 'component', component: CalendarDays },
   component: DatePickerControl,
   printComponent: DatePickerPrint,
+
   valueType: (field) =>
     field.props?.type === 'dates'
       ? 'object'
       : field.props?.valueFormat === 'x'
         ? 'number'
         : 'string',
+
   validateValue: (value, field) => validateDateValue(value, field.props ?? {}, false),
+
   events: focusValueEvents,
   defaultSchema: {
     name: 'datePicker',
@@ -63,11 +66,15 @@ export const datePickerField = defineField<DatePickerFieldProps>({
         setter: DatePickerControl,
         setterProps: {
           type: ({ field }) => field.props?.type as DatePickerFieldProps['type'],
+
           placeholder: ({ field }) =>
             field.props?.placeholder as DatePickerFieldProps['placeholder'],
+
           format: ({ field }) => field.props?.format as DatePickerFieldProps['format'],
+
           valueFormat: ({ field }) =>
             field.props?.valueFormat as DatePickerFieldProps['valueFormat'],
+
           clearable: ({ field }) => field.props?.clearable as DatePickerFieldProps['clearable'],
         },
       },

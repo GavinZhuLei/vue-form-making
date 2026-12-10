@@ -30,6 +30,7 @@ export const datePickerCommonPropsConfig = {
 
 export function datePickerKind({ field }: PanelConfigContext): DatePickerKind {
   const picker = field.props?.picker
+
   return picker === 'week' || picker === 'month' || picker === 'quarter' || picker === 'year'
     ? picker
     : 'date'

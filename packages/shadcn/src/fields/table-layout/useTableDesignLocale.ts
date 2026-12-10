@@ -4,6 +4,7 @@ import { tableLayoutLocale } from './locale'
 /** 画布交互文案随宿主语言切换；填写控件不读取设计文案。 */
 export function useTableDesignLocale() {
   const { locale } = useConfigProvider()
+
   return (
     key: keyof (typeof tableLayoutLocale.messages)['zh-CN'],
     params: Record<string, string | number> = {},
@@ -12,6 +13,7 @@ export function useTableDesignLocale() {
       ...resolveLocaleChain(locale.value).map((item) => item.code),
       tableLayoutLocale.defaultLocale,
     ]
+
     for (const code of sources) {
       const message = tableLayoutLocale.messages[code]?.[key]
       if (typeof message === 'string')
@@ -19,6 +21,7 @@ export function useTableDesignLocale() {
           String(params[name] ?? `{${name}}`),
         )
     }
+
     return String(key)
   }
 }

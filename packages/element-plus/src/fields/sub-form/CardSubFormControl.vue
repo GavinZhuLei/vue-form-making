@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vSectionPadding } from '../../utils/section-padding'
 import { computed, inject, normalizeStyle, useAttrs } from 'vue'
 import {
   FIELD_CONTAINER_CONTEXT_KEY,
@@ -28,11 +29,13 @@ defineSlots<{
   default?: (props: FieldContainerSlotProps) => unknown
   record?: (props: FieldContainerSlotProps) => unknown
 }>()
+
 const context = inject<FieldContainerContext>(FIELD_CONTAINER_CONTEXT_KEY)!
 const attrs = useAttrs()
 const { themeClass, themeStyle } = useElementTheme()
 const { t } = useRendererLocale()
 const { size: contextSize } = useConfigProvider()
+
 const emptyTextSizeClass = computed(() => CONTROL_TEXT_SIZE_CLASS[props.size ?? contextSize.value])
 const designing = computed(() => context.surface === 'design')
 const cardClasses = computed(() =>
@@ -47,6 +50,7 @@ const groupClasses = computed(() => {
     ...(context.node.containerStyleClass ?? []),
     resolveLocalStyleClass(context.node.id, 'container'),
   ]
+
   return typeof classes === 'string'
     ? classes
         .split(/\s+/)
@@ -62,6 +66,7 @@ const appearance = computed(() => {
     ...styles,
   }
   const { width, minWidth, maxWidth, 'min-width': cssMinWidth, 'max-width': cssMaxWidth } = resolved
+
   // 卡片由样式表决定尺寸，新增按钮使用同一父容器作为百分比计算基准。
   return {
     size: { width, minWidth: cssMinWidth ?? minWidth, maxWidth: cssMaxWidth ?? maxWidth },
@@ -76,6 +81,7 @@ const records = computed(() =>
 
 const measurementFields = computed<FieldContainerContext['fields']>((previous) => {
   const next = context.fields
+
   return previous &&
     previous.length === next.length &&
     next.every((field, index) => field === previous[index])
@@ -108,8 +114,9 @@ const measurementVersion = computed(() => [
     >
       <template #default="{ item: record, index }">
         <ElCard
+          v-section-padding
           shadow="always"
-          class="w-full max-w-full min-w-0"
+          class="fm-record-card w-full max-w-full min-w-0"
           :class="[cardClasses, themeClass]"
           :style="{
             ...themeStyle,
@@ -177,3 +184,20 @@ const measurementVersion = computed(() => [
     </Button>
   </div>
 </template>
+
+<style scoped>
+/* 根节点保留真实级联，分区抵消外壳重复留白，不影响边框和原生尺寸。 */
+:deep(.fm-record-card > .el-card__header),
+:deep(.fm-record-card > .el-card__body) {
+  padding: var(--fm-section-padding-top, 0px) var(--fm-section-padding-right, 0px)
+    var(--fm-section-padding-bottom, 0px) var(--fm-section-padding-left, 0px);
+  margin-left: calc(-1 * var(--fm-section-padding-left, 0px));
+  margin-right: calc(-1 * var(--fm-section-padding-right, 0px));
+}
+:deep(.fm-record-card > .el-card__header) {
+  margin-top: calc(-1 * var(--fm-section-padding-top, 0px));
+}
+:deep(.fm-record-card > .el-card__body) {
+  margin-bottom: calc(-1 * var(--fm-section-padding-bottom, 0px));
+}
+</style>

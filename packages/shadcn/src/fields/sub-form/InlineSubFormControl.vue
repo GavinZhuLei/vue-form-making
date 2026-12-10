@@ -13,6 +13,7 @@ import SubFormRowActions from './SubFormRowActions.vue'
 import { useSubFormSelection } from './useSubFormSelection'
 import { inlineColumnHeaderStyles, inlineColumnRequired, inlineColumnWidth } from './inlineTable'
 import { useRendererLocale } from '@form-making/renderer/shared'
+
 const props = withDefaults(defineProps<{ invalid?: boolean } & InlineSubFormProps>(), {
   allowAdd: true,
   allowDelete: true,
@@ -26,21 +27,27 @@ defineSlots<{
   default?: (props: FieldContainerSlotProps) => unknown
   record?: (props: FieldContainerSlotProps) => unknown
 }>()
+
 const context = inject<FieldContainerContext>(FIELD_CONTAINER_CONTEXT_KEY)!
 const { t } = useRendererLocale()
+
 const records = computed(() => context.records)
+
 const { selected, selectionState, select, selectAll, batch } = useSubFormSelection(
   context,
   toRef(props, 'showSelection'),
 )
+
 const hasActions = computed(() => props.allowCopy || props.allowSort || props.allowDelete)
 const actionsWidth = computed(() => {
   const count = Number(props.allowCopy) + Number(props.allowDelete) + (props.allowSort ? 2 : 0)
   const buttonWidth = { xs: 24, sm: 28, md: 32, lg: 36 }[props.size ?? 'md']
+
   return 16 + count * buttonWidth + Math.max(count - 1, 0) * 4
 })
 const tableMinWidth = computed(() => {
   const widths = context.fields.map((field) => inlineColumnWidth(field) ?? '160px')
+
   return `calc(${widths.length ? widths.join(' + ') : '160px'} + ${Number(props.showSelection) * 40 + (hasActions.value ? actionsWidth.value : 0)}px)`
 })
 const colspan = computed(
@@ -48,6 +55,7 @@ const colspan = computed(
 )
 const measurementFields = computed<FieldContainerContext['fields']>((previous) => {
   const next = context.fields
+
   return previous &&
     previous.length === next.length &&
     next.every((field, index) => field === previous[index])

@@ -21,12 +21,14 @@ export const cascaderField = defineField<CascaderFieldProps>({
   icon: { kind: 'component', component: ListTree },
   component: CascaderControl,
   printComponent: CascaderPrint,
+
   valueType: (field) =>
     field.props?.multiple ||
     field.props?.emitPath !== false ||
     field.props?.optionsMode === 'dataSource'
       ? 'object'
       : optionValueType(field.props?.options),
+
   validateValue: (value, field) =>
     value === null ||
     (field.props?.multiple && field.props?.emitPath !== false
@@ -34,6 +36,7 @@ export const cascaderField = defineField<CascaderFieldProps>({
       : field.props?.multiple || field.props?.emitPath !== false
         ? isOptionValueArray(value)
         : isOptionValue(value)),
+
   events: focusValueEvents,
   defaultSchema: {
     name: 'cascader',
@@ -68,12 +71,14 @@ export const cascaderField = defineField<CascaderFieldProps>({
       collapseTags: {
         label: t('props.collapseTags'),
         setter: 'boolean',
+
         visible: ({ field }) => field.props?.multiple === true,
       },
       maxTagCount: {
         label: t('props.maxTagCount'),
         setter: 'number',
         setterProps: { min: 1, integer: true },
+
         visible: ({ field }) => field.props?.multiple === true,
       },
       emitPath: { label: t('props.emitPath'), setter: 'boolean' },

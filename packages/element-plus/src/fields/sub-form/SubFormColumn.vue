@@ -3,15 +3,21 @@ defineOptions({ name: 'FmSubFormColumn' })
 import type { FieldNode } from '@form-making/core'
 import { computed, onBeforeUnmount, watchPostEffect, useTemplateRef } from 'vue'
 import { inlineColumnHeaderStyles, inlineColumnRequired, inlineColumnWidth } from './inlineTable'
+
 const props = defineProps<{ node: FieldNode }>()
+
 const width = computed(() => inlineColumnWidth(props.node))
+
 const root = useTemplateRef<HTMLElement>('root')
+
 let shell: HTMLElement | null = null
+
 // 画布列宽直接标记所属外壳，避免拖拽 class 变化触发关系选择器重算。
 watchPostEffect(() => {
   shell = root.value?.closest<HTMLElement>('.canvas-node') ?? null
   if (shell) shell.dataset.subTableFixedWidth = String(width.value !== undefined)
 })
+
 onBeforeUnmount(() => shell?.removeAttribute('data-sub-table-fixed-width'))
 </script>
 <template>

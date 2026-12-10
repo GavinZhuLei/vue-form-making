@@ -22,20 +22,26 @@ const props = defineProps<
   }
 >()
 const emit = defineEmits<{ actionClick: [buttonId: string] }>()
+
 const { t } = useRendererLocale()
 const context = inject<FieldContainerContext | undefined>(FIELD_CONTAINER_CONTEXT_KEY, undefined)
+
 const headerActions = computed(() =>
   props.actionButtons?.filter(({ props }) => props?.position === 'header'),
 )
 const footerActions = computed(() =>
   props.actionButtons?.filter(({ props }) => props?.position === 'footer'),
 )
+
 function buttonProps(action: ActionButton) {
   const { position: _position, ...buttonProps } = action.props ?? {}
+
   return buttonProps
 }
+
 const actionLabel = (action: ActionButton) =>
   (typeof action.props?.label === 'string' ? action.props.label.trim() : '') || t('event.button')
+
 const designing = computed(() => context?.surface === 'design')
 const cardPadding = computed(() => (Number.isFinite(props.padding) ? props.padding : 16))
 </script>

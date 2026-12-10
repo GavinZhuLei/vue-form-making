@@ -23,8 +23,10 @@ defineProps<
     modelValue?: string | null
   }
 >()
+
 const elementLocale = useElementLocale()
 const { themeClass, themeStyle, popperProps } = useElementPopperTheme()
+
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>()
 </script>
 

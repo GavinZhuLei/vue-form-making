@@ -16,6 +16,8 @@ import {
   tableCellField,
   groupField,
   cardLayoutField,
+  tabsField,
+  tabPaneField,
   inlineSubFormField,
   cardSubFormField,
   inputField,
@@ -82,6 +84,8 @@ export const designerFields = [
   dateRangePickerField,
   groupField,
   cardLayoutField,
+  tabsField,
+  tabPaneField,
 
   inlineSubFormField,
 
@@ -113,7 +117,7 @@ export const designerConfig = defineConfig({
     {
       key: 'container',
       title: paletteT('palette.container'),
-      fields: ['group', 'card-layout', 'flex', 'grid', 'table-layout'],
+      fields: ['group', 'grid', 'card-layout', 'flex', 'tabs', 'table-layout'],
     },
     {
       key: 'basic',

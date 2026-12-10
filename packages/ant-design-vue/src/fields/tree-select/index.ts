@@ -20,14 +20,17 @@ export const treeSelectField = defineField<TreeSelectFieldProps>({
   title: t('title'),
   icon: { kind: 'component', component: FolderTree },
   component: TreeSelectControl,
+
   valueType: (field) =>
     field.props?.multiple
       ? 'object'
       : field.props?.optionsMode === 'dataSource'
         ? 'object'
         : optionValueType(field.props?.options),
+
   validateValue: (value, field) =>
     value === null || (field.props?.multiple ? isOptionValueArray(value) : isOptionValue(value)),
+
   events: valueEvents,
   defaultSchema: {
     name: 'treeSelect',
@@ -70,6 +73,7 @@ export const treeSelectField = defineField<TreeSelectFieldProps>({
         label: t('props.maxTagCount'),
         setter: 'number',
         setterProps: { min: 0, integer: true },
+
         visible: ({ field }) => field.props?.multiple === true,
       },
       placement: {

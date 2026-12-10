@@ -105,49 +105,63 @@ export const gridItemField = defineField<GridItemFieldProps>({
     propsConfig: {
       span: {
         label: t('props.span'),
+
         visible: ({ device, field }) => device !== 'mobile' && field.props?.mdSpan == null,
+
         order: 10,
         setter: 'number',
         setterProps: { ...spanSetter, defaultValue: 24 },
       },
       offset: {
         label: t('props.offset'),
+
         visible: ({ device, field }) => device !== 'mobile' && field.props?.mdOffset == null,
+
         order: 11,
         setter: 'number',
         setterProps: { ...offsetSetter, defaultValue: 0 },
       },
       xsSpan: {
         label: t('props.span'),
+
         visible: ({ device }) => device === 'mobile',
+
         order: 10,
         setter: 'number',
         setterProps: {
           ...spanSetter,
+
           defaultValue: ({ field }) => Number(field.props?.span ?? 24),
         },
       },
       xsOffset: {
         label: t('props.offset'),
+
         visible: ({ device }) => device === 'mobile',
+
         order: 11,
         setter: 'number',
         setterProps: {
           ...offsetSetter,
+
           defaultValue: ({ field }) => Number(field.props?.offset ?? 0),
         },
       },
       // 已有 md 配置就是 PC 的配置入口，避免隐藏值覆盖控件设置。
       mdSpan: {
         label: t('props.span'),
+
         visible: ({ device, field }) => device !== 'mobile' && field.props?.mdSpan != null,
+
         order: 10,
         setter: 'number',
         setterProps: spanSetter,
       },
       mdOffset: {
         label: t('props.offset'),
+
         visible: ({ device, field }) => device !== 'mobile' && field.props?.mdOffset != null,
+
         order: 11,
         setter: 'number',
         setterProps: offsetSetter,

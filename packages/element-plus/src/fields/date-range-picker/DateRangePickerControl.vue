@@ -29,13 +29,17 @@ const props = defineProps<
     modelValue?: Array<string | number> | null
   }
 >()
+
 const elementLocale = useElementLocale()
 const { themeClass, themeStyle, popperProps } = useElementPopperTheme()
+
 const emit = defineEmits<{ 'update:modelValue': [value: Array<string | number> | null] }>()
+
 const pickerValue = computed(
   () => props.modelValue as string | number | string[] | number[] | null | undefined,
 )
 const valueFormat = computed(() => dateValueFormat(props))
+
 const validationState = useElementValidation()
 </script>
 

@@ -70,6 +70,7 @@ export const numberInputField = defineField<NumberInputFieldProps>({
         setter: 'number',
         setterProps: {
           integer: ({ field }) => field.props?.integer === true,
+
           min: ({ field }) => (field.props?.integer === true ? 1 : undefined),
         },
       },

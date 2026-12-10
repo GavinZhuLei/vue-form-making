@@ -54,18 +54,25 @@ const props = defineProps({
   borderWidth: { type: Number, default: undefined },
   borderColor: { type: String, default: undefined },
 })
+
 const slots = useSlots()
+
 // 选择变化只更新画布自身；宿主真正替换插槽时才通知字段内容，保留最新路径与配置。
 const fieldSlot = shallowRef(slots.default)
+
 onBeforeUpdate(() => {
   fieldSlot.value = slots.default
 })
+
 const TableFields: FunctionalComponent<FieldContainerSlotProps> = (request) =>
   fieldSlot.value?.(request)
+
 TableFields.props = ['fieldId', 'hosted', 'cell', 'itemComponent', 'recordKey']
 TableFields.inheritAttrs = false
+
 const context = inject<FieldContainerContext>(FIELD_CONTAINER_CONTEXT_KEY)!
 const t = useTableDesignLocale()
+
 const root = ref<HTMLElement | null>(null)
 const anchor = ref<string>()
 const selectionSeeds = ref<string[]>([])
@@ -75,6 +82,7 @@ const selection = computed<TableSelection | undefined>(() => {
   const ids = new Set(selectionSeeds.value)
   const bounds = table.children?.filter((node) => ids.has(node.id)).map(selectionFor)
   if (!bounds?.length) return undefined
+
   return expandSelection(
     table,
     bounds.reduce((result, cell) => ({
@@ -98,10 +106,13 @@ const resizeHandles = computed(() => {
   const widths = displayedWidths.value
   const total = widths.reduce((sum, width) => sum + width, 0)
   const minimum = tableWidth.value > 0 ? (MIN_COLUMN_WIDTH / tableWidth.value) * 100 : 0
+
   const percent = (value: number) => Number(value.toFixed(2))
+
   return resizePositions.value.slice(0, widths.length - 1).flatMap((position, index) => {
     const value = (widths[index]! / total) * 100
     const nextValue = (widths[index + 1]! / total) * 100
+
     return (resizeSegments.value[index] ?? []).map((segment, segmentIndex) => ({
       ...segment,
       key: `${index}:${segmentIndex}`,
@@ -115,9 +126,12 @@ const resizeHandles = computed(() => {
     }))
   })
 })
+
 let observer: ResizeObserver | undefined
 let stopResize: ((cancel: boolean) => void) | undefined
+
 const resizingColumn = ref<number>()
+
 const commandGroups: {
   label: 'insertGroup' | 'deleteGroup' | 'mergeGroup'
   commands: TableCommand[]
@@ -132,6 +146,7 @@ const selected = computed(() =>
 )
 const selectedIds = computed(() => selected.value.map((cell) => cell.id))
 const selectedIdSet = computed(() => new Set(selectedIds.value))
+
 function select(cell: FieldNode, extend = false, focusToolbar = false) {
   if (!extend || !context.fields.some((node) => node.id === anchor.value)) anchor.value = cell.id
   selectionSeeds.value = [anchor.value!, cell.id]
@@ -146,29 +161,38 @@ function syncSelection(focusToolbar = false) {
 
 let pointerStartId: string | undefined
 let snapshot: { anchor: string | undefined; seeds: string[] } | undefined
+
 function restoreSelection() {
   if (!snapshot) return
+
   anchor.value = snapshot.anchor
   selectionSeeds.value = snapshot.seeds
   snapshot = undefined
 }
+
 const marquee = useMarqueeSelection({
   container: computed(
     () => root.value?.querySelector<HTMLElement>('.fm-table-layout-surface') ?? null,
   ),
+
   getTargets: () =>
     Array.from(tableElement()?.rows ?? []).flatMap((row) =>
       Array.from(row.cells).map((element) => ({ key: element.dataset.tableCellId!, element })),
     ),
+
   canStart: (event) => {
     if (!context.design || menuOpen.value || pending.value) return false
+
     const target = event.target as Element
     const cell = target.closest<HTMLElement>('[data-table-cell-id]')
     if (!cell || cell.closest('table') !== tableElement()) return false
     if (target !== cell && !target.matches('.fm-table-cell-content')) return false
+
     pointerStartId = cell.dataset.tableCellId
+
     return true
   },
+
   onStart: () => {
     snapshot = {
       anchor: anchor.value,
@@ -177,6 +201,7 @@ const marquee = useMarqueeSelection({
     anchor.value = pointerStartId
     // 拖动只更新局部选区，抬起后再切换当前节点，避免属性面板展开引起重排。
   },
+
   onChange: ({ keys }) => {
     if (
       keys.length !== selectionSeeds.value.length ||
@@ -184,16 +209,20 @@ const marquee = useMarqueeSelection({
     )
       selectionSeeds.value = keys
   },
+
   onEnd: () => {
     if (selected.value.length) syncSelection()
     else restoreSelection()
     snapshot = undefined
   },
+
   onCancel: restoreSelection,
 })
+
 const marqueeRect = marquee.rect
 const unregisterToolbarAction = context.design?.registerToolbarAction?.(() => {
   if (marquee.active.value || selected.value.length < 2) return undefined
+
   return { label: t('merge'), icon: Combine, run: ({ keyboard }) => run('merge', keyboard) }
 })
 
@@ -204,6 +233,7 @@ watch(
       if (id === context.node.id && selected.value.length > 1) return
       if (selected.value.length === 1 && id === selected.value[0]!.id) return
     }
+
     // 外部选择优先；取消进行中的手势时不恢复旧的当前节点。
     snapshot = undefined
     marquee.cancel()
@@ -234,6 +264,7 @@ async function apply(result: FieldNode, preserveSelection = false, focusToolbar 
     result.children?.find((cell) => cell.id === previousId) ??
     result.children?.find((cell) => {
       const c = cellProps(cell)
+
       return (
         row >= c.row &&
         row < c.row + c.rowSpan &&
@@ -241,6 +272,7 @@ async function apply(result: FieldNode, preserveSelection = false, focusToolbar 
         column < c.column + c.colSpan
       )
     })
+
   context.design?.apply({ props: result.props, children: result.children })
   // 宿主更新节点后再同步选择，避免用新单元格 ID 查询旧结构而清空选区。
   await nextTick()
@@ -251,15 +283,18 @@ async function apply(result: FieldNode, preserveSelection = false, focusToolbar 
       anchor.value = previousAnchor && ids.includes(previousAnchor) ? previousAnchor : ids[0]
       selectionSeeds.value = ids
       syncSelection()
+
       return
     }
   }
+
   const cell = context.fields.find((cell) => cell.id === target?.id)
   if (cell) select(cell, false, focusToolbar)
 }
 
 function run(command: TableCommand, focusToolbar = false) {
   if (!selection.value || !enabled(command)) return
+
   const original = context.node
   const result = executeTableCommand(original, selection.value, command)
   const count = command.endsWith('delete') ? removedFieldCount(original, result) : 0
@@ -269,6 +304,7 @@ function run(command: TableCommand, focusToolbar = false) {
 
 function confirmDelete() {
   const value = pending.value
+
   pending.value = undefined
   // 确认窗口期间若外部改动了结构，不能用旧结果覆盖新数据。
   if (value && value.original === context.node) apply(value.result)
@@ -295,8 +331,10 @@ function tableElement() {
 function measure() {
   const table = tableElement()
   if (!table) return
+
   const rect = table.getBoundingClientRect()
   const scale = rect.width / table.offsetWidth || 1
+
   tableWidth.value = table.offsetWidth
   resizePositions.value = [
     ...table.querySelectorAll<HTMLTableColElement>(':scope > colgroup > col'),
@@ -306,13 +344,16 @@ function measure() {
   const height = table.offsetHeight
   const hidden = resizePositions.value.map(() => [] as { top: number; bottom: number }[])
   const cells = new Map(context.fields.map((cell) => [cell.id, cell]))
+
   // 合并格内部没有实际列边界，按其真实高度（含跨行）切除对应拖拽区域。
   for (const row of table.rows) {
     for (const element of row.cells) {
       const cell = cells.get(element.dataset.tableCellId!)
       if (!cell) continue
+
       const { row: startRow, rowSpan, column, colSpan } = cellProps(cell)
       if (colSpan <= 1) continue
+
       const bounds = element.getBoundingClientRect()
       // 首尾行覆盖到整表边缘，避免折叠边框的半像素间隙残留命中区域。
       const top = startRow === 0 ? 0 : Math.max(0, (bounds.top - rect.top) / scale)
@@ -325,49 +366,61 @@ function measure() {
         hidden[index]?.push({ top, bottom })
     }
   }
+
   resizeSegments.value = hidden.map((intervals) => {
     if (!intervals.length) return [{ top: 0, height }]
+
     const segments: { top: number; height: number }[] = []
     let top = 0
+
     for (const interval of intervals.sort((a, b) => a.top - b.top)) {
       if (interval.top > top) segments.push({ top, height: interval.top - top })
       top = Math.max(top, interval.bottom)
     }
     if (top < height) segments.push({ top, height: height - top })
+
     return segments
   })
 }
 
 function startResize(column: number, event: PointerEvent) {
   if (event.button !== 0 || !context.design) return
+
   stopResize?.(true)
   const table = tableElement()
   if (!table) return
+
   const original = [...props.columnWidths]
   const originalProps = context.node.props
   const tableWidth = table.offsetWidth
   const scale = table.getBoundingClientRect().width / tableWidth || 1
   const start = event.clientX
   const design = context.design
+
   design.beginEdit()
   resizingColumn.value = column
   let frame: number | undefined
   let latestX = start
+
   function preview() {
     frame = undefined
     // 拖动只刷新本表格，避免每个指针事件都触发整份 Schema 校验和属性面板更新。
     previewWidths.value = resizeColumns(original, column, (latestX - start) / scale, tableWidth)
   }
+
   function move(moveEvent: PointerEvent) {
     // 按屏幕位移计算，避免画布或滚动容器的位置变化被重复计入。
     latestX = moveEvent.clientX
     frame ??= window.requestAnimationFrame(preview)
   }
+
   const up = (upEvent: PointerEvent) => {
     latestX = upEvent.clientX
     finish(false)
   }
+
   const cancel = () => finish(true)
+
   const key = (keyEvent: KeyboardEvent) => {
     if (keyEvent.key === 'Escape') {
       keyEvent.preventDefault()
@@ -375,6 +428,7 @@ function startResize(column: number, event: PointerEvent) {
       cancel()
     }
   }
+
   function finish(cancelled: boolean) {
     if (frame !== undefined) window.cancelAnimationFrame(frame)
     window.removeEventListener('pointermove', move)
@@ -398,6 +452,7 @@ function startResize(column: number, event: PointerEvent) {
     }
     previewWidths.value = undefined
   }
+
   stopResize = finish
   window.addEventListener('pointermove', move)
   window.addEventListener('pointerup', up)
@@ -408,6 +463,7 @@ function startResize(column: number, event: PointerEvent) {
 
 function resizeKey(column: number, event: KeyboardEvent) {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+
   event.preventDefault()
   event.stopPropagation()
   const table = tableElement()
@@ -433,11 +489,14 @@ onMounted(() => {
     if (table) observer.observe(table)
   }
 })
+
 watch(displayedWidths, () => nextTick(measure), { deep: true })
+
 watch(
   () => context.node.children,
   () => nextTick(measure),
 )
+
 onBeforeUnmount(() => {
   unregisterToolbarAction?.()
   stopResize?.(true)

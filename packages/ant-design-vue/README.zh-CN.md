@@ -4,13 +4,18 @@
 
 使用 Vue 3 和 FormMaking 构建设计器或填写页面时，可通过本包注册 17 类 Ant Design Vue 基础字段及卡片容器。
 
-## 安装
+## 安装与源码接入
 
-安装依赖：
+本字段库通过主仓库和社区仓库的 `packages/ant-design-vue` 提供源码，不再发布 npm 包。字段库中只有 shadcn 提供官方 npm 包。
+
+在仓库根目录安装依赖并启动示例：
 
 ```sh
-pnpm add @form-making/ant-design-vue@beta @form-making/core@beta @form-making/renderer@beta @form-making/ui@beta vue@^3.5.0
+pnpm install
+pnpm --filter playground dev
 ```
+
+在示例中选择 Ant Design Vue。工作区应用通过 `"@form-making/ant-design-vue": "workspace:*"` 引用本地字段包，沿用仓库的 Vite 和 TypeScript 源码解析配置。独立项目需要接入字段源码及相应构建配置，或自行构建分发。
 
 ## 注册字段
 
@@ -28,7 +33,7 @@ const fields = [inputField, selectField, datePickerField]
 
 在仓库中运行 `pnpm --filter playground dev`，选择 Ant Design Vue，再拖入输入框并打开预览验证数据更新。
 
-完整版另提供弹窗容器。本包不包含颜色选择器和子表；其他布局可组合已有 shadcn 布局字段。
+完整版另提供弹窗容器。本包不包含颜色选择器；其他布局可组合已有 shadcn 布局字段。
 
 ## 容器字段
 
@@ -70,3 +75,25 @@ const card = {
 新建字段的 `defaultSchema.props` 显式提供固定的原生属性默认值。尺寸、虚拟滚动等全局配置，以及搜索、弹层方向、日期格式和自动提示等动态默认继续保持缺省。无自然值的文本和限制属性也保留缺省；已有表单、导入和复制的字段不会自动补齐属性。Input 的 `clearable` 保留缺省，避免原生组件因显式传入 `false` 而增加外层结构。
 
 字段源文件按 `src/fields/<字段名>/index.ts`、`XxxControl.vue`、`locale.ts` 组织，复杂类型单独放在字段目录的 `types.ts`。新增文案通过 core 的 `defineFieldLocale()` 和 `useFieldLocale()` 声明与读取。
+
+## 标签页布局
+
+在 `fields` 中同时注册本包的 `tabsField` 和 `tabPaneField`，仅将 `tabs` 加入 `palette` 的容器组。拖入后包含两个空页签，通过管理页签调整标题、顺序和默认页。页签内字段沿用父级数据作用域。
+
+属性面板的 `tabPosition` 支持上、下、左、右，默认顶部。`type` 支持 `line`（默认）和 `card`。
+
+`defaultActiveValue` 引用页签的 `value`，同一布局内的 `value` 必须唯一。填写时隐藏页签不显示，禁用页签不可选择；已访问的内容在切换后保留。打印按顺序展开全部可见页签。
+
+标签页尺寸跟随表单的 `sm / md / lg`，映射为原生 `small / middle / large`，不提供独立尺寸设置。
+
+## 子表单
+
+将 `inlineSubFormField`、`cardSubFormField` 与子字段一同注册，分别使用 `sub-form-inline` 和 `sub-form-card`，通过 `items` 定义记录模板，数据为对象数组。两者均支持新增、复制、删除和上下移动。基础子表还支持勾选批量操作、竖向边框和单元格垂直对齐。
+
+完整版另提供 `dialogSubFormField`（`sub-form-dialog`），支持摘要列 `summaryColumns`、弹窗宽度 `dialogWidth` 和正文最大高度 `bodyMaxHeight`。编辑时创建草稿，取消丢弃修改，保存通过校验后更新记录。社区版不包含此字段。
+
+## 折叠面板
+
+同时注册 `accordionField` 和 `accordionItemField`，仅将 `accordion` 加入容器物料组。新建容器包含两个面板，默认多项展开且首项展开。通过属性面板管理标题、顺序、展开模式和默认展开项。
+
+`accordion.props.type` 支持 `single` 和 `multiple`，`defaultExpandedValues` 保存面板项 `props.value` 的数组。面板项使用 `children` 承载字段，不增加表单数据层级。展开状态不写入填写数据；打印按顺序展开全部可见面板。

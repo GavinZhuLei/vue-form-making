@@ -8,8 +8,10 @@ defineOptions({ name: 'FmCardLayoutPrint', inheritAttrs: false })
 
 const form = inject(FORM_CONTEXT_KEY)
 const context = inject<FieldContainerContext | undefined>(FIELD_CONTAINER_CONTEXT_KEY, undefined)
+
 const size = computed(() => {
   const meta = context?.node.meta
+
   return (meta?.customForm ? meta.size : undefined) ?? form?.size.value ?? 'md'
 })
 </script>

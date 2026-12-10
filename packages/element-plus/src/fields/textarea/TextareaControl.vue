@@ -21,8 +21,11 @@ defineProps<
     modelValue?: string
   }
 >()
+
 const elementLocale = useElementLocale()
+
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
+
 const validationState = useElementValidation()
 </script>
 

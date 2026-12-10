@@ -70,18 +70,32 @@ export const gridField = defineField<GridFieldProps>({
     // columns 是哨兵 prop, 仅占位让属性面板生成一行.
     // 用字符串标记 'childList' 引用 designer 内置的 ChildListSetter, 由 resolvePanelRow
     // 渲染时查 BUILTIN_SETTERS 解析, 避免 字段包导入 designer (依赖方向红线).
-    // ChildListSetter 通过 useFieldContext() 操作 grid.children, setterProps 适配:
-    //   childType: 新建列的类型; spanProp: 就地编辑的 prop; spanMin/spanMax: 范围; minCount: 最少列数.
     propsConfig: {
       columns: {
         label: '',
         setter: 'childList',
         setterProps: {
           childType: 'grid-item',
-          spanProp: ({ device }) => (device === 'mobile' ? 'xsSpan' : 'mdSpan'),
-          spanFallbackProps: ['span'],
-          spanMin: 1,
-          spanMax: 24,
+
+          properties: ({ device }) => [
+            {
+              name: device === 'mobile' ? 'xsSpan' : 'mdSpan',
+              label: t('props.span'),
+              setter: 'number',
+              setterProps: {
+                min: 1,
+                max: 24,
+                integer: true,
+                controls: true,
+                restoreDefaultOnEmpty: true,
+                defaultValue: 1,
+                inlineStart: t('props.span'),
+                inlineEnd: '/ 24',
+              },
+              fallbackProps: ['span'],
+            },
+          ],
+
           minCount: 1,
         },
       },

@@ -5,5 +5,6 @@ import { useRendererLocale } from '@form-making/renderer/shared'
 
 export function useAntLocale() {
   const { locale } = useRendererLocale()
+
   return computed(() => (locale.value.code.startsWith('zh') ? zhCN : enUS))
 }

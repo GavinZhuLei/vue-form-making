@@ -37,12 +37,16 @@ const props = defineProps<
     }
 >()
 const emit = defineEmits<{ actionClick: [buttonId: string] }>()
+
 const context = inject<FieldContainerContext | undefined>(FIELD_CONTAINER_CONTEXT_KEY, undefined)
+
 const designing = computed(() => context?.surface === 'design')
+
 const { t } = useRendererLocale()
 const elementLocale = useElementLocale()
 const { themeClass, themeStyle } = useElementTheme()
 const { overlayContainer } = useConfigProvider()
+
 const menuOptions = computed(() =>
   overlayContainer?.value
     ? {
@@ -59,11 +63,14 @@ const headerActions = computed(
 const footerActions = computed(
   () => props.actionButtons?.filter((action) => action.props?.position === 'footer') ?? [],
 )
+
 const actionLabel = (action: ActionButton) =>
   (typeof action.props?.label === 'string' ? action.props.label.trim() : '') || t('event.button')
+
 function runAction(id: string) {
   if (!props.disabled && !designing.value) emit('actionClick', id)
 }
+
 const cardPadding = computed(() =>
   typeof props.padding === 'number' && Number.isFinite(props.padding)
     ? Math.max(0, props.padding)
@@ -76,6 +83,7 @@ const shellStyle = computed(() => ({
   ),
   // 原生分区共享内边距，底栏仍由 ElCard 铺满，不需要外层打印补偿。
   '--el-card-padding': `${cardPadding.value}px`,
+  padding: 0,
 }))
 </script>
 <template>

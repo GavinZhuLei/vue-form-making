@@ -20,6 +20,7 @@ export const cardActionButton: ActionButtonDefinition = {
     ),
   ),
 }
+
 export const cardActionArea: ActionAreaDefinition = {
   button: cardActionButton,
   createBy: 'position',
@@ -38,8 +39,10 @@ export const cardActionArea: ActionAreaDefinition = {
     },
     shape: {
       ...buttonField.design?.propsConfig?.shape,
+
       normalize: ({ field, value }) =>
         field.props?.position === 'footer' && value === 'circle' ? 'default' : value,
+
       setterProps: {
         options: ({ field }) =>
           ['default', ...(field.props?.position === 'header' ? ['circle'] : []), 'round'].map(
@@ -48,5 +51,6 @@ export const cardActionArea: ActionAreaDefinition = {
       },
     },
   },
+
   group: (props) => (props.position === 'header' ? t('header') : t('footerPosition')),
 }

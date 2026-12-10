@@ -29,14 +29,19 @@ const props = withDefaults(
     readonly: undefined,
   },
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
 const antSize = useAntSize(() => props.size)
+
 const emit = defineEmits<{ 'update:modelValue': [value: Array<string | number>] }>()
+
 function update(value: unknown) {
   if (props.readonly || props.disabled) return
+
   emit('update:modelValue', (value ?? []) as Array<string | number>)
 }
+
 const validationState = useAntValidation()
 </script>
 

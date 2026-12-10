@@ -2,6 +2,7 @@ import { defineField, useFieldLocale, type FieldDefinition } from '@form-making/
 import { valueEvents, isObjectRecord, rendererComposer } from '@form-making/renderer/shared'
 import SubFormCanvas from './SubFormCanvas.vue'
 import { subFormLocale } from './locale'
+
 const { t } = useFieldLocale(subFormLocale)
 const { t: subFormT } = rendererComposer.scope('subForm')
 type SubFormVariant = 'inline' | 'card'
@@ -19,7 +20,9 @@ export function createSubFormField(
     type: `sub-form-${variant}`,
     virtualization: { children: 'list' },
     valueType: 'object',
+
     validateValue: (value) => Array.isArray(value) && value.every(isObjectRecord),
+
     title: t(variant),
     icon: {
       kind: 'component',

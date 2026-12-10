@@ -5,6 +5,7 @@ import type { TimePickerFieldProps } from './index'
 
 defineOptions({ inheritAttrs: false })
 defineProps<{ value: unknown; fieldProps: Readonly<TimePickerFieldProps> }>()
+
 const { t } = useRendererLocale()
 </script>
 

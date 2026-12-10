@@ -22,15 +22,21 @@ const props = defineProps<
   }
 >()
 const emit = defineEmits<{ (e: 'click', event: MouseEvent): void }>()
+
 const { t } = useRendererLocale()
 const selectedIcon = useCatalogIcon(() => props.icon)
+
 const iconComponent = computed(() => toRaw(selectedIcon.value?.component))
+
 const iconImage = useTemplateRef<HTMLImageElement>('iconImage')
+
 const loadedImage = shallowRef<HTMLImageElement | null>(null)
+
 watch(iconImage, (image) => {
   // 已完成的图片可能在客户端接管前就触发了加载事件。
   loadedImage.value = image?.complete && image.naturalWidth > 0 ? image : null
 })
+
 const showIcon = computed(
   () =>
     !!iconComponent.value || (iconImage.value !== null && iconImage.value === loadedImage.value),

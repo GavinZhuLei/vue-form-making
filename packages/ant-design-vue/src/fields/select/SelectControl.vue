@@ -29,19 +29,24 @@ const props = withDefaults(
     virtual: undefined,
   },
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
 const antSize = useAntSize(() => props.size)
+
 const emit = defineEmits<{
   'update:modelValue': [value: string | number | Array<string | number> | null]
 }>()
+
 function update(value: unknown) {
   if (props.readonly || props.disabled) return
+
   emit(
     'update:modelValue',
     (value ?? (props.multiple ? [] : null)) as NonNullable<typeof props.modelValue> | null,
   )
 }
+
 const validationState = useAntValidation()
 </script>
 

@@ -39,25 +39,34 @@ const props = withDefaults(
   },
 )
 const emit = defineEmits<{ actionClick: [buttonId: string] }>()
+
 const context = inject<FieldContainerContext | undefined>(FIELD_CONTAINER_CONTEXT_KEY, undefined)
+
 const designing = computed(() => context?.surface === 'design')
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
 const antSize = useAntSize(() => props.size)
 const { overlayContainer } = useConfigProvider()
+
 const getPopupContainer = () => overlayContainer?.value ?? document.body
+
 const { t } = useRendererLocale()
+
 const headerActions = computed(
   () => props.actionButtons?.filter((action) => action.props?.position === 'header') ?? [],
 )
 const footerActions = computed(
   () => props.actionButtons?.filter((action) => action.props?.position === 'footer') ?? [],
 )
+
 const actionLabel = (action: ActionButton) =>
   (typeof action.props?.label === 'string' ? action.props.label.trim() : '') || t('event.button')
+
 function runAction(id: string) {
   if (!props.disabled && !designing.value) emit('actionClick', id)
 }
+
 const padding = computed(() =>
   typeof props.padding === 'number' && Number.isFinite(props.padding)
     ? Math.max(0, props.padding)
@@ -86,7 +95,7 @@ const shellStyle = computed(() => ({
       :hoverable="hoverable"
       :size="antSize === 'small' ? 'small' : 'default'"
       :head-style="{ padding: `${padding}px` }"
-      :body-style="{ padding: `${padding}px` }"
+      :body-style="{ padding: 0 }"
     >
       <template v-if="title || description || headerActions.length" #title>
         <div class="fm-ant-card-header">
@@ -142,8 +151,12 @@ const shellStyle = computed(() => ({
           </div>
         </div>
       </template>
-      <div class="space-y-4"><slot /></div>
-      <div v-if="footer || footerActions.length" class="fm-ant-card-footer">
+      <div class="space-y-4" :style="{ padding: `${padding}px` }"><slot /></div>
+      <div
+        v-if="footer || footerActions.length"
+        class="fm-ant-card-footer"
+        :style="{ padding: `${padding}px` }"
+      >
         <div v-if="footer" class="fm-ant-card-footer-text">{{ footer }}</div>
         <div
           v-if="footerActions.length"
@@ -169,6 +182,8 @@ const shellStyle = computed(() => ({
 
 <style scoped>
 .fm-ant-card {
+  /* 原生 margin 重置不能覆盖宿主的纵向字段间距。 */
+  margin-block: revert-layer;
   min-width: 0;
   width: 100%;
 }

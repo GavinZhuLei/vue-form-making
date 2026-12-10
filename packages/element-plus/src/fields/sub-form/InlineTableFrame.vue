@@ -3,6 +3,7 @@ defineOptions({ name: 'FmInlineTableFrame' })
 import { computed } from 'vue'
 import { Form, ScrollArea, type FormSize } from '@form-making/ui'
 import type { InlineSubFormProps } from './types'
+
 const props = withDefaults(
   defineProps<{
     size?: FormSize
@@ -19,6 +20,7 @@ const props = withDefaults(
     fixedColumns: false,
   },
 )
+
 const density = computed(
   () =>
     ({

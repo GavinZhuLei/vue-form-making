@@ -19,9 +19,12 @@ export const radioGroupField = defineField<RadioGroupFieldProps>({
   title: t('title'),
   icon: { kind: 'component', component: CircleDot },
   component: RadioGroupControl,
+
   valueType: (field) =>
     field.props?.optionsMode === 'dataSource' ? 'object' : optionValueType(field.props?.options),
+
   validateValue: (value) => value === null || isOptionValue(value),
+
   events: valueEvents,
   defaultSchema: {
     name: 'radioGroup',
@@ -53,6 +56,7 @@ export const radioGroupField = defineField<RadioGroupFieldProps>({
         label: t('props.buttonStyle'),
         setter: 'enum',
         setterProps: { options: ['outline', 'solid'].map((value) => ({ label: value, value })) },
+
         visible: ({ field }) => field.props?.optionType === 'button',
       },
       readonly: { label: t('props.readonly'), setter: 'boolean' },

@@ -15,9 +15,11 @@ export const timePickerField = defineField<TimePickerFieldProps>({
   title: t('title'),
   icon: { kind: 'component', component: Clock },
   component: TimePickerControl,
+
   validateValue: (value, field) =>
     value === null ||
     isDateValue(value, dateFormat('time', field.props?.format as string | undefined)),
+
   events: focusValueEvents,
   defaultSchema: {
     name: 'timePicker',

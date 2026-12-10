@@ -25,8 +25,10 @@ export function useElementTheme() {
       variables[`--el-color-primary-light-${level}`] =
         `color-mix(in srgb, var(--el-color-primary), ${dark ? 'var(--el-bg-color)' : 'white'} ${level * 10}%)`
     }
+
     return variables
   })
+
   return { themeClass, themeStyle }
 }
 
@@ -34,8 +36,10 @@ export function useElementTheme() {
 export function useElementPopperTheme() {
   const theme = useElementTheme()
   const attrs = useAttrs()
+
   return {
     ...theme,
+
     // 每次渲染读取最新 attrs，避免只修改透传属性时复用旧配置。
     popperProps: (): { popperClass: string; popperStyle: StyleValue } => ({
       popperClass: normalizeClass([

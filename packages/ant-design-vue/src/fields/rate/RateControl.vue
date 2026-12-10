@@ -25,11 +25,15 @@ const props = withDefaults(
     readonly: undefined,
   },
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
+
 const emit = defineEmits<{ 'update:modelValue': [value: number] }>()
+
 function update(value: unknown) {
   if (props.readonly || props.disabled) return
+
   emit('update:modelValue', Number(value))
 }
 </script>

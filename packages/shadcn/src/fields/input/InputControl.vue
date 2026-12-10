@@ -65,6 +65,7 @@ const emit = defineEmits<{
 
 const value = computed<string | number>({
   get: () => (props.modelValue ?? '') as string | number,
+
   set: (next) => emit('update:modelValue', next),
 })
 </script>

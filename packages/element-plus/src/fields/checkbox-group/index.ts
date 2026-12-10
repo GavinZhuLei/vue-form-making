@@ -16,7 +16,9 @@ export const checkboxGroupField = defineField<CheckboxGroupFieldProps>({
   icon: { kind: 'component', component: ListChecks },
   component: CheckboxGroupControl,
   valueType: 'object',
+
   validateValue: (value) => isOptionValueArray(value),
+
   events: valueEvents,
   defaultSchema: {
     name: 'checkboxGroup',
@@ -38,6 +40,7 @@ export const checkboxGroupField = defineField<CheckboxGroupFieldProps>({
       border: {
         label: t('props.border'),
         setter: 'boolean',
+
         visible: ({ field }) => field.props?.button !== true,
       },
       min: { label: t('props.min'), setter: 'number' },

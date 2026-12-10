@@ -15,7 +15,9 @@ export const checkboxGroupField = defineField<CheckboxGroupFieldProps>({
   icon: { kind: 'component', component: ListChecks },
   component: CheckboxGroupControl,
   valueType: 'object',
+
   validateValue: (value) => value === null || isOptionValueArray(value),
+
   events: valueEvents,
   defaultSchema: {
     name: 'checkboxGroup',

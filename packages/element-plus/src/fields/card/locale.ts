@@ -1,4 +1,5 @@
 import { defineFieldLocale } from '@form-making/core'
+
 export const cardLocale = defineFieldLocale({
   defaultLocale: 'zh-CN',
   messages: {

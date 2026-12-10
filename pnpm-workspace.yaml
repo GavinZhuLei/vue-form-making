@@ -8,7 +8,7 @@ allowBuilds:
   unrs-resolver: true
   vue-demi: true
 overrides:
-  '@form-making/core': '4.0.0-beta.1'
-  '@form-making/ui': '1.0.0-beta.1'
-  '@form-making/renderer': '4.0.0-beta.1'
-  '@form-making/designer': '4.0.0-beta.1'
+  '@form-making/core': '4.0.0-beta.2'
+  '@form-making/ui': '1.0.0-beta.2'
+  '@form-making/renderer': '4.0.0-beta.2'
+  '@form-making/designer': '4.0.0-beta.2'

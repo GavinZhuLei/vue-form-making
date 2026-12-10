@@ -17,7 +17,9 @@ export const checkboxField = defineField<CheckboxFieldProps>({
   component: CheckboxControl,
   printComponent: CheckboxPrint,
   valueType: 'boolean',
+
   validateValue: (value) => value === null || typeof value === 'boolean',
+
   events: valueEvents,
   defaultSchema: {
     name: 'checkbox',

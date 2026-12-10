@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<{ invalid?: boolean } & Partial<TableCell
   horizontalAlign: 'stretch',
   verticalAlign: 'top',
 })
+
 const horizontal = computed(
   () =>
     ({ start: 'flex-start', center: 'center', end: 'flex-end', stretch: 'flex-start' })[
@@ -20,7 +21,9 @@ const horizontal = computed(
 const vertical = computed(
   () => ({ top: 'flex-start', middle: 'center', bottom: 'flex-end' })[props.verticalAlign],
 )
+
 const context = inject<FieldContainerContext | undefined>(FIELD_CONTAINER_CONTEXT_KEY, undefined)
+
 // 只限制设计态的投放区域，填写态仍按内容决定最小高度。
 const designStyles = computed(() =>
   context?.surface === 'design' ? { minHeight: '50px' } : undefined,

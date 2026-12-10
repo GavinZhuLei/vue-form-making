@@ -6,15 +6,18 @@ Use Element Plus fields in your Vue application. Each definition works with both
 
 This package provides input, selection, date, and time fields, as well as cards, inline subforms, and card subforms. Available definitions are exposed through the package's public exports.
 
-## Install
+## Install from source
 
-Use a Vue 3.5+ project with CSS import support, such as Vue with Vite. Install from the `beta` tag:
+This field library is provided as source in `packages/element-plus` in the main and community repositories. It is no longer published to npm. Among the field libraries, only shadcn has an official npm package.
+
+Install dependencies and start the example from the repository root:
 
 ```sh
-pnpm add @form-making/element-plus@beta @form-making/renderer@beta vue@^3.5.0
+pnpm install
+pnpm --filter playground dev
 ```
 
-Element Plus is a dependency of this package; this example does not require a separate installation. Component entries load the required styles.
+Select Element Plus in the example. Workspace applications reference the local field package with `"@form-making/element-plus": "workspace:*"` and use the repository's Vite and TypeScript source resolution settings. Standalone projects need the field sources and matching build configuration, or a package they build themselves.
 
 ## Render a form
 
@@ -56,3 +59,19 @@ Choose packages for your use case:
 - [@form-making/renderer](https://www.npmjs.com/package/@form-making/renderer): Render form pages.
 - [@form-making/designer](https://www.npmjs.com/package/@form-making/designer): Embed the visual designer.
 - [@form-making/core](https://www.npmjs.com/package/@form-making/core): Define fields and designer configuration.
+
+## Tabs layout
+
+Register both `tabsField` and `tabPaneField` from this package in `fields`; add only `tabs` to the container palette. New layouts include two tabs. Use the tab manager to edit titles, order, and the default tab.
+
+`tabPosition` supports `top` (default), `bottom`, `left`, and `right`. `type` supports `""` (default), `card`, and `border-card`.
+
+`defaultActiveValue` references the unique `value` of a child pane. Switching tabs preserves visited content and form values. Printing expands all visible panes in order.
+
+The default underline style stores `type: ''`; the property panel maps its empty option to this native value. Element Plus Tabs has no native size property.
+
+## Accordion
+
+Register both `accordionField` and `accordionItemField`, and add only `accordion` to the container palette. New containers have two panels with the first expanded. Use the property panel to manage titles, order, expansion mode, and default expanded panels.
+
+`type` accepts `single` or `multiple`; `defaultExpandedValues` contains panel `props.value` identifiers. Panels contain fields through `children` without adding a data scope. Expansion does not update form data. Printing expands every visible panel.

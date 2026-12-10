@@ -4,13 +4,18 @@
 
 Register 17 basic Ant Design Vue field types and a card container in a FormMaking designer or form built with Vue 3.
 
-## Install
+## Install from source
 
-Install the packages:
+This field library is provided as source in `packages/ant-design-vue` in the main and community repositories. It is no longer published to npm. Among the field libraries, only shadcn has an official npm package.
+
+Install dependencies and start the example from the repository root:
 
 ```sh
-pnpm add @form-making/ant-design-vue@beta @form-making/core@beta @form-making/renderer@beta @form-making/ui@beta vue@^3.5.0
+pnpm install
+pnpm --filter playground dev
 ```
+
+Select Ant Design Vue in the example. Workspace applications reference the local field package with `"@form-making/ant-design-vue": "workspace:*"` and use the repository's Vite and TypeScript source resolution settings. Standalone projects need the field sources and matching build configuration, or a package they build themselves.
 
 ## Register fields
 
@@ -28,7 +33,7 @@ Controls use `modelValue` and `update:modelValue`. Theme and language follow the
 
 In this repository, run `pnpm --filter playground dev`, select Ant Design Vue, drag in an input, and open the preview to verify value updates.
 
-The full edition also includes a dialog container. Color pickers and subforms are outside this package. Compose other layouts with the existing shadcn layout fields.
+The full edition also includes a dialog container. Color pickers are outside this package. Compose other layouts with the existing shadcn layout fields.
 
 ## Field settings and localization
 
@@ -65,3 +70,25 @@ The full edition exports `dialogField`, `DialogControl`, and `DialogFieldProps`.
 Dialogs use Ant Modal on desktop and mobile. Settings are `title`, `description`, `bodyMaxHeight`, `showClose`, `alignCenter`, `cancelText`, and `confirmText`; desktop width comes from `styles.width`. Mobile and local previews constrain dialogs to their viewport. Dragging and fullscreen are not provided. Dialog exports, sources, and Playground entries are removed from the community edition.
 
 The full Playground composes the existing shadcn `absoluteLayoutField` at the application level. It can contain Ant fields and is excluded from the community edition; this package does not depend on shadcn.
+
+## Tabs layout
+
+Register both `tabsField` and `tabPaneField` from this package in `fields`; add only `tabs` to the container palette. New layouts include two tabs. Use the tab manager to edit titles, order, and the default tab.
+
+`tabPosition` supports `top` (default), `bottom`, `left`, and `right`. `type` supports `line` (default) and `card`.
+
+`defaultActiveValue` references the unique `value` of a child pane. Switching tabs preserves visited content and form values. Printing expands all visible panes in order.
+
+Tabs inherits the form size (`sm` / `md` / `lg`), mapped to native `small` / `middle` / `large`.
+
+## Subforms
+
+Register `inlineSubFormField` or `cardSubFormField` together with their child fields. Use `sub-form-inline` or `sub-form-card`, define the record template in `items`, and bind an array of objects. Both support adding, copying, deleting, and moving records. Inline subforms also support selection, batch operations, vertical borders, and cell alignment.
+
+The full edition provides `dialogSubFormField` (`sub-form-dialog`) with `summaryColumns`, `dialogWidth`, and `bodyMaxHeight`. Editing creates a draft; cancel discards it, and save validates before updating the record. The community edition excludes this field.
+
+## Accordion
+
+Register both `accordionField` and `accordionItemField`, and add only `accordion` to the container palette. New containers have two panels with the first expanded. Use the property panel to manage titles, order, expansion mode, and default expanded panels.
+
+`type` accepts `single` or `multiple`; `defaultExpandedValues` contains panel `props.value` identifiers. Panels contain fields through `children` without adding a data scope. Expansion does not update form data. Printing expands every visible panel.

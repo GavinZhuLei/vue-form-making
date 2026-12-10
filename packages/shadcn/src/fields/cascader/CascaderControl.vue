@@ -31,8 +31,10 @@ const modelValue = computed(() => {
   const value = props.modelValue
   if (props.multiple) {
     if (!Array.isArray(value)) return []
+
     return value
   }
+
   return value ?? null
 })
 </script>

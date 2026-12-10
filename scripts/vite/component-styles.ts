@@ -193,6 +193,8 @@ export function componentStyles(
   const dependencies = new Map<string, Set<string>>()
   const cache = new Map<string, Promise<{ css: string; files: Set<string> }>>()
   const getParts = () => (parts ??= themeParts(uiSource, published))
+  const changesBaseCandidates = (file: string) =>
+    !published && file.startsWith(`${uiSource}/`) && /\.(vue|ts)$/.test(file)
   // 开发态工具类由 utilities 统一提供，只有这些来源还需要独立的组件样式。
   // 导入与生成共用此判定，避免为普通组件创建只有层顺序声明的空样式表。
   function ownerStyleSources(owner: string) {
@@ -293,12 +295,20 @@ export function componentStyles(
       },
       configureServer(server) {
         // 新增和删除文件不会进入 handleHotUpdate，也要刷新共享工具类候选。
-        const refreshUtilities = (file: string) => {
+        const refreshUtilities = async (file: string) => {
           if (!/\.(vue|ts)$/.test(file) || !roots.some((root) => file.startsWith(`${root}/`)))
             return
+          const baseChanged = changesBaseCandidates(file)
+          if (baseChanged) parts = undefined
           cache.clear()
-          const module = server.moduleGraph.getModuleById(utilitiesId)
-          if (module) void server.reloadModule(module)
+          // 基础层包含按 UI 候选生成的关键帧，必须和引用它们的工具类一起刷新。
+          for (const id of baseChanged ? [baseId, utilitiesId] : [utilitiesId]) {
+            const module = server.moduleGraph.getModuleById(id)
+            if (module) {
+              server.moduleGraph.invalidateModule(module)
+              await server.reloadModule(module)
+            }
+          }
         }
         server.watcher.on('add', refreshUtilities)
         server.watcher.on('unlink', refreshUtilities)
@@ -437,12 +447,13 @@ export function componentStyles(
       async handleHotUpdate(context) {
         const theme = parts ? await parts : undefined
         const sharedChanged = context.file === themeFile || !!theme?.files.has(context.file)
+        const baseChanged = sharedChanged || changesBaseCandidates(context.file)
         const affected = [...dependencies].filter(
           ([, files]) => sharedChanged || files.has(context.file),
         )
         // 缓存键中的 CSS 导入路径没有变化，文件内容变化仍必须淘汰旧编译结果。
-        if (sharedChanged || affected.length) cache.clear()
-        if (sharedChanged) parts = undefined
+        if (baseChanged || affected.length) cache.clear()
+        if (baseChanged) parts = undefined
         const modules = new Set(context.modules)
         for (const [id] of affected) {
           const module = context.server.moduleGraph.getModuleById(id)
@@ -451,7 +462,7 @@ export function componentStyles(
             modules.add(module)
           }
         }
-        if (sharedChanged) {
+        if (baseChanged) {
           const base = context.server.moduleGraph.getModuleById(baseId)
           if (base) {
             context.server.moduleGraph.invalidateModule(base)

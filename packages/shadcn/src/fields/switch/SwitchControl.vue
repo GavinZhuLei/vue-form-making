@@ -35,6 +35,7 @@ const props = withDefaults(
 )
 
 const { size: contextSize } = useConfigProvider()
+
 const textSizeClass = computed(() => CONTROL_TEXT_SIZE_CLASS[props.size ?? contextSize.value])
 
 const emit = defineEmits<{

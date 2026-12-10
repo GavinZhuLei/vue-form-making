@@ -17,9 +17,12 @@ export const timePickerField = defineField<TimePickerFieldProps>({
   icon: { kind: 'component', component: Clock },
   component: TimePickerControl,
   printComponent: TimeValuePrint,
+
   valueType: (field) => (field.props?.valueFormat === 'x' ? 'number' : 'string'),
+
   validateValue: (value, field) =>
     validateDateValue(value, { ...field.props, type: 'time' }, false),
+
   events: focusValueEvents,
   defaultSchema: {
     name: 'timePicker',
@@ -46,9 +49,12 @@ export const timePickerField = defineField<TimePickerFieldProps>({
         setterProps: {
           placeholder: ({ field }) =>
             field.props?.placeholder as TimePickerFieldProps['placeholder'],
+
           format: ({ field }) => field.props?.format as TimePickerFieldProps['format'],
+
           valueFormat: ({ field }) =>
             field.props?.valueFormat as TimePickerFieldProps['valueFormat'],
+
           clearable: ({ field }) => field.props?.clearable as TimePickerFieldProps['clearable'],
         },
       },

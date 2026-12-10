@@ -20,14 +20,17 @@ export const selectField = defineField<SelectFieldProps>({
   title: t('title'),
   icon: { kind: 'component', component: ChevronsUpDown },
   component: SelectControl,
+
   valueType: (field) =>
     field.props?.multiple
       ? 'object'
       : field.props?.optionsMode === 'dataSource'
         ? 'object'
         : optionValueType(field.props?.options),
+
   validateValue: (value, field) =>
     value === null || (field.props?.multiple ? isOptionValueArray(value) : isOptionValue(value)),
+
   events: valueEvents,
   defaultSchema: {
     name: 'select',
@@ -68,12 +71,14 @@ export const selectField = defineField<SelectFieldProps>({
         label: t('props.maxTagCount'),
         setter: 'number',
         setterProps: { min: 0, integer: true },
+
         visible: ({ field }) => field.props?.multiple === true,
       },
       maxTagTextLength: {
         label: t('props.maxTagTextLength'),
         setter: 'number',
         setterProps: { min: 0, integer: true },
+
         visible: ({ field }) => field.props?.multiple === true,
       },
       placement: {

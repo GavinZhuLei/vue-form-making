@@ -48,6 +48,7 @@ export const textareaField = defineField<TextareaFieldProps>({
       showWordLimit: {
         label: t('props.showWordLimit'),
         setter: 'boolean',
+
         visible: ({ field }) =>
           typeof field.props?.maxLength === 'number' && field.props.maxLength > 0,
       },

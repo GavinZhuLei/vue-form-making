@@ -24,6 +24,7 @@ export function widthToBreakpoint(width: number): GridBreakpoint {
   for (const key of ORDERED_BREAKPOINTS) {
     if (width >= GRID_BREAKPOINTS[key]) return key
   }
+
   return 'xs'
 }
 
@@ -40,11 +41,14 @@ export function resolveBreakpointValue<T>(
 ): T {
   const order: GridBreakpoint[] = ['xs', 'sm', 'md', 'lg', 'xl']
   const startIdx = order.indexOf(current)
+
   for (let i = startIdx; i >= 0; i--) {
     const key = order[i]
     if (!key) continue
+
     const v = configs[key]
     if (v !== undefined) return v
   }
+
   return defaultValue
 }

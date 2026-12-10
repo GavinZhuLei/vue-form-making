@@ -6,6 +6,7 @@ import CardControl from './CardControl.vue'
 import CardPrint from './CardPrint.vue'
 import type { CardFieldProps } from './types'
 import { cardLocale } from './locale'
+
 const { t } = useFieldLocale(cardLocale)
 export const cardField = defineField<CardFieldProps>({
   type: 'card',

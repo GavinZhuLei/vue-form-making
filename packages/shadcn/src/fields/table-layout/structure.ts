@@ -66,17 +66,20 @@ export function validateTableCell(node: FieldNode): string[] {
       errors.push(`${key} 必须是合法整数`)
   }
   if (p.header !== undefined && typeof p.header !== 'boolean') errors.push('header 必须是布尔值')
+
   const options = {
     direction: ['row', 'column'],
     horizontalAlign: ['start', 'center', 'end', 'stretch'],
     verticalAlign: ['top', 'middle', 'bottom'],
   }
+
   for (const [key, values] of Object.entries(options)) {
     if (p[key] !== undefined && !values.includes(String(p[key]))) errors.push(`${key} 配置无效`)
   }
   if (p.wrap !== undefined && typeof p.wrap !== 'boolean') errors.push('wrap 必须是布尔值')
   if (p.gap !== undefined && (typeof p.gap !== 'number' || !Number.isFinite(p.gap) || p.gap < 0))
     errors.push('gap 必须为非负数')
+
   return errors
 }
 
@@ -96,6 +99,7 @@ export function validateTable(table: FieldNode): string[] {
   if (p.borderColor !== undefined && typeof p.borderColor !== 'string')
     return ['表格边框颜色必须为字符串']
   if (!Number.isSafeInteger(p.rowCount) || Number(p.rowCount) < 1) return ['表格行数必须为正整数']
+
   const widths = p.columnWidths
   if (
     !Array.isArray(widths) ||
@@ -106,9 +110,11 @@ export function validateTable(table: FieldNode): string[] {
     return ['表格列宽必须为有限正数数组']
   if (table.children === undefined || table.items !== undefined) return ['表格必须使用 children']
   if (table.name?.trim() && table.bind !== false) return ['表格布局不能绑定数据']
+
   const cells = table.children
   if (cells.some((cell) => cell.type !== 'table-cell' || validateTableCell(cell).length))
     return ['表格包含非法单元格']
+
   const rectangles = cells.map(cellProps)
   const signature = JSON.stringify([
     p.rowCount,
@@ -117,15 +123,18 @@ export function validateTable(table: FieldNode): string[] {
   ])
   const cached = geometryCache.get(signature)
   const errors = cached ?? validateTableGeometry(Number(p.rowCount), widths.length, rectangles)
+
   geometryCache.delete(signature)
   geometryCache.set(signature, errors)
   if (geometryCache.size > GEOMETRY_CACHE_CAPACITY)
     geometryCache.delete(geometryCache.keys().next().value!)
+
   return [...errors]
 }
 
 export function selectionFor(cell: FieldNode): TableSelection {
   const p = cellProps(cell)
+
   return {
     top: p.row,
     left: p.column,
@@ -141,11 +150,13 @@ export function intersects(a: TableSelection, b: TableSelection): boolean {
 export function expandSelection(table: FieldNode, start: TableSelection): TableSelection {
   const selection = { ...start }
   let changed = true
+
   while (changed) {
     changed = false
     for (const cell of table.children ?? []) {
       const bounds = selectionFor(cell)
       if (!intersects(selection, bounds)) continue
+
       const next = {
         top: Math.min(selection.top, bounds.top),
         left: Math.min(selection.left, bounds.left),
@@ -162,6 +173,7 @@ export function expandSelection(table: FieldNode, start: TableSelection): TableS
       }
     }
   }
+
   return selection
 }
 
@@ -184,6 +196,7 @@ export function commandEnabled(
 ): boolean {
   const cells = selectedCells(table, selection)
   if (!cells.length) return false
+
   const p = tableProps(table)
   if (command === 'merge') return cells.length > 1
   if (command === 'split')
@@ -193,6 +206,7 @@ export function commandEnabled(
   if (command === 'row-delete') return selection.bottom - selection.top + 1 < p.rowCount
   if (command === 'column-delete')
     return selection.right - selection.left + 1 < p.columnWidths.length
+
   return true
 }
 
@@ -203,6 +217,7 @@ export function executeTableCommand(
   command: TableCommand,
 ): FieldNode {
   if (!commandEnabled(table, selection, command)) return table
+
   const original = table.children ?? []
   const selected = selectedCells(table, selection)
   const ids = new Set(selected.map((cell) => cell.id))
@@ -216,11 +231,13 @@ export function executeTableCommand(
       rowSpan: selection.bottom - selection.top + 1,
       colSpan: selection.right - selection.left + 1,
     })
+
     anchor.children = selected.flatMap((cell) => cell.children ?? [])
     children = [...original.filter((cell) => !ids.has(cell.id)), anchor]
   } else if (command === 'split') {
     const anchor = selected[0]!
     const a = cellProps(anchor)
+
     children = original.filter((cell) => cell.id !== anchor.id)
     for (let row = a.row; row < a.row + a.rowSpan; row++) {
       for (let column = a.column; column < a.column + a.colSpan; column++) {
@@ -244,6 +261,7 @@ export function executeTableCommand(
     const after = rowAxis ? selection.bottom : selection.right
     if (command.endsWith('delete')) {
       const count = after - before + 1
+
       children = original.flatMap((cell) => {
         const c = cellProps(cell)
         const overlap = Math.max(
@@ -251,6 +269,7 @@ export function executeTableCommand(
           Math.min(c[position] + c[span] - 1, after) - Math.max(c[position], before) + 1,
         )
         if (overlap === c[span]) return []
+
         return [
           positioned(cell, {
             [position]:
@@ -267,8 +286,10 @@ export function executeTableCommand(
       else props.columnWidths = p.columnWidths.filter((_, index) => index < before || index > after)
     } else {
       const at = command.endsWith('before') ? before : after + 1
+
       children = original.map((cell) => {
         const c = cellProps(cell)
+
         return c[position] >= at
           ? positioned(cell, { [position]: c[position] + 1 })
           : c[position] + c[span] > at
@@ -276,12 +297,14 @@ export function executeTableCommand(
             : cell
       })
       const orthogonalCount = rowAxis ? p.columnWidths.length : p.rowCount
+
       for (let offset = 0; offset < orthogonalCount; offset++) {
         const row = rowAxis ? at : offset
         const column = rowAxis ? offset : at
         if (
           !children.some((cell) => {
             const c = cellProps(cell)
+
             return (
               row >= c.row &&
               row < c.row + c.rowSpan &&
@@ -296,13 +319,16 @@ export function executeTableCommand(
       else {
         const sum = p.columnWidths.reduce((a, b) => a + b, 0)
         const widths = p.columnWidths.map((width) => (width / sum) * p.columnWidths.length)
+
         widths.splice(at, 0, 1)
         props.columnWidths = widths
       }
     }
   }
+
   const widths = props.columnWidths as number[]
   const total = widths.reduce((a, b) => a + b, 0)
+
   props = { ...props, columnWidths: widths.map((width) => width / total) }
   children.sort(
     (a, b) => cellProps(a).row - cellProps(b).row || cellProps(a).column - cellProps(b).column,
@@ -310,11 +336,13 @@ export function executeTableCommand(
   const result = { ...table, props, children }
   const errors = validateTable(result)
   if (errors.length) throw new Error(errors.join('; '))
+
   return result
 }
 
 export function removedFieldCount(before: FieldNode, after: FieldNode): number {
   const ids = new Set((after.children ?? []).map((cell) => cell.id))
+
   return (before.children ?? [])
     .filter((cell) => !ids.has(cell.id))
     .reduce((count, cell) => count + countFields(cell.children ?? []), 0)
@@ -332,7 +360,9 @@ export function resizeColumns(
   const right = result[column + 1]!
   const min = MIN_COLUMN_WIDTH / tableWidth
   const movement = Math.max(min - left, Math.min(right - min, delta / tableWidth))
+
   result[column] = left + movement
   result[column + 1] = right - movement
+
   return result
 }

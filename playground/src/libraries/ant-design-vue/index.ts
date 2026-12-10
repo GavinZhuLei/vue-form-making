@@ -1,6 +1,9 @@
+import { tabsField, tabPaneField } from '@form-making/ant-design-vue'
 import { defineConfig } from '@form-making/core'
 import { builtinActions, builtinExpressionFunctions } from '@form-making/renderer'
 import {
+  inlineSubFormField,
+  cardSubFormField,
   cardField,
   inputField,
   textareaField,
@@ -31,7 +34,11 @@ import {
 import { paletteT } from '../../locale'
 export const config = defineConfig({
   fields: [
+    tabsField,
+    tabPaneField,
     groupField,
+    inlineSubFormField,
+    cardSubFormField,
     cardField,
     flexField,
     gridField,
@@ -62,7 +69,7 @@ export const config = defineConfig({
     {
       key: 'container',
       title: paletteT('palette.container'),
-      fields: ['group', 'card', 'flex', 'grid', 'table-layout'],
+      fields: ['group', 'grid', 'card', 'flex', 'tabs', 'table-layout'],
     },
     {
       key: 'basic',
@@ -86,5 +93,10 @@ export const config = defineConfig({
       ],
     },
     { key: 'general', title: paletteT('palette.general'), fields: ['alert', 'button'] },
+    {
+      key: 'sub-form',
+      title: paletteT('palette.subForm'),
+      fields: ['sub-form-inline', 'sub-form-card'],
+    },
   ],
 })

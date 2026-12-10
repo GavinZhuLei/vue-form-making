@@ -33,8 +33,11 @@ const { t } = useFieldLocale(radioGroupLocale)
  */
 export const radioGroupField = defineField<RadioGroupFieldProps>({
   type: 'radioGroup',
+
   validateValue: (value) => value === null || isOptionValue(value),
+
   valueType: (field) => optionValueType(field.props?.options),
+
   title: t('title'),
   icon: { kind: 'component', component: CircleDot },
   component: RadioGroupControl,
@@ -69,6 +72,7 @@ export const radioGroupField = defineField<RadioGroupFieldProps>({
           options: [
             { label: t('variant.default'), value: 'default' },
             { label: t('variant.button'), value: 'button' },
+            { label: t('variant.segmented'), value: 'segmented' },
           ],
         },
       },

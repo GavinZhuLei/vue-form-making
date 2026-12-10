@@ -15,7 +15,9 @@ export const cascaderField = defineField<CascaderFieldProps>({
   icon: { kind: 'component', component: ListTree },
   component: CascaderControl,
   valueType: 'object',
+
   validateValue: (value) => value === null || isOptionValueArray(value),
+
   events: valueEvents,
   defaultSchema: {
     name: 'cascader',

@@ -18,6 +18,7 @@ withDefaults(defineProps<InlineSubFormProps>(), {
   showSelection: false,
 })
 defineSlots<{ default?: (props: FieldContainerSlotProps) => unknown }>()
+
 const { t } = useRendererLocale()
 </script>
 

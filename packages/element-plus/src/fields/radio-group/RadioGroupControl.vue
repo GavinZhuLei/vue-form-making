@@ -22,7 +22,9 @@ defineProps<
     modelValue?: OptionValue | null
   }
 >()
+
 const elementLocale = useElementLocale()
+
 const emit = defineEmits<{ 'update:modelValue': [value: OptionValue | null] }>()
 </script>
 

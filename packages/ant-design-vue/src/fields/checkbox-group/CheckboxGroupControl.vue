@@ -6,7 +6,9 @@ import { useAntLocale } from '../../utils/useAntLocale'
 import type { CheckboxGroupFieldProps } from './types'
 
 defineOptions({ name: 'CheckboxGroupControl', inheritAttrs: false })
+
 const NativeCheckboxGroup = NativeCheckbox.Group
+
 const props = withDefaults(
   defineProps<
     Omit<CheckboxGroupFieldProps, 'defaultValue'> & {
@@ -19,11 +21,15 @@ const props = withDefaults(
   >(),
   { id: undefined, ariaDescribedby: undefined, modelValue: undefined, readonly: undefined },
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
+
 const emit = defineEmits<{ 'update:modelValue': [value: Array<string | number>] }>()
+
 function update(value: unknown) {
   if (props.readonly || props.disabled) return
+
   emit('update:modelValue', (value ?? []) as Array<string | number>)
 }
 </script>
@@ -33,6 +39,7 @@ function update(value: unknown) {
     <NativeCheckboxGroup
       v-bind="$attrs"
       :id="id"
+      class="fm-ant-checkbox-group"
       :aria-invalid="invalid || undefined"
       :aria-describedby="ariaDescribedby"
       :disabled="disabled || readonly"
@@ -42,3 +49,10 @@ function update(value: unknown) {
     />
   </NativeConfigProvider>
 </template>
+
+<style scoped>
+/* 原生组的 align-self: center 会覆盖宿主的内容对齐。 */
+.fm-ant-checkbox-group {
+  align-self: auto;
+}
+</style>

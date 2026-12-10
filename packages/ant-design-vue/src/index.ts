@@ -35,3 +35,14 @@ export { alertField, AlertControl } from './fields/alert'
 export type { AlertFieldProps } from './fields/alert'
 export { buttonField, ButtonControl } from './fields/button'
 export type { ButtonFieldProps } from './fields/button'
+
+export { tabsField, tabPaneField, TabsControl, TabPaneControl } from './fields/tabs'
+export type { TabsFieldProps, TabPaneProps } from './fields/tabs'
+
+export {
+  inlineSubFormField,
+  cardSubFormField,
+  InlineSubFormControl,
+  CardSubFormControl,
+} from './fields/sub-form'
+export type { InlineSubFormProps, CardSubFormProps } from './fields/sub-form'

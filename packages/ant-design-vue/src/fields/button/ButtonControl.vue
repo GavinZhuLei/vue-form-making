@@ -22,9 +22,11 @@ const props = withDefaults(
     ghost: undefined,
   },
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
 const antSize = useAntSize(() => props.size)
+
 const emit = defineEmits<{ click: [event: MouseEvent] }>()
 </script>
 

@@ -14,6 +14,7 @@ export function inlineColumnWidth(node: FieldNode): string | number | undefined 
 /** 列头复用字段的左右内边距，上下内边距固定为零，保持与 footer 等高。 */
 export function inlineColumnHeaderStyles(node: FieldNode) {
   const styles = resolveFieldStyles(node.styles)
+
   return {
     padding: styles.padding,
     ...(styles.paddingLeft !== undefined ? { paddingLeft: styles.paddingLeft } : {}),

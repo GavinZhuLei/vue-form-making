@@ -30,10 +30,12 @@ defineSlots<{
   default?: (props: FieldContainerSlotProps) => unknown
   record?: (props: FieldContainerSlotProps) => unknown
 }>()
+
 const context = inject<FieldContainerContext>(FIELD_CONTAINER_CONTEXT_KEY)!
 const attrs = useAttrs()
 const { t } = useRendererLocale()
 const { size: contextSize } = useConfigProvider()
+
 const emptyTextSizeClass = computed(() => CONTROL_TEXT_SIZE_CLASS[props.size ?? contextSize.value])
 const designing = computed(() => context.surface === 'design')
 const cardClasses = computed(() =>
@@ -48,6 +50,7 @@ const groupClasses = computed(() => {
     ...(context.node.containerStyleClass ?? []),
     resolveLocalStyleClass(context.node.id, 'container'),
   ]
+
   return typeof classes === 'string'
     ? classes
         .split(/\s+/)
@@ -63,6 +66,7 @@ const appearance = computed(() => {
     ...styles,
   }
   const { width, minWidth, maxWidth, 'min-width': cssMinWidth, 'max-width': cssMaxWidth } = resolved
+
   // 卡片由样式表决定尺寸，新增按钮使用同一父容器作为百分比计算基准。
   return {
     size: { width, minWidth: cssMinWidth ?? minWidth, maxWidth: cssMaxWidth ?? maxWidth },
@@ -77,6 +81,7 @@ const records = computed(() =>
 
 const measurementFields = computed<FieldContainerContext['fields']>((previous) => {
   const next = context.fields
+
   return previous &&
     previous.length === next.length &&
     next.every((field, index) => field === previous[index])

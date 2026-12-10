@@ -26,11 +26,15 @@ const props = withDefaults(
     tooltipOpen: undefined,
   },
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
+
 const emit = defineEmits<{ 'update:modelValue': [value: number] }>()
+
 function update(value: unknown) {
   if (props.readonly || props.disabled) return
+
   emit('update:modelValue', Number(value))
 }
 </script>
@@ -38,8 +42,9 @@ function update(value: unknown) {
 <template>
   <NativeConfigProvider :theme="antTheme" :locale="antLocale">
     <NativeSlider
-      v-bind="$attrs"
       :id="id"
+      style="align-self: stretch"
+      v-bind="$attrs"
       :aria-invalid="invalid || undefined"
       :aria-describedby="ariaDescribedby"
       :disabled="disabled || readonly"

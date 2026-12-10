@@ -1,3 +1,4 @@
+import { tabsField, tabPaneField } from '@form-making/element-plus'
 import { defineConfig } from '@form-making/core'
 import { builtinActions, builtinExpressionFunctions } from '@form-making/renderer'
 import {
@@ -39,6 +40,8 @@ export const contentClass = 'playground-element-plus'
 export const config = defineConfig({
   expressionFunctions: builtinExpressionFunctions,
   fields: [
+    tabsField,
+    tabPaneField,
     groupField,
     cardField,
 
@@ -77,7 +80,7 @@ export const config = defineConfig({
     {
       key: 'container',
       title: paletteT('palette.container'),
-      fields: ['group', 'card', 'flex', 'grid', 'table-layout'],
+      fields: ['group', 'grid', 'card', 'flex', 'tabs', 'table-layout'],
     },
     {
       key: 'basic',

@@ -16,6 +16,7 @@ export const dateRangePickerField = defineField<DateRangePickerFieldProps>({
   icon: { kind: 'component', component: CalendarRange },
   component: DateRangePickerControl,
   valueType: 'object',
+
   validateValue: (value, field) =>
     value === null ||
     (Array.isArray(value) &&
@@ -29,6 +30,7 @@ export const dateRangePickerField = defineField<DateRangePickerFieldProps>({
           ),
         ),
       )),
+
   events: focusValueEvents,
   defaultSchema: {
     name: 'dateRangePicker',

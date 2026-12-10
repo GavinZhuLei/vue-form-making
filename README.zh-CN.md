@@ -1,4 +1,7 @@
-# FormMaking
+<h1 align="center">
+  <img src="./docs/assets/logo.svg" alt="" width="64" height="48" align="absmiddle" />
+  FormMaking
+</h1>
 
 简体中文 | [English](./README.md)
 
@@ -31,7 +34,7 @@ FormMaking 是基于 Vue 3 和 TypeScript 的可视化表单设计器。你可�
 
 ## 修改源码
 
-社区仓库包含两个字段包和一个示例应用，设计器、渲染器等基础包通过 npm 引入。启动方式与修改入口见 [Playground 说明](playground/README.zh-CN.md)。
+社区仓库包含三个字段包和一个示例应用，设计器、渲染器等基础包通过 npm 引入。字段库中只有 shadcn 提供官方 npm 包，Element Plus 和 Ant Design Vue 通过源码接入。启动方式与修改入口见 [Playground 说明](playground/README.zh-CN.md)。
 
 ```text
 packages/shadcn/        shadcn 字段源码

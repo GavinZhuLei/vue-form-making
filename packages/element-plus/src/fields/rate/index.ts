@@ -39,17 +39,21 @@ export const rateField = defineField<RateFieldProps>({
       showScore: {
         label: t('props.showScore'),
         setter: 'boolean',
+
         disabled: ({ field }) => field.props?.showText === true,
       },
       showText: {
         label: t('props.showText'),
         setter: 'boolean',
+
         disabled: ({ field }) => field.props?.showScore === true,
       },
       defaultValue: {
         setterProps: {
           min: 0,
+
           max: ({ field }) => (typeof field.props?.max === 'number' ? field.props.max : 5),
+
           step: ({ field }) => (field.props?.allowHalf ? 0.5 : 1),
         },
       },

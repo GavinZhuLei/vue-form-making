@@ -6,7 +6,9 @@ import { computed } from 'vue'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<FieldPrintProps & { range?: boolean }>()
+
 const { locale, t } = useRendererLocale()
+
 const text = computed(() => {
   const mode = props.range ? 'range' : props.fieldProps.mode === 'multiple' ? 'multiple' : 'single'
   const values = formatDatePickerValue(
@@ -14,6 +16,7 @@ const text = computed(() => {
     { ...props.fieldProps, mode },
     locale.value.code,
   )
+
   return values.join(props.range ? ' – ' : '、') || t('print.empty')
 })
 </script>

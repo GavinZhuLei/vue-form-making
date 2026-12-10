@@ -29,10 +29,13 @@ const emit = defineEmits<{
 }>()
 
 const { locale } = useConfigProvider()
+
 const placeholder = computed<[string, string] | undefined>(() => {
   if (startPlaceholder === undefined && endPlaceholder === undefined) return undefined
+
   const messages = resolveUiMessages(locale.value).datePicker
   const hasTime = Boolean(pickerProps.showTime) && (pickerProps.picker ?? 'date') === 'date'
+
   return [
     startPlaceholder ?? (hasTime ? messages.dateTimePlaceholder : messages.placeholder),
     endPlaceholder ?? (hasTime ? messages.dateTimeEndPlaceholder : messages.endPlaceholder),

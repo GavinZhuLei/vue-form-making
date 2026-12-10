@@ -40,10 +40,12 @@ const props = withDefaults(
 )
 
 const { size: contextSize } = useConfigProvider()
+
 const textSizeClass = computed(() => CONTROL_TEXT_SIZE_CLASS[props.size ?? contextSize.value])
 const firstLineClass = computed(() => {
   if (props.label) return ['fm-control-text-anchor fm-control-text', textSizeClass.value]
   if (props.description) return 'fm-control-text-anchor text-xs leading-snug'
+
   return 'grid shrink-0 mt-px'
 })
 

@@ -48,7 +48,9 @@ withDefaults(
     valueFormat: undefined,
     minDate: undefined,
     maxDate: undefined,
+
     presets: () => [],
+
     placeholder: undefined,
     allowClear: false,
     readonly: false,

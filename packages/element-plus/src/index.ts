@@ -65,3 +65,6 @@ export type { InlineSubFormProps } from './fields/sub-form/types'
 export { cardSubFormField } from './fields/sub-form'
 export { default as CardSubFormControl } from './fields/sub-form/CardSubFormControl.vue'
 export type { CardSubFormProps } from './fields/sub-form/types'
+
+export { tabsField, tabPaneField, TabsControl, TabPaneControl } from './fields/tabs'
+export type { TabsFieldProps, TabPaneProps } from './fields/tabs'

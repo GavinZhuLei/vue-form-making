@@ -15,7 +15,9 @@ export const sliderField = defineField<SliderFieldProps>({
   icon: { kind: 'component', component: SlidersHorizontal },
   component: SliderControl,
   valueType: 'number',
+
   validateValue: (value) => value === null || (typeof value === 'number' && Number.isFinite(value)),
+
   events: valueEvents,
   defaultSchema: {
     name: 'slider',

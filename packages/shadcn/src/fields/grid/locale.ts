@@ -7,6 +7,7 @@ export const gridLocale = defineFieldLocale({
       title: '栅格',
       props: {
         gutter: '间距 (px)',
+        span: '列宽',
         verticalAlign: '垂直对齐',
       },
       option: {
@@ -20,6 +21,7 @@ export const gridLocale = defineFieldLocale({
       title: 'Grid',
       props: {
         gutter: 'Gap (px)',
+        span: 'Span',
         verticalAlign: 'Vertical align',
       },
       option: {

@@ -35,6 +35,7 @@ import {
   inlineColumnWidth,
 } from './inlineTable'
 import { useRendererLocale } from '@form-making/renderer/shared'
+
 const props = withDefaults(defineProps<{ invalid?: boolean } & InlineSubFormProps>(), {
   allowAdd: true,
   allowDelete: true,
@@ -48,17 +49,22 @@ defineSlots<{
   default?: (props: FieldContainerSlotProps) => unknown
   record?: (props: FieldContainerSlotProps) => unknown
 }>()
+
 const context = inject<FieldContainerContext>(FIELD_CONTAINER_CONTEXT_KEY)!
 const { t } = useRendererLocale()
+
 const records = computed(() => context.records)
+
 const { selected, selectionState, select, selectAll, batch } = useSubFormSelection(
   context,
   toRef(props, 'showSelection'),
 )
+
 const hasActions = computed(() => props.allowCopy || props.allowSort || props.allowDelete)
 const actionsWidth = computed(() => inlineActionsWidth(props))
 const measurementFields = computed<FieldContainerContext['fields']>((previous) => {
   const next = context.fields
+
   return previous &&
     previous.length === next.length &&
     next.every((field, index) => field === previous[index])
@@ -67,50 +73,67 @@ const measurementFields = computed<FieldContainerContext['fields']>((previous) =
 })
 const measurementVersion = computed(() => [props.size, measurementFields.value])
 const root = ref<HTMLElement | null>(null)
+
 const { themeClass, themeStyle } = useElementTheme()
 const list = useVirtualList(
   {
     items: () => records.value,
+
     itemKey: (record) => record.key,
+
     estimateSize: 64,
     estimateFromMeasurements: true,
+
     measurementVersion: () => measurementVersion.value,
   },
   root,
 )
+
 const entries = computed(() => list.entries.value)
+
 type Entry = (typeof entries.value)[number]
+
 const columnCount = computed(
   () => Math.max(context.fields.length, 1) + Number(props.showSelection) + Number(hasActions.value),
 )
+
 function spanMethod({ row, columnIndex }: { row: Entry; columnIndex: number }) {
   return row.kind === 'space' ? (columnIndex === 0 ? [1, columnCount.value] : [0, 0]) : [1, 1]
 }
+
 // 用单元格内的无布局标记接入真实行测量，不修改 ElTable 的内部状态或 DOM 结构。
 const RowProbe = defineComponent({
   props: { entry: { type: Object, required: true } },
+
   setup(probe) {
     const marker = ref<HTMLElement | null>(null)
     let key: string | number | undefined
     let release: (() => void) | undefined
     let observer: MutationObserver | undefined
     let row: HTMLElement | null = null
+
     const focusout = () => queueMicrotask(sync)
+
     let releasePointer: (() => void) | undefined
+
     function endPointer() {
       releasePointer?.()
       releasePointer = undefined
       window.removeEventListener('pointerup', endPointer)
       window.removeEventListener('pointercancel', endPointer)
     }
+
     function startPointer() {
       if (key === undefined || releasePointer) return
+
       releasePointer = list.retain(key)
       window.addEventListener('pointerup', endPointer, { once: true })
       window.addEventListener('pointercancel', endPointer, { once: true })
     }
+
     function sync() {
       if (!row || key === undefined) return
+
       const active =
         row.contains(document.activeElement) ||
         !!row.querySelector('[aria-expanded="true"], [data-state="open"], [data-virtual-retain]')
@@ -120,8 +143,10 @@ const RowProbe = defineComponent({
         release = undefined
       }
     }
+
     function bind() {
       const entry = probe.entry as Entry
+
       row = marker.value?.closest('tr') ?? null
       if (entry.kind === 'space') list.measureSpacer(entry, row)
       else {
@@ -143,6 +168,7 @@ const RowProbe = defineComponent({
         }
       }
     }
+
     onMounted(bind)
     onUpdated(bind)
     onBeforeUnmount(() => {
@@ -156,17 +182,22 @@ const RowProbe = defineComponent({
       row?.removeEventListener('focusin', sync)
       row?.removeEventListener('focusout', focusout)
     })
+
     return () =>
       h('span', {
         ref: marker,
         style: { display: 'contents' },
         onFocusin: sync,
+
         onFocusout: () => queueMicrotask(sync),
       })
   },
 })
+
 const tableWidth = ref(0)
+
 let resize: ResizeObserver | undefined
+
 onMounted(() => {
   if (root.value) {
     tableWidth.value = root.value.clientWidth
@@ -176,21 +207,28 @@ onMounted(() => {
     resize.observe(root.value)
   }
 })
+
 onBeforeUnmount(() => resize?.disconnect())
+
 function columnWidth(field: (typeof context.fields)[number]) {
   void tableWidth.value
   const width = inlineColumnWidth(field)
   if (width === undefined) return undefined
   if (typeof width === 'number') return width
   if (!root.value) return undefined
+
   const probe = document.createElement('div')
+
   probe.style.cssText = 'position:absolute;visibility:hidden;height:0;pointer-events:none'
   probe.style.width = width
   root.value.append(probe)
   const measured = probe.getBoundingClientRect().width
+
   probe.remove()
+
   return measured || undefined
 }
+
 const widths = computed(() => context.fields.map(columnWidth))
 </script>
 <template>

@@ -6,7 +6,9 @@ import { useAntLocale } from '../../utils/useAntLocale'
 import type { RadioGroupFieldProps } from './types'
 
 defineOptions({ name: 'RadioGroupControl', inheritAttrs: false })
+
 const NativeRadioGroup = NativeRadio.Group
+
 const props = withDefaults(
   defineProps<
     Omit<RadioGroupFieldProps, 'defaultValue'> & {
@@ -19,12 +21,16 @@ const props = withDefaults(
   >(),
   { id: undefined, ariaDescribedby: undefined, modelValue: undefined, readonly: undefined },
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
 const antSize = useAntSize(() => props.size)
+
 const emit = defineEmits<{ 'update:modelValue': [value: string | number | null] }>()
+
 function update(value: unknown) {
   if (props.readonly || props.disabled) return
+
   emit('update:modelValue', (value ?? null) as string | number | null)
 }
 </script>

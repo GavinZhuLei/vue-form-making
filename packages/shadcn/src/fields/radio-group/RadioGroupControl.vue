@@ -26,6 +26,9 @@ const emit = defineEmits<{
 
 const modelValue = computed<V | null>(() => props.modelValue ?? null)
 const options = computed<RadioGroupOption<V>[]>(() => props.options ?? [])
+const orientation = computed(
+  () => props.orientation ?? (props.variant === 'segmented' ? 'horizontal' : 'vertical'),
+)
 
 function onUpdate(v: unknown): void {
   emit('update:modelValue', (v ?? null) as V | null)
@@ -39,7 +42,7 @@ function onUpdate(v: unknown): void {
     :model-value="modelValue"
     :options="options"
     :variant="variant"
-    :orientation="orientation ?? 'vertical'"
+    :orientation="orientation"
     :disabled="disabled ?? false"
     :size="size"
     :aria-describedby="ariaDescribedby"

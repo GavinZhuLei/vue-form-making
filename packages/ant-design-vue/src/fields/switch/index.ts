@@ -15,7 +15,9 @@ export const switchField = defineField<SwitchFieldProps>({
   icon: { kind: 'component', component: ToggleLeft },
   component: SwitchControl,
   valueType: 'boolean',
+
   validateValue: (value) => value === null || typeof value === 'boolean',
+
   events: valueEvents,
   defaultSchema: {
     name: 'switch',

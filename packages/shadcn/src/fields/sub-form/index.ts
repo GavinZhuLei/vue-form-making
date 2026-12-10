@@ -3,9 +3,11 @@ import { createSubFormField } from './factory'
 import { CardSubFormIcon } from './icons'
 import InlineSubFormControl from './InlineSubFormControl.vue'
 import CardSubFormControl from './CardSubFormControl.vue'
+
 export const inlineSubFormField = createSubFormField('inline', InlineSubFormControl, {
   icon: Table2,
 })
+
 export const cardSubFormField = createSubFormField('card', CardSubFormControl, {
   icon: CardSubFormIcon,
 })

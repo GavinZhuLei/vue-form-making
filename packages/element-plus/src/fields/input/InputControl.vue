@@ -46,6 +46,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: string]
   blur: [event: FocusEvent]
 }>()
+
 const validationState = useElementValidation()
 </script>
 

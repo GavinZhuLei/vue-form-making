@@ -30,6 +30,7 @@ const alignItems = computed(() => {
   if (props.verticalAlign === 'center') return 'center'
   if (props.verticalAlign === 'bottom') return 'end'
   if (props.verticalAlign === 'stretch') return 'stretch'
+
   return 'start'
 })
 </script>

@@ -11,7 +11,9 @@ import { useAntLocale } from '../../utils/useAntLocale'
 import type { DateRangePickerFieldProps } from './types'
 
 defineOptions({ name: 'DateRangePickerControl', inheritAttrs: false })
+
 const NativeRangePicker = NativeDatePicker.RangePicker
+
 const props = withDefaults(
   defineProps<
     Omit<DateRangePickerFieldProps, 'defaultValue'> & {
@@ -32,20 +34,28 @@ const props = withDefaults(
     readonly: undefined,
   },
 )
+
 const attrs = useAttrs()
+
 const defaultOpen = attrs.defaultOpen ?? attrs['default-open']
+
 const internalOpen = ref(defaultOpen === true || defaultOpen === '')
 const pickerOpen = computed(() =>
   typeof attrs.open === 'boolean' ? attrs.open : attrs.open === '' ? true : internalOpen.value,
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
 const antSize = useAntSize(() => props.size)
+
 const emit = defineEmits<{ 'update:modelValue': [value: [string, string] | null] }>()
+
 function update(value: unknown) {
   if (props.readonly || props.disabled) return
+
   emit('update:modelValue', (value ?? null) as [string, string] | null)
 }
+
 const resolvedFormat = computed(() => dateFormat(props.type ?? 'date', props.format))
 const rangePlaceholder = computed<[string, string] | undefined>(() =>
   props.startPlaceholder || props.endPlaceholder || props.placeholder
@@ -58,16 +68,21 @@ const rangePlaceholder = computed<[string, string] | undefined>(() =>
 // 仅在原生控件内部使用日期对象，表单数据仍保留字符串。
 const pickerValue = computed<[dayjs.Dayjs, dayjs.Dayjs] | undefined>(() => {
   if (!props.modelValue) return undefined
+
   const locale = antLocale.value.locale.startsWith('zh') ? 'zh-cn' : 'en'
+
   const parse = (value: string) =>
     [locale, locale === 'en' ? 'zh-cn' : 'en']
       .map((language) => dayjs(value, resolvedFormat.value, language, true))
       .find((date) => date.isValid())
       ?.locale(locale)
+
   const start = parse(props.modelValue[0])
   const end = parse(props.modelValue[1])
+
   return start && end ? [start, end] : undefined
 })
+
 const validationState = useAntValidation()
 </script>
 

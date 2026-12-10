@@ -28,14 +28,19 @@ const props = withDefaults(
     showCount: undefined,
   },
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
 const antSize = useAntSize(() => props.size)
+
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
+
 function update(value: unknown) {
   if (props.readonly || props.disabled) return
+
   emit('update:modelValue', value == null ? '' : String(value))
 }
+
 const validationState = useAntValidation()
 </script>
 

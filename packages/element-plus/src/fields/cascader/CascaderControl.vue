@@ -34,8 +34,10 @@ const props = withDefaults(
   >(),
   { emitPath: true, showAllLevels: true },
 )
+
 const elementLocale = useElementLocale()
 const { themeClass, themeStyle, popperProps } = useElementPopperTheme()
+
 const emit = defineEmits<{
   'update:modelValue': [value: OptionValue | OptionValue[] | OptionValue[][] | null]
 }>()
@@ -46,6 +48,7 @@ function updateValue(value: unknown) {
     (value ?? (props.multiple ? [] : null)) as NonNullable<typeof props.modelValue> | null,
   )
 }
+
 const validationState = useElementValidation()
 </script>
 

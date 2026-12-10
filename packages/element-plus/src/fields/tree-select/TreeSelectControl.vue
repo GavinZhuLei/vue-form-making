@@ -32,9 +32,12 @@ const props = defineProps<
     modelValue?: OptionValue | OptionValue[] | null
   }
 >()
+
 const elementLocale = useElementLocale()
 const { themeClass, themeStyle, popperProps } = useElementPopperTheme()
+
 const emit = defineEmits<{ 'update:modelValue': [value: OptionValue | OptionValue[] | null] }>()
+
 const validationState = useElementValidation()
 </script>
 

@@ -23,7 +23,9 @@ const props = withDefaults(defineProps<InlineSubFormProps>(), {
   showSelection: false,
 })
 defineSlots<{ default?: (props: FieldContainerSlotProps) => unknown }>()
+
 const actionsWidth = computed(() => inlineActionsWidth(props))
+
 const { t } = useRendererLocale()
 const { themeClass, themeStyle } = useElementTheme()
 </script>

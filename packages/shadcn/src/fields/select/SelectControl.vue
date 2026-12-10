@@ -32,9 +32,11 @@ const emit = defineEmits<{
 const modelValue = computed<V | V[] | null>(() => {
   if (props.mode === 'multiple' || props.mode === 'tags') {
     if (Array.isArray(props.modelValue)) return props.modelValue
+
     return props.modelValue === null || props.modelValue === undefined ? [] : [props.modelValue]
   }
   if (Array.isArray(props.modelValue)) return props.modelValue[0] ?? null
+
   return props.modelValue ?? null
 })
 const mode = computed<SelectMode | undefined>(() => props.mode ?? undefined)
@@ -48,8 +50,10 @@ const options = computed<SelectOptionsProp<V>>(
 function onUpdate(v: unknown): void {
   if (props.mode === 'multiple' || props.mode === 'tags') {
     emit('update:modelValue', (Array.isArray(v) ? v : []) as V[])
+
     return
   }
+
   emit('update:modelValue', (Array.isArray(v) ? (v[0] ?? null) : (v ?? null)) as V | null)
 }
 </script>

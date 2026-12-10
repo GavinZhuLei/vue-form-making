@@ -1,0 +1,119 @@
+/* 两种呈现使用同一份原生结构适配，不改动原生卡片的边框与分区内边距。 */
+.fm-element-tabs.el-tabs > .el-tabs__header .el-tabs__item {
+  padding-inline: 12px;
+}
+.fm-element-tabs.el-tabs:not(.el-tabs--card):not(.el-tabs--border-card)
+  > .el-tabs__header
+  .el-tabs__item {
+  border-radius: max(0px, calc(var(--radius) - 2px));
+}
+.fm-element-tabs.el-tabs--border-card {
+  border-radius: var(--radius);
+}
+/* 卡片圆角只落在整体外缘，内部按钮维持原生的连续边框。 */
+.fm-element-tabs.el-tabs--card.el-tabs--top > .el-tabs__header .el-tabs__nav,
+.fm-element-tabs.el-tabs--border-card.el-tabs--top > .el-tabs__header {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.fm-element-tabs.el-tabs--card.el-tabs--bottom > .el-tabs__header .el-tabs__nav,
+.fm-element-tabs.el-tabs--border-card.el-tabs--bottom > .el-tabs__header {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.fm-element-tabs.el-tabs--card.el-tabs--left > .el-tabs__header .el-tabs__nav,
+.fm-element-tabs.el-tabs--border-card.el-tabs--left > .el-tabs__header {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.fm-element-tabs.el-tabs--card.el-tabs--right > .el-tabs__header .el-tabs__nav,
+.fm-element-tabs.el-tabs--border-card.el-tabs--right > .el-tabs__header {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* 只裁外侧圆角，向正文保留 1px 重叠，避免裁掉原生激活项覆盖分隔线的区域。 */
+.fm-element-tabs.el-tabs--border-card > .el-tabs__header {
+  overflow: visible;
+  --fm-tab-inner-radius: max(0px, calc(var(--radius) - 1px));
+}
+.fm-element-tabs.el-tabs--border-card.el-tabs--top > .el-tabs__header {
+  clip-path: inset(0 0 -1px 0 round var(--fm-tab-inner-radius) var(--fm-tab-inner-radius) 0 0);
+  border-radius: var(--fm-tab-inner-radius) var(--fm-tab-inner-radius) 0 0;
+}
+.fm-element-tabs.el-tabs--border-card.el-tabs--bottom > .el-tabs__header {
+  clip-path: inset(-1px 0 0 0 round 0 0 var(--fm-tab-inner-radius) var(--fm-tab-inner-radius));
+  border-radius: 0 0 var(--fm-tab-inner-radius) var(--fm-tab-inner-radius);
+}
+.fm-element-tabs.el-tabs--border-card.el-tabs--left > .el-tabs__header {
+  clip-path: inset(0 -1px 0 0 round var(--fm-tab-inner-radius) 0 0 var(--fm-tab-inner-radius));
+  border-radius: var(--fm-tab-inner-radius) 0 0 var(--fm-tab-inner-radius);
+}
+.fm-element-tabs.el-tabs--border-card.el-tabs--right > .el-tabs__header {
+  clip-path: inset(0 0 0 -1px round 0 var(--fm-tab-inner-radius) var(--fm-tab-inner-radius) 0);
+  border-radius: 0 var(--fm-tab-inner-radius) var(--fm-tab-inner-radius) 0;
+}
+
+/* 缺口直接留空；其余位置只绘制 1px 分隔线，不依赖正文的背景颜色。 */
+.fm-element-tabs.el-tabs--card > .el-tabs__header {
+  border-bottom: 0;
+}
+.fm-element-tabs.el-tabs--card > .el-tabs__header::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--el-border-color-light) 0 var(--fm-tab-gap-start, 0px),
+    transparent var(--fm-tab-gap-start, 0px) var(--fm-tab-gap-end, 0px),
+    var(--el-border-color-light) var(--fm-tab-gap-end, 0px) 100%
+  );
+}
+.fm-element-tabs.el-tabs--card.el-tabs--top > .el-tabs__header .el-tabs__item.is-active {
+  border-bottom-color: transparent;
+}
+.fm-element-tabs.el-tabs--card.el-tabs--bottom > .el-tabs__header::after {
+  top: 0;
+  bottom: auto;
+}
+.fm-element-tabs.el-tabs--card.el-tabs--bottom > .el-tabs__header .el-tabs__nav {
+  border-top: 0;
+  border-bottom: 1px solid var(--el-border-color-light);
+}
+.fm-element-tabs.el-tabs--card.el-tabs--bottom > .el-tabs__header .el-tabs__item {
+  border-bottom: 0;
+}
+.fm-element-tabs.el-tabs--card.el-tabs--left > .el-tabs__header::after,
+.fm-element-tabs.el-tabs--card.el-tabs--right > .el-tabs__header::after {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--el-border-color-light) 0 var(--fm-tab-gap-start, 0px),
+    transparent var(--fm-tab-gap-start, 0px) var(--fm-tab-gap-end, 0px),
+    var(--el-border-color-light) var(--fm-tab-gap-end, 0px) 100%
+  );
+}
+.fm-element-tabs.el-tabs--card.el-tabs--left > .el-tabs__header::after {
+  left: auto;
+  right: 0;
+}
+.fm-element-tabs.el-tabs--card.el-tabs--right > .el-tabs__header::after {
+  left: 0;
+  right: auto;
+}
+.fm-element-tabs.el-tabs--card.el-tabs--left > .el-tabs__header .el-tabs__nav {
+  border-right: 0;
+}
+.fm-element-tabs.el-tabs--card.el-tabs--right > .el-tabs__header .el-tabs__nav {
+  border-left: 0;
+}
+.fm-element-tabs.el-tabs--card.el-tabs--left > .el-tabs__header .el-tabs__item.is-left {
+  border-right-color: transparent;
+}
+.fm-element-tabs.el-tabs--card.el-tabs--right > .el-tabs__header .el-tabs__item.is-right {
+  border-left-color: transparent;
+}

@@ -15,7 +15,9 @@ export const numberInputField = defineField<NumberInputFieldProps>({
   icon: { kind: 'component', component: Binary },
   component: NumberInputControl,
   valueType: 'number',
+
   validateValue: (value) => value === null || (typeof value === 'number' && Number.isFinite(value)),
+
   events: focusValueEvents,
   defaultSchema: {
     name: 'numberInput',

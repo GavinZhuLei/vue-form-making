@@ -51,12 +51,14 @@ export const textareaField = defineField<TextareaFieldProps>({
         label: t('props.minRows'),
         setter: 'number',
         setterProps: { min: 1, integer: true },
+
         visible: ({ field }) => field.props?.autoSize === true,
       },
       maxRows: {
         label: t('props.maxRows'),
         setter: 'number',
         setterProps: { min: 1, integer: true },
+
         visible: ({ field }) => field.props?.autoSize === true,
       },
       showCount: { label: t('props.showCount'), setter: 'boolean' },

@@ -19,12 +19,15 @@ export const treeSelectField = defineField<TreeSelectFieldProps>({
   title: t('title'),
   icon: { kind: 'component', component: FolderTree },
   component: TreeSelectControl,
+
   valueType: (field) =>
     field.props?.multiple || field.props?.optionsMode === 'dataSource'
       ? 'object'
       : optionValueType(field.props?.options),
+
   validateValue: (value, field) =>
     value === null || (field.props?.multiple ? isOptionValueArray(value) : isOptionValue(value)),
+
   events: focusValueEvents,
   defaultSchema: {
     name: 'treeSelect',
@@ -58,12 +61,14 @@ export const treeSelectField = defineField<TreeSelectFieldProps>({
       collapseTags: {
         label: t('props.collapseTags'),
         setter: 'boolean',
+
         visible: ({ field }) => field.props?.multiple === true,
       },
       maxTagCount: {
         label: t('props.maxTagCount'),
         setter: 'number',
         setterProps: { min: 1, integer: true },
+
         visible: ({ field }) => field.props?.multiple === true,
       },
       defaultExpandAll: { label: t('props.defaultExpandAll'), setter: 'boolean' },

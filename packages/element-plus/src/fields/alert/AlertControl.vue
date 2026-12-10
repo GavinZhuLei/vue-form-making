@@ -16,6 +16,7 @@ defineProps<
       ariaDescribedby?: string
     }
 >()
+
 const elementLocale = useElementLocale()
 </script>
 
@@ -24,6 +25,7 @@ const elementLocale = useElementLocale()
     <ElAlert
       v-bind="$attrs"
       :id="id"
+      class="fm-element-alert"
       :disabled="disabled"
       :aria-describedby="ariaDescribedby"
       :title="title"
@@ -37,3 +39,10 @@ const elementLocale = useElementLocale()
     />
   </ElConfigProvider>
 </template>
+
+<style>
+/* 原生提示的 margin: 0 会覆盖表单的字段间距，恢复已有工具类的底部外边距。 */
+:where(.space-y-4 > :not(:last-child)).el-alert.fm-element-alert {
+  margin-block-end: revert-layer;
+}
+</style>

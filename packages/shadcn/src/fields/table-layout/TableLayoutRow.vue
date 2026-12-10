@@ -15,9 +15,11 @@ const emit = defineEmits<{
   'cell-click': [node: FieldNode, event: MouseEvent]
   'cell-contextmenu': [node: FieldNode, event: MouseEvent]
 }>()
+
 function click(node: FieldNode, event: MouseEvent) {
   emit('cell-click', node, event)
 }
+
 function contextmenu(node: FieldNode, event: MouseEvent) {
   emit('cell-contextmenu', node, event)
 }

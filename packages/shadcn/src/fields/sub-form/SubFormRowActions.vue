@@ -2,6 +2,7 @@
 defineOptions({ name: 'FmSubFormRowActions' })
 import { Button, type FormSize } from '@form-making/ui'
 import { useRendererLocale } from '@form-making/renderer/shared'
+
 withDefaults(
   defineProps<{
     size?: FormSize
@@ -19,6 +20,7 @@ withDefaults(
   { size: 'md', cardMode: undefined },
 )
 const emit = defineEmits<{ edit: []; copy: []; remove: []; up: []; down: [] }>()
+
 const { t } = useRendererLocale()
 </script>
 <template>

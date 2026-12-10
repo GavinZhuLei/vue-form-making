@@ -2,6 +2,7 @@ import type { ActionAreaDefinition, ActionButtonDefinition } from '@form-making/
 import { useFieldLocale } from '@form-making/core'
 import { buttonField } from '../button'
 import { cardLocale } from './locale'
+
 const { t } = useFieldLocale(cardLocale)
 export const cardActionButton: ActionButtonDefinition = {
   component: buttonField.component,
@@ -16,6 +17,7 @@ export const cardActionButton: ActionButtonDefinition = {
   },
   propsConfig: buttonField.design?.propsConfig ?? {},
 }
+
 export const cardActionArea: ActionAreaDefinition = {
   button: cardActionButton,
   createBy: 'position',
@@ -23,7 +25,9 @@ export const cardActionArea: ActionAreaDefinition = {
   propsConfig: {
     circle: {
       ...buttonField.design?.propsConfig?.circle,
+
       visible: ({ field }) => field.props?.position === 'header',
+
       normalize: ({ field, value }) =>
         field.props?.position === 'footer' && value === true ? false : value,
     },
@@ -39,5 +43,6 @@ export const cardActionArea: ActionAreaDefinition = {
       },
     },
   },
+
   group: (props) => (props.position === 'header' ? t('header') : t('footerPosition')),
 }

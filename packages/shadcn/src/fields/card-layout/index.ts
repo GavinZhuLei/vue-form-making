@@ -44,8 +44,10 @@ export const cardLayoutField = defineField<CardLayoutProps>({
     styles: {},
     children: [],
   },
+
   validateStructure: (node) =>
     node.children !== undefined && node.items === undefined ? [] : ['卡片布局必须使用 children'],
+
   design: {
     propsConfig: {
       title: { label: t('props.title'), setter: 'text' },

@@ -43,7 +43,9 @@ export const sliderField = defineField<SliderFieldProps>({
       defaultValue: {
         setterProps: {
           min: ({ field }) => (typeof field.props?.min === 'number' ? field.props.min : undefined),
+
           max: ({ field }) => (typeof field.props?.max === 'number' ? field.props.max : undefined),
+
           step: ({ field }) => (typeof field.props?.step === 'number' ? field.props.step : 1),
         },
       },

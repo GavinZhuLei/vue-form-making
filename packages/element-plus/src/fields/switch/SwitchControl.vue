@@ -19,7 +19,9 @@ defineProps<
     modelValue?: boolean
   }
 >()
+
 const elementLocale = useElementLocale()
+
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 </script>
 

@@ -30,6 +30,7 @@ const { t } = useFieldLocale(dateRangePickerLocale)
 export const dateRangePickerField = defineField<DateRangePickerFieldProps>({
   type: 'dateRangePicker',
   valueType: 'object',
+
   validateValue: (value, field) => {
     if (value === null) return true
     if (
@@ -41,12 +42,14 @@ export const dateRangePickerField = defineField<DateRangePickerFieldProps>({
       return false
 
     const options = { ...field.props, mode: 'range' } as const
+
     // 赋值校验没有语言上下文，沿用日期控件支持的两种日期解析语言。
     return (
       formatDatePickerValue(value, options).length === 2 ||
       formatDatePickerValue(value, options, 'en-US').length === 2
     )
   },
+
   title: t('title'),
   icon: { kind: 'component', component: CalendarRange },
   component: DateRangePickerControl,
@@ -81,14 +84,18 @@ export const dateRangePickerField = defineField<DateRangePickerFieldProps>({
           size: 'sm',
           mode: 'range',
           picker: datePickerKind,
+
           showTime: ({ field }) => {
             const showTime = field.props?.showTime
+
             return isObjectRecord(showTime)
               ? (showTime as Record<string, unknown>)
               : showTime === true
           },
+
           format: ({ field }) =>
             typeof field.props?.format === 'string' ? field.props.format : undefined,
+
           valueFormat: ({ field }) =>
             typeof field.props?.valueFormat === 'string' ? field.props.valueFormat : undefined,
         },

@@ -31,9 +31,12 @@ const emit = defineEmits<{
 const modelValue = computed(() => {
   if (props.multiple) {
     const value = props.modelValue
+
     return Array.isArray(value) ? value : value == null ? [] : [value]
   }
+
   const value = props.modelValue
+
   return Array.isArray(value) ? (value[0] ?? null) : (value ?? null)
 })
 const items = computed(() => props.options ?? props.items ?? [])

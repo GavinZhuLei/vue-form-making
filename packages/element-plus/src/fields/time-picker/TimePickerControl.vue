@@ -27,10 +27,14 @@ const props = defineProps<
     modelValue?: string | number | null
   }
 >()
+
 const elementLocale = useElementLocale()
 const { themeClass, themeStyle, popperProps } = useElementPopperTheme()
+
 const emit = defineEmits<{ 'update:modelValue': [value: string | number | null] }>()
+
 const valueFormat = computed(() => dateValueFormat({ ...props, type: 'time' }))
+
 const validationState = useElementValidation()
 </script>
 

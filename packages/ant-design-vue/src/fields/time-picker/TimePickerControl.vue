@@ -32,24 +32,32 @@ const props = withDefaults(
     showNow: undefined,
   },
 )
+
 const antTheme = useAntTheme()
 const antLocale = useAntLocale()
 const antSize = useAntSize(() => props.size)
+
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>()
+
 function update(value: unknown) {
   if (props.readonly || props.disabled) return
+
   emit('update:modelValue', (value ?? null) as string | null)
 }
+
 const resolvedFormat = computed(() => dateFormat('time', props.format))
 // 原生组件默认按全局语言解析；局部 Provider 必须保留自己的日期语言。
 const pickerValue = computed(() => {
   if (!props.modelValue) return undefined
+
   const locale = antLocale.value.locale.startsWith('zh') ? 'zh-cn' : 'en'
+
   return [locale, locale === 'en' ? 'zh-cn' : 'en']
     .map((language) => dayjs(props.modelValue, resolvedFormat.value, language, true))
     .find((date) => date.isValid())
     ?.locale(locale)
 })
+
 const validationState = useAntValidation()
 </script>
 

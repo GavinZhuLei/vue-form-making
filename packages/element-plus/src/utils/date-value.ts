@@ -16,8 +16,10 @@ interface DateValueProps {
 export function dateDisplayFormat(props: DateValueProps): string {
   if (typeof props.format === 'string' && props.format) return props.format
   if (props.type === 'time') return DEFAULT_FORMATS_TIME
+
   const type = typeof props.type === 'string' ? props.type : 'date'
   const format = DEFAULT_FORMATS_DATEPICKER[type as keyof typeof DEFAULT_FORMATS_DATEPICKER]
+
   return typeof format === 'string' ? format : DEFAULT_FORMATS_DATE
 }
 
@@ -42,15 +44,21 @@ export function dateValueFormat(props: DateValueProps): string {
 
 export function validateDateValue(value: unknown, props: DateValueProps, range: boolean): boolean {
   if (value === null) return true
+
   const format = dateValueFormat(props)
+
   const scalar = (entry: unknown) => {
     if (format === 'x') {
       if (typeof entry !== 'number' || !Number.isFinite(entry)) return false
     } else if (typeof entry !== 'string' || !entry) return false
+
     const parsed = parseDate(entry as string | number, format, 'en')
+
     return Boolean(parsed?.isValid() && formatter(parsed, format, 'en') === entry)
   }
+
   if (range) return Array.isArray(value) && value.length === 2 && value.every(scalar)
   if (props.type === 'dates') return Array.isArray(value) && value.every(scalar)
+
   return scalar(value)
 }

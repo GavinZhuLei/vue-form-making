@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CardControl from './CardControl.vue'
+
 defineOptions({ name: 'AntCardPrint', inheritAttrs: false })
 </script>
 

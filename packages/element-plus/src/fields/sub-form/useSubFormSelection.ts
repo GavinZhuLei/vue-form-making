@@ -33,6 +33,7 @@ export function useSubFormSelection(
       if (action === 'copy' && context.canAdd) context.copy(record.key)
       if (action === 'remove' && context.canRemove) context.remove(record.key)
     }
+
     selected.value = new Set()
   }
 

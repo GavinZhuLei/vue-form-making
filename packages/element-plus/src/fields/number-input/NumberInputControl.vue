@@ -25,8 +25,11 @@ withDefaults(
   >(),
   { controls: true },
 )
+
 const elementLocale = useElementLocale()
+
 const emit = defineEmits<{ 'update:modelValue': [value: number | null] }>()
+
 const validationState = useElementValidation()
 </script>
 

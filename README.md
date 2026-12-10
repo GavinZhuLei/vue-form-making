@@ -1,4 +1,7 @@
-# FormMaking
+<h1 align="center">
+  <img src="./docs/assets/logo.svg" alt="" width="64" height="48" align="absmiddle" />
+  FormMaking
+</h1>
 
 [简体中文](./README.zh-CN.md) | English
 
@@ -31,7 +34,7 @@ The designer and renderer use the same field definitions. Designs and entered va
 
 ## Edit the source
 
-The community repository contains two field packages and an example application. Base packages such as the designer and renderer are installed from npm. See the [Playground README](playground/README.md) for startup instructions and source entry points.
+The community repository contains three field packages and an example application. Base packages such as the designer and renderer are installed from npm. Among the field libraries, only shadcn has an official npm package; Element Plus and Ant Design Vue are provided as source. See the [Playground README](playground/README.md) for startup instructions and source entry points.
 
 ```text
 packages/shadcn/        shadcn field source

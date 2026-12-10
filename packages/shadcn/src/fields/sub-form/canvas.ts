@@ -6,10 +6,12 @@ export function createSubFormCanvas(variant: 'inline' | 'dialog') {
   return defineComponent({
     name: `Fm${variant[0]!.toUpperCase()}${variant.slice(1)}SubFormCanvas`,
     inheritAttrs: false,
+
     setup(_, { attrs, slots }) {
       const canvas: Component = (() => {
         return SubFormCanvas
       })()
+
       return () => h(canvas, { ...attrs, variant }, slots)
     },
   })

@@ -49,8 +49,10 @@ export const colorPickerField = defineField<ColorPickerFieldProps>({
         setter: ColorPickerControl,
         setterProps: {
           showAlpha: ({ field }) => field.props?.showAlpha as ColorPickerFieldProps['showAlpha'],
+
           colorFormat: ({ field }) =>
             field.props?.colorFormat as ColorPickerFieldProps['colorFormat'],
+
           predefine: ({ field }) => field.props?.predefine as ColorPickerFieldProps['predefine'],
         },
       },

@@ -39,15 +39,18 @@ function isMultiple({ field }: PanelConfigContext): boolean {
 
 export const treeSelectField = defineField<TreeSelectFieldProps>({
   type: 'treeSelect',
+
   validateValue: (value, field) =>
     value === null ||
     (field.props?.multiple === true ? isOptionValueArray(value) : isOptionValue(value)),
+
   valueType: (field) =>
     field.props?.multiple === true
       ? 'object'
       : field.props?.optionsMode === 'dataSource'
         ? 'object'
         : optionValueType(field.props?.options ?? field.props?.items),
+
   title: t('title'),
   icon: { kind: 'component', component: FolderTree },
   component: TreeSelectControl,

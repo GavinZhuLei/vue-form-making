@@ -15,6 +15,7 @@ export const datePickerField = defineField<DatePickerFieldProps>({
   title: t('title'),
   icon: { kind: 'component', component: CalendarDays },
   component: DatePickerControl,
+
   validateValue: (value, field) =>
     value === null ||
     isDateValue(
@@ -24,6 +25,7 @@ export const datePickerField = defineField<DatePickerFieldProps>({
         field.props?.format as string | undefined,
       ),
     ),
+
   events: focusValueEvents,
   defaultSchema: {
     name: 'datePicker',

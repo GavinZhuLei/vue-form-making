@@ -3,6 +3,7 @@ defineOptions({ name: 'FmSubFormRowActions' })
 import type { FormSize } from '@form-making/ui'
 import Button from './SubFormButton.vue'
 import { useRendererLocale } from '@form-making/renderer/shared'
+
 withDefaults(
   defineProps<{
     size?: FormSize
@@ -19,6 +20,7 @@ withDefaults(
   { size: 'md' },
 )
 const emit = defineEmits<{ edit: []; copy: []; remove: []; up: []; down: [] }>()
+
 const { t } = useRendererLocale()
 </script>
 <template>

@@ -3,6 +3,7 @@ import { useFieldLocale } from '@form-making/core'
 import { buttonField } from '../button'
 import { buttonLocale } from '../button/locale'
 import { cardLayoutLocale } from './locale'
+
 const { t } = useFieldLocale(cardLayoutLocale)
 const { t: buttonT } = useFieldLocale(buttonLocale)
 const shapeLabels = {
@@ -19,6 +20,7 @@ export const cardActionButton: ActionButtonDefinition = {
   },
   propsConfig: buttonField.design?.propsConfig ?? {},
 }
+
 export const cardActionArea: ActionAreaDefinition = {
   button: cardActionButton,
   createBy: 'position',
@@ -37,10 +39,13 @@ export const cardActionArea: ActionAreaDefinition = {
     },
     shape: {
       ...buttonField.design?.propsConfig?.shape,
+
       normalize: ({ field, value }) =>
         field.props?.position === 'footer' && value === 'circle' ? 'default' : value,
+
       setterProps: {
         ...buttonField.design?.propsConfig?.shape?.setterProps,
+
         options: ({ field }) =>
           (
             ['default', ...(field.props?.position === 'header' ? ['circle'] : []), 'round'] as const
@@ -48,5 +53,6 @@ export const cardActionArea: ActionAreaDefinition = {
       },
     },
   },
+
   group: (props) => (props.position === 'header' ? t('props.header') : t('props.footer')),
 }

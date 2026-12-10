@@ -11,12 +11,12 @@
     "typecheck": "vue-tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@form-making/core": "4.0.0-beta.1",
-    "@form-making/designer": "4.0.0-beta.1",
+    "@form-making/core": "4.0.0-beta.2",
+    "@form-making/designer": "4.0.0-beta.2",
     "@form-making/element-plus": "workspace:*",
-    "@form-making/renderer": "4.0.0-beta.1",
+    "@form-making/renderer": "4.0.0-beta.2",
     "@form-making/shadcn": "workspace:*",
-    "@form-making/ui": "1.0.0-beta.1",
+    "@form-making/ui": "1.0.0-beta.2",
     "element-plus": "2.14.8",
     "lucide-vue-next": "^1.0.0",
     "vue": "^3.5.0",

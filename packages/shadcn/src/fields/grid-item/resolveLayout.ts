@@ -5,6 +5,7 @@ import { widthToBreakpoint, type GridBreakpoint } from '../../utils/useMediaQuer
 function clamp(value: unknown, min: number, max: number, fallback: number): number {
   const number = Number(value)
   if (!Number.isFinite(number)) return fallback
+
   return Math.max(min, Math.min(max, Math.floor(number)))
 }
 
@@ -16,10 +17,12 @@ function resolveValue(
   const fallback = suffix === 'Span' ? (props.span ?? 24) : (props.offset ?? 0)
   // 手机是独立配置，不向 PC 或其他宽度继承；已有 md 配置仍作为 PC 基准。
   if (breakpoint === 'xs') return props[`xs${suffix}`] ?? fallback
+
   const pc = props[`md${suffix}`] ?? fallback
   if (breakpoint === 'sm') return props[`sm${suffix}`] ?? pc
   if (breakpoint === 'lg') return props[`lg${suffix}`] ?? pc
   if (breakpoint === 'xl') return props[`xl${suffix}`] ?? props[`lg${suffix}`] ?? pc
+
   return pc
 }
 
@@ -44,6 +47,7 @@ export function resolveGridItemLayout({
   const span = clamp(resolveValue(props, 'Span', breakpoint), 1, 24, 24)
   const offset = clamp(resolveValue(props, 'Offset', breakpoint), 0, 23, 0)
   const gutter = resolveGridGutter(parent?.props?.gutter)
+
   return {
     class: 'flex min-w-0 flex-col',
     style: {

@@ -38,15 +38,18 @@ function supportsTime(context: PanelConfigContext): boolean {
  */
 export const datePickerField = defineField<DatePickerFieldProps>({
   type: 'datePicker',
+
   validateValue: (value, field) =>
     value === null ||
     (field.props?.mode === 'multiple' ? isOptionValueArray(value) : isOptionValue(value)),
+
   valueType: (field) =>
     field.props?.mode === 'multiple'
       ? 'object'
       : field.props?.valueFormat === 'timestamp'
         ? 'number'
         : 'string',
+
   title: t('title'),
   icon: { kind: 'component', component: CalendarDays },
   component: DatePickerControl,
@@ -99,6 +102,7 @@ export const datePickerField = defineField<DatePickerFieldProps>({
           size: 'sm',
           mode: datePickerMode,
           picker: datePickerKind,
+
           showTime: (context) => supportsTime(context) && datePickerShowTime(context),
         },
       },
