@@ -15,7 +15,7 @@ export function tableProps(table: FieldNode): TableLayoutProps {
 export function cellTemplate(
   row: number,
   column: number,
-): Omit<FieldNodeTemplate, 'children' | 'items'> & { children: FieldNode[] } {
+): Omit<FieldNodeTemplate, 'children' | 'items' | 'actionChildren'> & { children: FieldNode[] } {
   return {
     type: 'table-cell',
     bind: false,
