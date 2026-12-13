@@ -3,6 +3,7 @@ import { builtinActions, builtinExpressionFunctions } from '@form-making/rendere
 import {
   alertField,
   buttonField,
+  buttonGroupField,
   cascaderField,
   checkboxField,
   checkboxGroupField,
@@ -40,7 +41,9 @@ import { customActions } from './custom-actions'
 const scriptApi = defineScriptApi({
   getToken: {
     kind: 'function',
+
     handler: async () => 'demo-token',
+
     parameters: [],
     returns: 'Promise<string>',
     description: '获取当前登录凭证',
@@ -60,8 +63,10 @@ const AsyncFunction = Object.getPrototypeOf(async () => undefined)
  */
 export const scriptRuntime: ScriptRuntime = {
   api: scriptApi,
+
   execute: ({ code, parameters }) => {
     const fn = new AsyncFunction(...parameters.map((item) => item.name), code)
+
     return fn(...parameters.map((item) => item.value))
   },
 }
@@ -99,6 +104,7 @@ export const designerFields = [
   tableCellField,
   alertField,
   buttonField,
+  buttonGroupField,
   timePickerField,
   dynamicLocalizedInputField,
   deviceSelectField,
@@ -144,7 +150,7 @@ export const designerConfig = defineConfig({
     {
       key: 'general',
       title: paletteT('palette.general'),
-      fields: ['alert', 'button'],
+      fields: ['alert', 'button', 'button-group'],
     },
     {
       key: 'sub-form',

@@ -75,3 +75,7 @@ The default underline style stores `type: ''`; the property panel maps its empty
 Register both `accordionField` and `accordionItemField`, and add only `accordion` to the container palette. New containers have two panels with the first expanded. Use the property panel to manage titles, order, expansion mode, and default expanded panels.
 
 `type` accepts `single` or `multiple`; `defaultExpandedValues` contains panel `props.value` identifiers. Panels contain fields through `children` without adding a data scope. Expansion does not update form data. Printing expands every visible panel.
+
+## Button group
+
+Register `buttonGroupField` and add `button-group` to the general palette. New groups contain two buttons. `direction` accepts `horizontal` (default) or `vertical`, using native Element Plus styling. The action area manages button properties, order, and actions using this package's Button configuration. The host supplies size and disabled state. Groups expose plain and round options; circle, text, and link parameters are not configured. Groups do not contribute form values and are hidden in print. `ButtonGroupControl` and `ButtonGroupFieldProps` are also exported.

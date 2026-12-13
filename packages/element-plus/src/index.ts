@@ -68,3 +68,6 @@ export type { CardSubFormProps } from './fields/sub-form/types'
 
 export { tabsField, tabPaneField, TabsControl, TabPaneControl } from './fields/tabs'
 export type { TabsFieldProps, TabPaneProps } from './fields/tabs'
+
+export { buttonGroupField, ButtonGroupControl } from './fields/button-group'
+export type { ButtonGroupFieldProps } from './fields/button-group'

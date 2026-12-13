@@ -3,6 +3,7 @@ import { defineConfig } from '@form-making/core'
 import { builtinActions, builtinExpressionFunctions } from '@form-making/renderer'
 import {
   buttonField,
+  buttonGroupField,
   inputField,
   inlineSubFormField,
   cardSubFormField,
@@ -72,8 +73,8 @@ export const config = defineConfig({
     colorPickerField,
     alertField,
     cardField,
-
     buttonField,
+    buttonGroupField,
   ],
   actions: builtinActions,
   palette: [
@@ -104,7 +105,11 @@ export const config = defineConfig({
         'colorPicker',
       ],
     },
-    { key: 'general', title: paletteT('palette.general'), fields: ['alert', 'button'] },
+    {
+      key: 'general',
+      title: paletteT('palette.general'),
+      fields: ['alert', 'button', 'button-group'],
+    },
     {
       key: 'sub-form',
       title: paletteT('palette.subForm'),

@@ -75,3 +75,7 @@ Schema 描述表单结构，`values` 保存填写数据。Schema 使用的每种
 同时注册 `accordionField` 和 `accordionItemField`，仅将 `accordion` 加入容器物料组。新建容器包含两个面板，默认多项展开且首项展开。通过属性面板管理标题、顺序、展开模式和默认展开项。
 
 `accordion.props.type` 支持 `single` 和 `multiple`，`defaultExpandedValues` 保存面板项 `props.value` 的数组。面板项使用 `children` 承载字段，不增加表单数据层级。展开状态不写入填写数据；打印按顺序展开全部可见面板。
+
+## 按钮组
+
+注册 `buttonGroupField`，将 `button-group` 加入通用物料组。默认包含两个按钮，`direction` 支持 `horizontal`（默认）和 `vertical`，采用 Element Plus 原生拼接样式。通过操作区管理按钮属性、顺序和动作；按钮复用本包 Button 配置，尺寸和禁用状态由宿主统一传入。按钮组保留朴素和圆角配置，不配置圆形、文字和链接按钮参数。不绑定填写数据，打印时隐藏。公开 `ButtonGroupControl` 和 `ButtonGroupFieldProps` 供独立使用。

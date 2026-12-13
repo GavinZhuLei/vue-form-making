@@ -39,3 +39,6 @@ export {
   CardSubFormControl,
 } from './fields/sub-form'
 export type { InlineSubFormProps, CardSubFormProps } from './fields/sub-form'
+
+export { buttonGroupField, ButtonGroupControl } from './fields/button-group'
+export type { ButtonGroupFieldProps } from './fields/button-group'
