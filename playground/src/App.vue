@@ -3,27 +3,33 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { FormDesigner } from '@form-making/designer'
 import { Alert, Button, ConfigProvider } from '@form-making/ui'
-import type { UiPrimaryTheme, UiTheme } from '@form-making/ui'
+import type { UiTheme } from '@form-making/ui'
 import { playgroundLibraries } from './libraries'
 import { useLibrarySession } from './useLibrarySession'
 import { exampleEnUS, exampleZhCN } from './locale'
 import PlaygroundHeader from './header/index.vue'
-import { defaultPrimaryKey, primaryPresets } from './primary-presets'
+import { defaultPrimaryKey, resolvePrimaryPreset } from './primary-presets'
+
 const { active, loading, error, selectLibrary } = useLibrarySession(playgroundLibraries)
 const route = useRoute()
 const router = useRouter()
+
 const libraryId = computed(() => String(route.name))
+
 watch(
   libraryId,
   (id, previousId, onCleanup) => {
     if (previousId === undefined) {
       void selectLibrary(id)
+
       return
     }
+
     // 先让下拉框关闭并完成一帧绘制，再加载组件库或恢复缓存设计器。
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => void selectLibrary(id))
     })
+
     onCleanup(() => cancelAnimationFrame(frame))
   },
   { immediate: true, flush: 'sync' },
@@ -37,21 +43,9 @@ async function switchLibrary(id: string | null): Promise<void> {
 }
 
 const primaryKey = ref(defaultPrimaryKey)
-const hostPrimaryPresets = primaryPresets.map(({ key, label, light, dark = light }) => ({
-  key,
-  label,
-  // 石墨使用宿主默认配色，沿用原有焦点色与前景色。
-  value:
-    key === defaultPrimaryKey
-      ? undefined
-      : {
-          light: { primary: light },
-          dark: { primary: dark },
-        },
-}))
-const primary = computed<UiPrimaryTheme | undefined>(
-  () => hostPrimaryPresets.find((preset) => preset.key === primaryKey.value)?.value,
-)
+
+const primary = computed(() => resolvePrimaryPreset(primaryKey.value))
+
 const libraryOptions = playgroundLibraries.map(({ id, label }) => ({ value: id, label }))
 
 const headerStatus = computed(() => ({
@@ -74,7 +68,6 @@ function toggleLocale(): void {
         :library-id="libraryId"
         :library-options="libraryOptions"
         v-bind="headerStatus"
-        :primary-presets="hostPrimaryPresets"
         :locale-code="locale.code"
         @update:library-id="switchLibrary"
         @toggle-locale="toggleLocale"

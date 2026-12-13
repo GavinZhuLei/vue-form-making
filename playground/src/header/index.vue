@@ -1,15 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import {
-  Button,
-  Label,
-  Select,
-  type UiPrimaryTheme,
-  type UiTheme,
-  useConfigProvider,
-} from '@form-making/ui'
-import { Languages, Monitor, Moon, Sun } from 'lucide-vue-next'
+import { computed, useId } from 'vue'
+import { Button, Label, Select, type UiTheme, useConfigProvider } from '@form-making/ui'
+import { Check, Languages, Monitor, Moon, Sun } from 'lucide-vue-next'
 import BrandLogo from './BrandLogo.vue'
+import { primaryPresets } from '../primary-presets'
 
 defineOptions({ name: 'PlaygroundHeader' })
 
@@ -19,7 +13,6 @@ const props = defineProps<{
   loading: boolean
   theme: UiTheme
   primaryKey: string
-  primaryPresets: readonly { key: string; label: string; value: UiPrimaryTheme | undefined }[]
   localeCode: string
 }>()
 const emit = defineEmits<{
@@ -31,11 +24,14 @@ const emit = defineEmits<{
 
 const { resolvedTheme } = useConfigProvider()
 
+const primaryGroupName = useId()
+
 const themeOptions = [
   { key: 'system', label: '跟随系统', icon: Monitor },
   { key: 'light', label: '浅色', icon: Sun },
   { key: 'dark', label: '深色', icon: Moon },
 ] as const
+
 const languageLabel = computed(() => (props.localeCode === 'zh-CN' ? 'English' : '中文'))
 const libraryDisabled = computed(() => {
   return props.loading
@@ -112,36 +108,34 @@ const libraryDisabled = computed(() => {
           </button>
         </div>
         <div
-          role="group"
+          id="playground-primary"
+          role="radiogroup"
           aria-label="主色"
-          class="flex items-center gap-0.5 rounded-md border border-border bg-background p-0.5"
+          class="flex shrink-0 items-center gap-1.5"
         >
-          <button
-            v-for="item in primaryPresets"
-            :key="item.key"
-            type="button"
-            :aria-label="`切换为${item.label}主色`"
-            :title="item.label"
-            :aria-pressed="primaryKey === item.key"
-            class="flex size-6 shrink-0 items-center justify-center rounded outline-none focus-visible:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-hidden focus-visible:ring-inset focus-visible:-outline-offset-2"
-            @click="emit('update:primaryKey', item.key)"
+          <label
+            v-for="preset in primaryPresets"
+            :key="preset.key"
+            class="relative size-6 shrink-0"
           >
+            <input
+              type="radio"
+              :name="primaryGroupName"
+              :value="preset.key"
+              :checked="primaryKey === preset.key"
+              :aria-label="`${preset.title} · ${preset.label}`"
+              :title="`${preset.title} · ${preset.label}`"
+              class="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0"
+              @change="emit('update:primaryKey', preset.key)"
+            />
             <span
               aria-hidden="true"
-              :class="[
-                'size-4 rounded-full border border-border bg-foreground transition-transform hover:scale-110',
-                primaryKey === item.key
-                  ? 'ring-2 ring-primary/30 ring-offset-1 ring-offset-background'
-                  : '',
-              ]"
-              :style="{
-                backgroundColor: (resolvedTheme === 'dark'
-                  ? (item.value?.dark ?? item.value?.light)
-                  : item.value?.light
-                )?.primary,
-              }"
-            />
-          </button>
+              class="flex size-full items-center justify-center rounded-[4px] border border-black/10 text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring dark:border-white/10"
+              :style="{ backgroundColor: preset[resolvedTheme].primary }"
+            >
+              <Check v-if="primaryKey === preset.key" class="size-4" :stroke-width="2.5" />
+            </span>
+          </label>
         </div>
       </div>
     </nav>
@@ -173,7 +167,7 @@ const libraryDisabled = computed(() => {
   }
 }
 
-@media (width < 900px) {
+@media (width < 1024px) {
   .playground-header-nav {
     height: auto;
     min-height: 64px;
@@ -185,6 +179,13 @@ const libraryDisabled = computed(() => {
   .playground-appearance {
     width: 100%;
     justify-content: flex-end;
+  }
+}
+
+@media (width < 360px) {
+  .playground-appearance {
+    flex-wrap: wrap;
+    row-gap: 8px;
   }
 }
 
