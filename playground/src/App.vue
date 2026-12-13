@@ -2,7 +2,7 @@
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { FormDesigner } from '@form-making/designer'
-import { Alert, Button, ConfigProvider, Sonner } from '@form-making/ui'
+import { Alert, Button, ConfigProvider } from '@form-making/ui'
 import type { UiPrimaryTheme, UiTheme } from '@form-making/ui'
 import { playgroundLibraries } from './libraries'
 import { useLibrarySession } from './useLibrarySession'
@@ -65,7 +65,6 @@ function toggleLocale(): void {
 
 <template>
   <ConfigProvider :theme="theme" size="md" :primary="primary" :locale="locale">
-    <Sonner />
     <div
       class="flex h-screen min-h-screen w-full min-w-0 flex-col overflow-hidden bg-background text-foreground"
     >
