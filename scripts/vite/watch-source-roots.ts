@@ -5,6 +5,7 @@ export function watchSourceRoots(roots: readonly string[]): Plugin {
   return {
     name: 'form-making-watch-source-roots',
     apply: 'serve',
+
     configureServer(server) {
       server.watcher.add([...roots])
     },

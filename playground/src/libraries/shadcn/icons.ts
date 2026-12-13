@@ -4,6 +4,7 @@ import { defineIcons, type IconOption } from '@form-making/core'
 import { iconT } from './icons.locale'
 
 const loadLucide = () => import('./lucide-icons')
+
 type LucideName = keyof Awaited<ReturnType<typeof loadLucide>>
 
 function lucide(name: LucideName, label: string, category?: string): IconOption<Component> {
@@ -12,6 +13,7 @@ function lucide(name: LucideName, label: string, category?: string): IconOption<
     category,
     component: defineAsyncComponent({
       loader: () => loadLucide().then((icons) => icons[name]),
+
       // 图标已有文字占位和失败回退，不阻塞画布的整体加载。
       suspensible: false,
     }),

@@ -11,16 +11,19 @@ defineProps<{
 }>()
 
 const context = useFieldContext()
+
 let editing: FieldContext | undefined
 
 function begin(): void {
   if (editing) return
+
   editing = context.value
   editing.beginPropEdit()
 }
 
 function finish(): void {
   const previous = editing
+
   editing = undefined
   previous?.flushPropEdit()
 }
@@ -30,6 +33,7 @@ function updateTitle(childId: string, value: string | number): void {
   // 每次按稳定 ID 查找最新位置，避免排序或切换节点后写入旧索引。
   const index = current.node.children?.findIndex((child) => child.id === childId) ?? -1
   if (index < 0) return
+
   begin()
   current.previewOp({
     kind: 'update-props',
@@ -41,6 +45,7 @@ function updateTitle(childId: string, value: string | number): void {
 
 // 切换节点或卸载时也提交连续编辑，避免焦点丢失时遗留历史基线。
 watch(() => context.value.node.id, finish, { flush: 'sync' })
+
 onBeforeUnmount(finish)
 </script>
 

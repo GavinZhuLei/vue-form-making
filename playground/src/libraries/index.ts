@@ -5,11 +5,13 @@ export const playgroundLibraries: PlaygroundLibraryRegistration[] = [
   {
     id: 'shadcn',
     label: 'shadcn',
+
     load: () => import('./shadcn'),
   },
   {
     id: 'element-plus',
     label: 'Element Plus',
+
     load: () => import('./element-plus'),
   },
   { id: 'ant-design-vue', label: 'Ant Design Vue', load: () => import('./ant-design-vue') },

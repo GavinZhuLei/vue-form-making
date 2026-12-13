@@ -15,8 +15,10 @@ export const openUserDetailAction = defineAction({
       required: true,
     },
   },
+
   execute(params, context) {
     const userId = context.form.getValue(['demoUserId']) || params.userId
+
     window.alert(`用户详情：${String(userId)}`)
   },
 })
@@ -41,6 +43,7 @@ export const showNoticeAction = defineAction({
       },
     },
   },
+
   execute(params, context) {
     window.alert(
       params.includeField && context.field

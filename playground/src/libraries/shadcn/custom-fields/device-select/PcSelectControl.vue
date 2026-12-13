@@ -4,6 +4,7 @@ import type { DeviceSelectControlProps } from './types'
 
 defineProps<DeviceSelectControlProps & { clearable?: boolean }>()
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>()
+
 function update(value: unknown): void {
   emit('update:modelValue', typeof value === 'string' ? value : null)
 }

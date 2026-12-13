@@ -15,7 +15,9 @@ export const deviceSelectField = defineField<DeviceSelectProps>({
   component: PcSelectControl,
   mobileComponent: MobileSelectControl,
   propScopes: { clearable: 'pc', mobileTitle: 'mobile' },
+
   validateValue: (value) => value == null || typeof value === 'string',
+
   defaultSchema: {
     name: 'city',
     meta: { label: t('title') },

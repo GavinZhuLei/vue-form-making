@@ -32,6 +32,7 @@ import {
   tableCellField,
 } from '@form-making/shadcn'
 import { paletteT } from '../../locale'
+
 export const config = defineConfig({
   fields: [
     tabsField,
