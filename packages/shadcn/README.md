@@ -9,10 +9,10 @@ Choose input, select, date, and other fields as needed, together with groups, Fl
 ## Install
 
 ```sh
-pnpm add @form-making/shadcn@beta @form-making/renderer@beta vue@^3.5.0
+pnpm add @form-making/shadcn@latest @form-making/renderer@latest vue@^3.5.0
 ```
 
-The command uses the `beta` tag. The example targets Vue 3 with Vite or another bundler that supports CSS imports.
+The command uses the `latest` tag. The example targets Vue 3 with Vite or another bundler that supports CSS imports.
 
 ## Quick start
 

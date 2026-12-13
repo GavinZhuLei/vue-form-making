@@ -9,10 +9,10 @@ FormMaking 的 shadcn 风格字段包，可供表单渲染器和可视化设计�
 ## 安装
 
 ```sh
-pnpm add @form-making/shadcn@beta @form-making/renderer@beta vue@^3.5.0
+pnpm add @form-making/shadcn@latest @form-making/renderer@latest vue@^3.5.0
 ```
 
-安装命令使用 `beta` 标签。以下示例适用于 Vue 3 + Vite 等支持 CSS 导入的工程。
+安装命令使用 `latest` 标签。以下示例适用于 Vue 3 + Vite 等支持 CSS 导入的工程。
 
 ## 快速开始
 

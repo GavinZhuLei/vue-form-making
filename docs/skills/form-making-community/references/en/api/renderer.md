@@ -1,0 +1,74 @@
+# Renderer API
+
+[API index](./README.md) · [Designer](./designer.md) · [Fields and Schema](./fields.md)
+
+## `FormRenderer`
+
+Import from `@form-making/renderer`. `Model` is `Record<string, unknown>` or your application model. The renderer resolves each node's `type` against `fields` and inherits locale and theme from the host `ConfigProvider`.
+
+| Prop                  | Type and default behavior                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `schema`              | Required `FormSchema`. Supply form structure and entered values separately.                                    |
+| `fields`              | Required `FieldDefinition[]`. Use the same field registrations as the designer for this Schema.                |
+| `modelValue`          | Optional `Model` for `v-model`. Missing keys initialize from the instance's `props.defaultValue`.              |
+| `device`              | Optional `'pc'` or `'mobile'`. Defaults to the viewport-based mode, with mobile below `640px`.                 |
+| `disabled`            | Optional `boolean`, defaults to `false`. Applies to the whole form in addition to field and container states.  |
+| `icons`               | Optional `IconCatalog<Component>`. Can inherit a parent catalog.                                               |
+| `actions`             | Optional `ActionDefinition[]`. Omission means no registered actions.                                           |
+| `expressionFunctions` | Optional `readonly ExpressionFunctionDefinition[]`. Explicitly declare the functions available to expressions. |
+| `dataSourceProvider`  | Optional `DataSourceProvider`, configures request handling and timeouts.                                       |
+| `dataSourceResolver`  | Optional `DataSourceResolver`. A custom preview can forward the designer's resolver to share loaded results.   |
+| `scriptRuntime`       | Optional `ScriptRuntime`. Host executor for action scripts, script validation, and HTTP scripts.               |
+
+| Event                    | Payload and timing                                                                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `update:modelValue`      | `(value: Model)`, synchronizes entered data and runtime updates.                                                                                                                   |
+| `submit`                 | `(value: Partial<Model>, outcome: ValidateOutcome)`, emitted when a submission attempt completes validation. Send the payload to the application API when `outcome.valid` is true. |
+| `event-error`            | `{ source?: 'form', fieldId?: string, event: string, actionId?: string, message: string }`, a runtime event diagnostic.                                                            |
+| `state-expression-error` | `{ fieldId, property: 'hidden' \| 'disabled', scopePath: Array<string \| null>, diagnostics: ExpressionDiagnostic[] }` for errors evaluating hidden or disabled expressions.       |
+
+Errors evaluating conditional required rules are reported to the host console.
+
+`ValidateOutcome` is `{ valid: boolean, errors: ValidationError[] }`. A `ValidationError` has a `path: string[]`, a `message`, and a `kind` equal to a validation rule kind or `dataSource`. Form Schema events use the `ready`, `reset`, and `change` keys. `ready` runs after initial dynamic values settle. [Event configuration](./extensions.md#actions)
+
+## Instance and script methods
+
+Use `FormRendererExpose<Model>` on a component template ref. For custom actions, `context.form` supplies `FormApi`. `RendererFormApi` aliases `FieldEventFormApi`, which additionally has methods that target field IDs. Data paths can be strings or `Array<string | number>`, such as `['orders', 0, 'amount']`. Use numeric segments for array indexes.
+
+| Member                                                         | Behavior                                                                                                                                                                          |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `values`                                                       | Read-only current model. Use `v-model` or write methods to change the form.                                                                                                       |
+| `getValue(path)`                                               | Read a current value.                                                                                                                                                             |
+| `setValue(path, value)`                                        | Write to the data path. The component method returns `void`; an action context can return a Promise and can be awaited. Omitting an array index writes to matching existing rows. |
+| `setHidden(path, hidden)`, `setDisabled(path, disabled)`       | Override runtime state at a path. Target one row with an index or all rows through a path with no index. Reset clears overrides.                                                  |
+| `reset()`                                                      | Restore initial values and runtime state, and clear validation errors.                                                                                                            |
+| `validate()`                                                   | Validate all fields. The component method returns `Promise<ValidateOutcome>`.                                                                                                     |
+| `submit()`                                                     | Validate and emit `submit`. The component method returns `Promise<ValidateOutcome>`.                                                                                              |
+| `refreshDynamicValues()`                                       | Recalculate enabled dynamic values in the current form or draft. Returns `void` or `Promise<void>`.                                                                               |
+| `requestDataSource(id)`                                        | Force load a configured source and return `Promise<JsonValue>`.                                                                                                                   |
+| `setFieldValue(id, value)`                                     | `RendererFormApi` writes a JSON value by Schema node ID. A field event resolves the target relative to the source record.                                                         |
+| `setFieldHidden(id, hidden)`, `setFieldDisabled(id, disabled)` | `RendererFormApi` changes state by node ID. Shared subform levels target the current row, while other target levels cover all rows.                                               |
+
+To construct a form API outside the renderer, use `createFormApi(implementation, { base?, active? })` or `createFieldEventFormApi(...)`. `base` delegates unimplemented members. `active()` guards writes from invalidated contexts. Unsupported methods throw a context error. `createFormApiDefinition(valueProperties?, scope?)` creates the `$form` editor metadata for `form`, `fieldEvent`, or `readonly` scope. These helpers come from `@form-making/core`, which also exports `FormScriptApi` as an alias for `FormApi`.
+
+The shared SDK contract also declares `print(): Promise<void>`, `openDialog(id)`, `closeDialog(id)`, and `closeCurrentDialog()`. In Community, the print entry only displays an edition notice, and the built-in palette has no form dialogs or dialog subforms. See the [Community catalog](../../catalog.md#community-edition) for available actions.
+
+## Shared field entry point
+
+Field implementations can reuse these exports from `@form-making/renderer/shared`. The host imports the form component and built-in actions and formulas from the renderer root.
+
+| Export                                                                       | Usage                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `valueEvents`, `focusValueEvents`, `clickEvents`, `dialogEvents`             | Common registrations for `FieldDefinition.events`. Value uses `update:modelValue`. Focus adds `focusin` and `focusout`. Buttons use `click`, while dialogs use `open`, `confirm`, `cancel`, and `close`.                                |
+| `createDefaultOptions(labelFor, count = 2)`                                  | `labelFor` receives a one-based index. Returns `{ label, value }[]` with stable values such as `option1` and `option2`.                                                                                                                 |
+| `optionValueType(options)`                                                   | Infers a common value type from flat or nested options. Empty or mixed input resolves to `object`.                                                                                                                                      |
+| `isOptionValue(value)`, `isOptionValueArray(value)`, `isObjectRecord(value)` | Check a string or finite number, an array of such values, or a non-null non-array object, respectively.                                                                                                                                 |
+| `rendererComposer`, `useRendererLocale()`                                    | Renderer message resource and the hook that returns `{ t, locale }` from the active `ConfigProvider`. The root and shared entry points both export `RendererLocale`, `RendererMessages`, `RendererMessageKey`, and `RendererTranslate`. |
+| `provideIconCatalog(getIcons)`, `useIconCatalog()`, `useCatalogIcon(getId)`  | Provide or inherit an icon catalog. The hooks return computed, localized catalogs or entries.                                                                                                                                           |
+| `reportRuntimeError(title, detail)`                                          | Report diagnostics through the host console.                                                                                                                                                                                            |
+| `useScopedStyleChunks(getSchema, scope, getFields, getDevice)`               | Generates computed scoped style chunks from a Schema, a `FieldDefinition` map, and a device.                                                                                                                                            |
+| `createStyleSheetDirective()`, `STYLE_SHEET_CHANGE_EVENT`                    | Incrementally update chunks on a `<style>` element. Listen for `fm-style-sheet-change` with changed keys in `detail.keys`.                                                                                                              |
+
+## Built-in exports
+
+See the [catalog](../../catalog.md) for `builtinActions`, `builtinExpressionFunctions`, and each individual action and formula export. A host can combine built-in and custom definitions in the same list. The renderer root also re-exports `FieldDefinition`, `FieldPrintProps`, `FormSchema`, `FieldNode`, `FieldMeta`, and `ValidatorRule`. See [fields and Schema](./fields.md) for those types. Import `defineField()` and `defineConfig()` from core.
