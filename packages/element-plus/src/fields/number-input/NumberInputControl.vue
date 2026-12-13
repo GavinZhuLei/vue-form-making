@@ -23,7 +23,12 @@ withDefaults(
       modelValue?: number | null
     }
   >(),
-  { controls: true },
+  {
+    id: undefined,
+    ariaDescribedby: undefined,
+    modelValue: undefined,
+    controls: true,
+  },
 )
 
 const elementLocale = useElementLocale()

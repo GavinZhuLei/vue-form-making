@@ -24,7 +24,12 @@ withDefaults(
       modelValue?: number
     }
   >(),
-  { showTooltip: true },
+  {
+    id: undefined,
+    ariaDescribedby: undefined,
+    modelValue: undefined,
+    showTooltip: true,
+  },
 )
 
 const elementLocale = useElementLocale()

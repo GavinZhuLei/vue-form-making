@@ -32,7 +32,13 @@ const props = withDefaults(
       modelValue?: OptionValue | OptionValue[] | OptionValue[][] | null
     }
   >(),
-  { emitPath: true, showAllLevels: true },
+  {
+    id: undefined,
+    ariaDescribedby: undefined,
+    modelValue: undefined,
+    emitPath: true,
+    showAllLevels: true,
+  },
 )
 
 const elementLocale = useElementLocale()
