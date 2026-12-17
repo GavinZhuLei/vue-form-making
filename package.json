@@ -35,7 +35,7 @@
     "tsx": "^4.22.4",
     "typescript": "^5.5.2",
     "typescript-eslint": "^8.62.0",
-    "vite": "^5.4.0",
+    "vite": "^6.4.5",
     "vue-eslint-parser": "^10.4.1",
     "@form-making/core": "4.0.0-beta.2",
     "@form-making/ui": "1.0.0-beta.2",
