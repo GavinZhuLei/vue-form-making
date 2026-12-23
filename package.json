@@ -28,7 +28,7 @@
     "eslint-plugin-vue": "^10.9.2",
     "jiti": "^2.7.0",
     "magic-string": "^0.30.21",
-    "postcss": "^8.5.15",
+    "postcss": "^8.5.23",
     "prettier": "3.8.5",
     "rollup": "^4.64.12",
     "rollup-plugin-dts": "^6.5.1",
