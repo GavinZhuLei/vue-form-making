@@ -2,6 +2,7 @@
 import { computed, useId } from 'vue'
 import { Button, Label, Select, type UiTheme, useConfigProvider } from '@form-making/ui'
 import { Check, Languages, Monitor, Moon, Sun } from 'lucide-vue-next'
+import RepositoryLinks from './RepositoryLinks.vue'
 import BrandLogo from './BrandLogo.vue'
 import { primaryPresets } from '../primary-presets'
 
@@ -81,6 +82,7 @@ const libraryDisabled = computed(() => {
             languageLabel
           }}</span>
         </Button>
+        <RepositoryLinks />
       </div>
       <div class="playground-appearance flex shrink-0 items-center gap-3">
         <div
