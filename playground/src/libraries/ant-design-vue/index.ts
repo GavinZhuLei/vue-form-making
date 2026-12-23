@@ -33,6 +33,7 @@ import {
   gridItemField,
   tableLayoutField,
   tableCellField,
+  textField,
 } from '@form-making/shadcn'
 import { paletteT } from '../../locale'
 
@@ -66,6 +67,7 @@ export const config = defineConfig({
     treeSelectField,
     sliderField,
     rateField,
+    textField,
     alertField,
     buttonField,
   ],
@@ -98,7 +100,11 @@ export const config = defineConfig({
         'rate',
       ],
     },
-    { key: 'general', title: paletteT('palette.general'), fields: ['alert', 'button'] },
+    {
+      key: 'general',
+      title: paletteT('palette.general'),
+      fields: ['text', 'alert', 'button'],
+    },
     {
       key: 'sub-form',
       title: paletteT('palette.subForm'),

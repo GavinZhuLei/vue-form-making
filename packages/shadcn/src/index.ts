@@ -50,3 +50,6 @@ export type { AccordionFieldProps, AccordionItemProps } from './fields/accordion
 
 export { buttonGroupField, ButtonGroupControl } from './fields/button-group'
 export type { ButtonGroupFieldProps } from './fields/button-group'
+
+export { textField, TextControl } from './fields/text'
+export type { TextFieldProps } from './fields/text'

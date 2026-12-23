@@ -2,6 +2,7 @@ import { defineConfig, defineScriptApi, type ScriptRuntime } from '@form-making/
 import { builtinActions, builtinExpressionFunctions } from '@form-making/renderer'
 import {
   alertField,
+  textField,
   buttonField,
   buttonGroupField,
   cascaderField,
@@ -107,6 +108,7 @@ export const designerFields = [
   tableLayoutField,
   tableCellField,
   alertField,
+  textField,
   buttonField,
   buttonGroupField,
   timePickerField,
@@ -154,7 +156,7 @@ export const designerConfig = defineConfig({
     {
       key: 'general',
       title: paletteT('palette.general'),
-      fields: ['alert', 'button', 'button-group'],
+      fields: ['text', 'alert', 'button', 'button-group'],
     },
     {
       key: 'sub-form',
