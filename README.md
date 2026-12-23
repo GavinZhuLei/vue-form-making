@@ -9,7 +9,7 @@
 
 FormMaking is a visual form designer for Vue 3 and TypeScript. Drag and drop fields to build forms, preview them, and render them in your application.
 
-**[Try it online](https://gavinzhulei.github.io/vue-form-making)** · [GitHub](https://github.com/GavinZhuLei/vue-form-making) · [Gitee](https://gitee.com/gavinzhulei/vue-form-making)
+**[Try it online](https://gavinzhulei.github.io/vue-form-making)**
 
 The project uses a pnpm monorepo with separate packages for the designer, renderer, and each UI library's fields. The designer and renderer share field definitions. You can extend fields, containers, property editors, actions, and styles.
 
