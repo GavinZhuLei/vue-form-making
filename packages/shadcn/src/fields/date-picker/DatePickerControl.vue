@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import {
   DatePicker,
   type DatePickerKind,
@@ -66,11 +67,14 @@ withDefaults(
 const emit = defineEmits<{
   (event: 'update:modelValue', value: DatePickerModelValue): void
 }>()
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
   <DatePicker
     :id="id"
+    :ref="controlRef"
     :model-value="modelValue"
     :mode="mode === 'multiple' ? 'multiple' : 'single'"
     :picker="picker"

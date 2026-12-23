@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { computed } from 'vue'
 import { CONTROL_TEXT_SIZE_CLASS, Switch, useConfigProvider, type UiSize } from '@form-making/ui'
 
@@ -46,6 +47,8 @@ function onUpdate(value: unknown): void {
   // reka-ui Switch 按 trueValue / falseValue 切换; 归一为 boolean.
   emit('update:modelValue', value === props.trueValue ? true : false)
 }
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
@@ -56,6 +59,7 @@ function onUpdate(value: unknown): void {
   >
     <Switch
       :id="id"
+      :ref="controlRef"
       :aria-invalid="invalid || undefined"
       :model-value="modelValue"
       :disabled="disabled"

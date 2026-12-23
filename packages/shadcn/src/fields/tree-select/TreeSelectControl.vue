@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { computed } from 'vue'
 import { TreeSelect, type TreeNode } from '@form-making/ui'
 
@@ -40,11 +41,14 @@ const modelValue = computed(() => {
   return Array.isArray(value) ? (value[0] ?? null) : (value ?? null)
 })
 const items = computed(() => props.options ?? props.items ?? [])
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
   <TreeSelect
     :id="id"
+    :ref="controlRef"
     :aria-invalid="invalid || undefined"
     :model-value="modelValue as never"
     :items="items"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import {
   TimePicker,
   type PickerPlacement,
@@ -56,11 +57,14 @@ withDefaults(
 const emit = defineEmits<{
   (event: 'update:modelValue', value: TimePickerModelValue): void
 }>()
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
   <TimePicker
     :id="id"
+    :ref="controlRef"
     :model-value="modelValue"
     :format="format"
     :value-format="valueFormat"

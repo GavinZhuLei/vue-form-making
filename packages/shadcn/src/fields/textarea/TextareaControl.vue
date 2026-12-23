@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { computed } from 'vue'
 import { Input, type AutosizeProp } from '@form-making/ui'
 
@@ -61,11 +62,14 @@ const value = computed<string | number>({
 
   set: (next) => emit('update:modelValue', next),
 })
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
   <Input
     :id="id"
+    :ref="controlRef"
     :aria-invalid="invalid || undefined"
     :model-value="value"
     type="textarea"

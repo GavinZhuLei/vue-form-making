@@ -4,7 +4,8 @@ import { useElementValidation } from '../../utils/useElementValidation'
 import { useElementPopperTheme } from '../../utils/useElementTheme'
 import { ElConfigProvider } from 'element-plus/es/components/config-provider/index'
 import { useElementLocale } from '../../utils/useElementLocale'
-import { ElTreeSelect } from 'element-plus/es/components/tree-select/index'
+import { shallowRef } from 'vue'
+import { ElTreeSelect, type TreeSelectInstance } from 'element-plus/es/components/tree-select/index'
 import 'element-plus/theme-chalk/base.css'
 import 'element-plus/theme-chalk/el-config-provider.css'
 import 'element-plus/theme-chalk/el-scrollbar.css'
@@ -39,6 +40,24 @@ const { themeClass, themeStyle, popperProps } = useElementPopperTheme()
 const emit = defineEmits<{ 'update:modelValue': [value: OptionValue | OptionValue[] | null] }>()
 
 const validationState = useElementValidation()
+
+const controlRef = shallowRef<TreeSelectInstance>()
+
+// 树选择器的旧版直连方法已弃用，通过对应的子组件访问。
+defineExpose({
+  focus: () => controlRef.value?.selectRef.focus(),
+
+  blur: () => controlRef.value?.selectRef.blur(),
+
+  getCheckedKeys: (leafOnly?: boolean) => controlRef.value?.treeRef.getCheckedKeys(leafOnly),
+
+  getCheckedNodes: (leafOnly?: boolean, includeHalfChecked?: boolean) =>
+    controlRef.value?.treeRef.getCheckedNodes(leafOnly, includeHalfChecked),
+
+  getCurrentKey: () => controlRef.value?.treeRef.getCurrentKey(),
+
+  getCurrentNode: () => controlRef.value?.treeRef.getCurrentNode(),
+})
 </script>
 
 <template>
@@ -46,6 +65,7 @@ const validationState = useElementValidation()
     <ElTreeSelect
       v-bind="{ ...$attrs, ...popperProps() }"
       :id="id"
+      ref="controlRef"
       :aria-invalid="invalid || undefined"
       :class="[themeClass, validationState(invalid)]"
       :style="themeStyle"

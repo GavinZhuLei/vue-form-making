@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { useElementValidation } from '../../utils/useElementValidation'
 
 import { useElementPopperTheme } from '../../utils/useElementTheme'
@@ -35,6 +36,8 @@ const { themeClass, themeStyle, popperProps } = useElementPopperTheme()
 const emit = defineEmits<{ 'update:modelValue': [value: OptionValue | OptionValue[] | null] }>()
 
 const validationState = useElementValidation()
+
+const controlRef = useForwardMethods({ include: ['focus', 'blur'] })
 </script>
 
 <template>
@@ -42,6 +45,7 @@ const validationState = useElementValidation()
     <ElSelect
       v-bind="{ ...$attrs, ...popperProps() }"
       :id="id"
+      :ref="controlRef"
       :aria-invalid="invalid || undefined"
       :class="[themeClass, validationState(invalid)]"
       :style="themeStyle"

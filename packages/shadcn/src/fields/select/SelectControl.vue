@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="V extends string | number">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { computed } from 'vue'
 import { Select, type SelectMode, type SelectOptionsProp } from '@form-making/ui'
 
@@ -56,11 +57,14 @@ function onUpdate(v: unknown): void {
 
   emit('update:modelValue', (Array.isArray(v) ? (v[0] ?? null) : (v ?? null)) as V | null)
 }
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
   <Select
     :id="id"
+    :ref="controlRef"
     :aria-invalid="invalid || undefined"
     :model-value="modelValue as V[]"
     :options="options"

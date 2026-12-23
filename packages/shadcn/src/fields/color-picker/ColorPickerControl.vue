@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { ColorPicker, type ColorPickerFormat, type ColorPickerSize } from '@form-making/ui'
 
 /**
@@ -43,11 +44,14 @@ withDefaults(
 const emit = defineEmits<{
   (event: 'update:modelValue', value: string | null): void
 }>()
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
   <ColorPicker
     :id="id"
+    :ref="controlRef"
     :aria-invalid="invalid || undefined"
     :model-value="modelValue"
     :default-value="defaultValue"

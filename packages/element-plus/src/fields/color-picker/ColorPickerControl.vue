@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { useElementPopperTheme } from '../../utils/useElementTheme'
 import { ElConfigProvider } from 'element-plus/es/components/config-provider/index'
 import { useElementLocale } from '../../utils/useElementLocale'
@@ -28,6 +29,8 @@ const elementLocale = useElementLocale()
 const { themeClass, themeStyle, popperProps } = useElementPopperTheme()
 
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>()
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
@@ -35,6 +38,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>()
     <ElColorPicker
       v-bind="{ ...$attrs, ...popperProps() }"
       :id="id"
+      :ref="controlRef"
       :aria-invalid="invalid || undefined"
       :class="themeClass"
       :style="themeStyle"

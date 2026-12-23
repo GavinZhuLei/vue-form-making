@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { NumberInput } from '@form-making/ui'
 
 type Size = 'xs' | 'sm' | 'md' | 'lg'
@@ -47,11 +48,14 @@ const emit = defineEmits<{
   (event: 'update:modelValue', value: number | undefined): void
   (event: 'blur', value: FocusEvent): void
 }>()
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
   <NumberInput
     :id="id"
+    :ref="controlRef"
     :aria-invalid="invalid || undefined"
     :model-value="modelValue"
     :placeholder="placeholder"

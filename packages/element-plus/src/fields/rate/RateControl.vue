@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { ElConfigProvider } from 'element-plus/es/components/config-provider/index'
 import { useElementLocale } from '../../utils/useElementLocale'
 import { ElRate } from 'element-plus/es/components/rate/index'
@@ -23,6 +24,8 @@ defineProps<
 const elementLocale = useElementLocale()
 
 const emit = defineEmits<{ 'update:modelValue': [value: number] }>()
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
@@ -30,6 +33,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: number] }>()
     <ElRate
       v-bind="$attrs"
       :id="id"
+      :ref="controlRef"
       :aria-invalid="invalid || undefined"
       :disabled="disabled"
       :aria-describedby="ariaDescribedby"

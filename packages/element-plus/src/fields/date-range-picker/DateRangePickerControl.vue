@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { useElementValidation } from '../../utils/useElementValidation'
 
 import { useElementPopperTheme } from '../../utils/useElementTheme'
@@ -41,6 +42,8 @@ const pickerValue = computed(
 const valueFormat = computed(() => dateValueFormat(props))
 
 const validationState = useElementValidation()
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
@@ -48,6 +51,7 @@ const validationState = useElementValidation()
     <ElDatePicker
       v-bind="{ ...$attrs, ...popperProps() }"
       :id="id"
+      :ref="controlRef"
       :aria-invalid="invalid || undefined"
       :class="[themeClass, validationState(invalid)]"
       :style="themeStyle"

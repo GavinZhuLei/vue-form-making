@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { computed } from 'vue'
 import { Cascader, type CascaderOption } from '@form-making/ui'
 
@@ -37,11 +38,14 @@ const modelValue = computed(() => {
 
   return value ?? null
 })
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
   <Cascader
     :id="id"
+    :ref="controlRef"
     :aria-invalid="invalid || undefined"
     :model-value="modelValue as never"
     :options="options ?? []"

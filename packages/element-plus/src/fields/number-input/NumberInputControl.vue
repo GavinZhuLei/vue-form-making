@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { useElementValidation } from '../../utils/useElementValidation'
 
 import { ElConfigProvider } from 'element-plus/es/components/config-provider/index'
@@ -36,6 +37,8 @@ const elementLocale = useElementLocale()
 const emit = defineEmits<{ 'update:modelValue': [value: number | null] }>()
 
 const validationState = useElementValidation()
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
@@ -43,6 +46,7 @@ const validationState = useElementValidation()
     <ElInputNumber
       v-bind="$attrs"
       :id="id"
+      :ref="controlRef"
       :aria-invalid="invalid || undefined"
       :class="validationState(invalid)"
       :disabled="disabled"

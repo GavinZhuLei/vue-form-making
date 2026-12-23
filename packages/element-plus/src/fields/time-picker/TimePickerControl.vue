@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { useElementValidation } from '../../utils/useElementValidation'
 
 import { useElementPopperTheme } from '../../utils/useElementTheme'
@@ -36,6 +37,8 @@ const emit = defineEmits<{ 'update:modelValue': [value: string | number | null] 
 const valueFormat = computed(() => dateValueFormat({ ...props, type: 'time' }))
 
 const validationState = useElementValidation()
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
@@ -43,6 +46,7 @@ const validationState = useElementValidation()
     <ElTimePicker
       v-bind="{ ...$attrs, ...popperProps() }"
       :id="id"
+      :ref="controlRef"
       :aria-invalid="invalid || undefined"
       :class="[themeClass, validationState(invalid)]"
       :style="themeStyle"

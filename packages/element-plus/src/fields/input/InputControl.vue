@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import { useElementValidation } from '../../utils/useElementValidation'
 
 import { ElInput } from 'element-plus/es/components/input/index'
@@ -48,11 +49,14 @@ const emit = defineEmits<{
 }>()
 
 const validationState = useElementValidation()
+
+const controlRef = useForwardMethods({ exclude: ['resizeTextarea'] })
 </script>
 
 <template>
   <ElInput
     :id="id"
+    :ref="controlRef"
     :aria-invalid="invalid || undefined"
     :class="validationState(invalid)"
     :model-value="modelValue ?? ''"

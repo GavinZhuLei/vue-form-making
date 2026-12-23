@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useForwardMethods } from '@form-making/renderer/shared'
 import {
   DatePicker,
   resolveUiMessages,
@@ -41,10 +42,13 @@ const placeholder = computed<[string, string] | undefined>(() => {
     endPlaceholder ?? (hasTime ? messages.dateTimeEndPlaceholder : messages.endPlaceholder),
   ]
 })
+
+const controlRef = useForwardMethods()
 </script>
 
 <template>
   <DatePicker
+    :ref="controlRef"
     v-bind="{ ...$attrs, ...pickerProps }"
     :aria-invalid="invalid || undefined"
     mode="range"
