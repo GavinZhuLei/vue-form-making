@@ -1,0 +1,1 @@
+let e;function i(){if(!(e||typeof document<"u"&&document.body.classList.contains("fm-sortable-dragging")))return e=Symbol("position"),e;}function n(t){e===t&&(e=void 0);}function o(){return e!==void 0;}export{i as acquirePositionGesture,o as isPositionGestureActive,n as releasePositionGesture};

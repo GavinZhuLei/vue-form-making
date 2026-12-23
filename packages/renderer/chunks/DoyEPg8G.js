@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t:i}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"校验表单",description:"校验当前表单，未通过时结束本次动作链",group:"表单"},"en-US":{title:"Validate form",description:"Validate the current form and stop the action chain if invalid",group:"Form"}}});export{i as t};

@@ -1,0 +1,1 @@
+import{defineAction as t}from "@form-making/core";import{t as e}from "./Crdqt8Z8.js";const s=t({type:"refreshDynamicValues",title:e("title"),description:e("description"),group:{key:"form",title:e("group")},defaultParams:{},async execute(i,r){await r.form.refreshDynamicValues();}});export{s as refreshDynamicValuesAction};

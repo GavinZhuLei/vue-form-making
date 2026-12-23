@@ -3,8 +3,7 @@
   "compilerOptions": {
     "types": ["vite/client"],
     "outDir": "./dist",
-    "rootDir": "./src",
-    "tsBuildInfoFile": "./node_modules/.cache/form-making/typecheck.tsbuildinfo"
+    "rootDir": "./src"
   },
   "include": ["src/**/*.ts", "src/**/*.vue"],
   "exclude": ["dist", "node_modules", "tests"]

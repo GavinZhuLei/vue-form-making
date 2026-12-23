@@ -1,0 +1,1 @@
+import{defineAction as r}from "@form-making/core";import{t}from "./DeXRRubB.js";const s=r({type:"reset",title:t("title"),description:t("description"),group:{key:"form",title:t("group")},defaultParams:{},async execute(o,e){await e.form.reset();}});export{s as resetAction};

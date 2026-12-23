@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"回退页面",description:"返回浏览器历史中的上一页",group:"页面"},"en-US":{title:"Go back",description:"Go to the previous page in browser history",group:"Page"}}});export{t};

@@ -1,0 +1,1 @@
+import{defineAction as e}from "@form-making/core";import{t}from "./DgKroxCd.js";const r=e({type:"backPage",title:t("title"),description:t("description"),group:{key:"page",title:t("group")},defaultParams:{},execute(){window.history.back();}});export{r as backPageAction};

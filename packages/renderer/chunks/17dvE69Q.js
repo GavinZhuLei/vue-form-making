@@ -1,0 +1,1 @@
+import{defineAction as a}from "@form-making/core";import{t as e}from "./DoyEPg8G.js";const n=a({type:"validate",title:e("title"),description:e("description"),group:{key:"form",title:e("group")},defaultParams:{},async execute(o,i){const t=await i.form.validate();if(!t||typeof t!="object"|| !("valid" in t)||t.valid!== !0)return!1;}});export{n as validateAction};

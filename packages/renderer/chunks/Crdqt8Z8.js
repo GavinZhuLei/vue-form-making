@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t:r}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"刷新动态值",description:"重新计算当前表单或弹窗草稿中所有已启用的动态值",group:"表单"},"en-US":{title:"Refresh dynamic values",description:"Recompute all enabled dynamic values in the current form or draft",group:"Form"}}});export{r as t};

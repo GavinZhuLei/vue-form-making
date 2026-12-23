@@ -1,0 +1,68 @@
+/*! @form-making/ui v1.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
+@import 'tailwindcss/theme.css';
+@import 'tw-animate-css';
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-control-border: var(--control-border);
+  --color-panel-border: var(--panel-border);
+  --color-button-outline: var(--button-outline);
+  --color-ring: var(--ring);
+  /* 仅靠焦点环提示键盘焦点的控件，在内置主题使用实色描边。 */
+  --color-keyboard-ring: color-mix(
+    in oklab,
+    var(--ring) var(--keyboard-ring-opacity, 100%),
+    transparent
+  );
+  --color-selected-foreground: var(--selected-foreground);
+  --color-selected-muted-foreground: var(--selected-muted-foreground);
+  --color-selected-accent-foreground: var(--selected-accent-foreground);
+  --color-selected-tab-foreground: var(--selected-tab-foreground, var(--selected-foreground));
+  --color-selected-panel-tint-10-foreground: var(--selected-panel-tint-10-foreground);
+  --color-selected-panel-tint-15-foreground: var(--selected-panel-tint-15-foreground);
+  --color-selected-panel-tint-20-foreground: var(--selected-panel-tint-20-foreground);
+  --color-overlay-tint: var(--overlay-tint);
+  --color-control-surface: var(--control-surface);
+  --color-control-surface-hover: var(--control-surface-hover);
+  --color-range-selection: var(--range-selection);
+
+  /* 所有 rounded-* utility 都从全局 --radius 派生，运行时覆盖后整套 UI 同步变化。 */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

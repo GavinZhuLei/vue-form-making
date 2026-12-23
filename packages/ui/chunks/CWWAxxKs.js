@@ -1,0 +1,1 @@
+import{inject as u,computed as a}from "vue";import{LOCALE_MESSAGES_KEY as i,interpolateMessage as m}from "./C0Ji-E9-.js";function f(){const e=u(i,null),s=a(()=>(e==null?void 0:e.messages.value)??{});function n(t,r){const o=s.value[t];return o===void 0?t:m(o,r);}return{messages:s,t:n};}export{f as useLocaleMessages};

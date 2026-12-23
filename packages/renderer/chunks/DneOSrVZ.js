@@ -1,0 +1,1 @@
+function c(o,r){try{const t=Reflect.get(globalThis,"console");if(!t)return;const e=Reflect.get(t,"error");typeof e=="function"&&Reflect.apply(e,t,[`[FormMaking][${o}]`,r]);}catch{}}export{c as reportRuntimeError};

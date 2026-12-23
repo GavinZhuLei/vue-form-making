@@ -1,0 +1,1 @@
+/*! tailwindcss v4.3.1 | MIT License | https://tailwindcss.com */@layer theme,base,components;@layer utilities{.gap-1\.5{gap:calc(var(--spacing, .25rem) * 1.5)}.rounded-lg{border-radius:var(--radius)}.px-2{padding-inline:calc(var(--spacing, .25rem) * 2)}.px-2\.5{padding-inline:calc(var(--spacing, .25rem) * 2.5)}.outline{outline-style:var(--tw-outline-style);outline-width:1px}}

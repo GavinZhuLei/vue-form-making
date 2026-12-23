@@ -1,0 +1,1 @@
+import{defineExpressionFunction as i}from "@form-making/core";const s=(e,n,r={})=>({name:e,type:n,...r});function u(e,n,r,o,t){return i({...e,parameters:n,returns:r,handler:o,examples:[t]});}function a(e,n,r,o,t){return i({...e,parameters:n,returns:r,lazyHandler:o,examples:[t]});}export{u as eager,a as lazy,s as p};

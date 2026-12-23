@@ -1,0 +1,1 @@
+import{structural as e}from "./C6S-KnT1.js";const o=e("FmSheetHeader","div","sheet-header","flex shrink-0 flex-col gap-2 p-4 pr-12"),r=e("FmSheetFooter","div","sheet-footer","mt-auto flex shrink-0 flex-col gap-2 p-4");export{r as SheetFooter,o as SheetHeader};

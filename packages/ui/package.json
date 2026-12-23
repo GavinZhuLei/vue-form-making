@@ -1,0 +1,57 @@
+{
+  "name": "@form-making/ui",
+  "version": "1.0.0-beta.3",
+  "description": "Vue 3 components and theme provider for FormMaking, built with Reka UI and Tailwind CSS v4 and styled after shadcn/ui.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./provider": {
+      "types": "./provider/index.d.ts",
+      "import": "./provider/index.js"
+    },
+    "./locale/zh-CN": {
+      "types": "./locale/zh-CN.d.ts",
+      "import": "./locale/zh-CN.js"
+    },
+    "./locale/en-US": {
+      "types": "./locale/en-US.d.ts",
+      "import": "./locale/en-US.js"
+    },
+    "./style.css": "./base.css",
+    "./base.css": "./base.css",
+    "./tailwind.css": {
+      "default": "./tailwind.css"
+    }
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "culori": "^4.0.2",
+    "dayjs": "^1.11.13",
+    "lucide-vue-next": "^1.0.0",
+    "reka-ui": "^2.10.1",
+    "tailwind-merge": "^3.6.0",
+    "tw-animate-css": "^1.4.0"
+  },
+  "formMakingEdition": "community",
+  "private": true
+}

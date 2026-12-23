@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t:s}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"执行脚本",description:"执行自定义脚本",group:"其他",code:"事件脚本"},"en-US":{title:"Run script",description:"Run a custom script",group:"Other",code:"Event script"}}});export{s as t};

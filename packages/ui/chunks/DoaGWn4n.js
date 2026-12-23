@@ -1,0 +1,1 @@
+import o from "./iNVZRkD6.js";import{alertDialogService as r}from "./Ccvn40o6.js";import{useAlertDialog as m}from "./Ccvn40o6.js";const i=/* @__PURE__ */Object.assign(o,r);export{i as AlertDialog,m as useAlertDialog};

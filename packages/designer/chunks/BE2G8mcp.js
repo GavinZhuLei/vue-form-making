@@ -1,0 +1,1 @@
+function h(e){const t=e.getBoundingClientRect();return{left:t.left,top:t.top,width:e.clientWidth||t.width,height:e.clientHeight||t.height,scaleX:t.width/(e.offsetWidth||t.width||1)||1,scaleY:t.height/(e.offsetHeight||t.height||1)||1};}function o(e,t,i){return i!==void 0&&i>t?e/i*t:e;}export{o as fitDropGrabX,h as measureDropGeometry};

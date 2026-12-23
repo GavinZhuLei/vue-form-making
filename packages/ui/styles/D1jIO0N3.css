@@ -1,0 +1,1 @@
+/*! tailwindcss v4.3.1 | MIT License | https://tailwindcss.com */@layer theme,base,components;@layer utilities{.relative{position:relative}.flex{display:flex}.max-w-max{max-width:max-content}.flex-1{flex:1}.items-center{align-items:center}.justify-center{justify-content:center}.px-2{padding-inline:calc(var(--spacing, .25rem) * 2)}}

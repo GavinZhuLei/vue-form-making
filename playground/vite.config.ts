@@ -43,7 +43,7 @@ export default defineConfig({
           // 只分配裁剪后实际保留的模块，不能将聚合入口里未使用的组件重新带入。
           if (!getModuleInfo(id)?.isIncluded) return
           const sdkName =
-            /\/(?:packages\/|node_modules\/@form-making\/)([^/]+)\/(?:src|dist)\//.exec(id)?.[1]
+            /\/(?:packages\/|node_modules\/@form-making\/)([^/]+)\/(?!node_modules\/)/.exec(id)?.[1]
           const sdkModule = sdkName !== undefined && sdkPackages.has(sdkName)
           const cssModule = /\.css(?:\?|$)/.test(id) || id.includes('?vue&type=style')
           if (cssModule && (sdkModule || id.startsWith('/__form_making_styles__/')))

@@ -1,0 +1,1 @@
+import{defineAction as t}from "@form-making/core";import{t as e}from "./kQ16qcMs.js";const i=t({type:"refreshPage",title:e("title"),description:e("description"),group:{key:"page",title:e("group")},defaultParams:{},execute(){window.location.reload();}});export{i as refreshPageAction};

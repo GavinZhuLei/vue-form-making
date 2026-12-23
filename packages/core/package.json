@@ -1,0 +1,47 @@
+{
+  "name": "@form-making/core",
+  "version": "4.0.0-beta.3",
+  "description": "FormMaking Platform core: FormSchema (Zod-inferred), defineField, defineConfig, validateSchema.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./internal/expression": {
+      "types": "./internal/expression.d.ts",
+      "import": "./internal/expression.js"
+    },
+    "./internal/locale": {
+      "types": "./internal/locale.d.ts",
+      "import": "./internal/locale.js"
+    },
+    "./internal/field-container": {
+      "types": "./internal/fieldContainer.d.ts",
+      "import": "./internal/fieldContainer.js"
+    },
+    "./internal/field-targets": {
+      "types": "./internal/fieldTargets.d.ts",
+      "import": "./internal/fieldTargets.js"
+    },
+    "./internal/value-path": {
+      "types": "./internal/valuePath.d.ts",
+      "import": "./internal/valuePath.js"
+    },
+    "./internal/field-position": {
+      "types": "./internal/fieldPosition.d.ts",
+      "import": "./internal/fieldPosition.js"
+    }
+  },
+  "dependencies": {
+    "csstype": "^3.1.3",
+    "nanoid": "^5.1.16",
+    "zod": "^4.4.3"
+  },
+  "formMakingEdition": "community",
+  "private": true
+}

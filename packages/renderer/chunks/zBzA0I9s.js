@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t:i}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"显示/隐藏字段",description:"批量设置目标字段的显示状态",group:"表单",target:"目标字段",hidden:"隐藏"},"en-US":{title:"Show/hide field",description:"Change the visibility of target fields",group:"Form",target:"Target field",hidden:"Hidden"}}});export{i as t};

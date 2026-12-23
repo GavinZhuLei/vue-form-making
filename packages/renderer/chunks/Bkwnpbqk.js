@@ -1,0 +1,1 @@
+function t(r){return typeof r=="string"||typeof r=="number"&&Number.isFinite(r);}function n(r){return Array.isArray(r)&&r.every(t);}function i(r){return r!==null&&typeof r=="object"&& !Array.isArray(r);}export{i as isObjectRecord,t as isOptionValue,n as isOptionValueArray};

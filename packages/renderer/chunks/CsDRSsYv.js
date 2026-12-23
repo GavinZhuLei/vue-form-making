@@ -1,0 +1,1 @@
+import{ref as r,provide as n,readonly as o,inject as i}from "vue";const t=Symbol("FmFormReset");function s(){const e=r(0);return n(t,o(e)),()=>{e.value++;};}function u(){return i(t,()=>o(r(0)),!0);}export{s as provideFormResetKey,u as useFormResetKey};

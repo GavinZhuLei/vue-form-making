@@ -1,0 +1,31 @@
+{
+  "name": "@form-making/renderer",
+  "version": "4.0.0-beta.3",
+  "description": "公共表单渲染器与内置动作，使用内置 Form / FormItem。",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./shared": {
+      "types": "./shared.d.ts",
+      "import": "./shared.js"
+    }
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@form-making/core": "workspace:*",
+    "@form-making/ui": "workspace:*"
+  },
+  "formMakingEdition": "community",
+  "private": true
+}

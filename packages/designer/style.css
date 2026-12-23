@@ -1,0 +1,679 @@
+/*! @form-making/designer v4.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
+/**
+ * @form-making/designer 业务样式.
+ *
+ * Tailwind 工具类在 SDK 构建时编译，主题与基础规则复用 UI 包。
+ * FormDesigner 的 JS 入口自动加载本文件对应的预编译样式。
+ *
+ * 本文件只放 designer 自己需要的、纯 utility 不易表达的 component css
+ * (sortablejs 在 DOM 上注入的拖拽状态 class).
+ */
+
+/**
+ * 换位动画性能边界：
+ * - canvas-node 隔离内部布局，避免 SortableJS 更新 transform 时扩大布局计算范围；
+ *   不使用 paint containment，操作栏会向节点边界外悬浮，绘制隔离会把它裁掉；
+ * - 仅视口及缓冲区内的字段启用反馈，内部动画暂停，离屏字段保持普通样式；
+ * - 不预先提升所有视觉层，避免拖拽开始和结束时改变静止字段的文字绘制位置。
+ */
+.canvas-node[data-canvas-drag-active=''] {
+  user-select: none;
+  contain: layout;
+  cursor: grabbing !important;
+}
+
+/* 每层普通布局独立堆叠，承载自由定位的分支始终覆盖普通字段及其编辑浮层。 */
+:where([data-container-path][data-canvas-absolute-branch])
+  > .canvas-node:not([data-field-position]) {
+  z-index: 0;
+}
+
+.canvas-node:not([data-field-position])[data-canvas-absolute-branch] {
+  z-index: 1;
+}
+
+[data-canvas-drag-descendant] {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+[data-canvas-drag-descendant=''] {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* 可投放区域叠加浅色提示；普通容器与外框共用控件根，包含 padding 与拉伸留白。 */
+.canvas-container-control[data-canvas-container-host][data-drop-allowed='true']::before,
+.canvas-node-list[data-drop-allowed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--color-ring) 5%, transparent);
+  border-radius: inherit;
+}
+
+/* 各主题共用中性遮罩底色，模糊效果仍由系统遮罩提供。 */
+.fm-designer [data-dialog-canvas-backdrop] {
+  background: var(--color-overlay-tint);
+}
+
+.canvas-node-list:not(.canvas-control-sortable-host)[data-drop-allowed='true'] {
+  border-color: color-mix(in oklab, var(--color-ring) 70%, var(--color-border));
+  outline-color: color-mix(in oklab, var(--color-ring) 70%, var(--color-border));
+}
+
+/* 普通投放层保留最小高度，内部内容沿用控件声明的块轴对齐方式。 */
+.canvas-node-list:not(.canvas-control-sortable-host) {
+  align-content: inherit;
+}
+
+.canvas-node-list[data-drop-allowed='false'],
+.canvas-node-list[data-drop-allowed='false'] * {
+  cursor: not-allowed !important;
+}
+
+/* 嵌套容器只要有一层可接管当前落点，就保持可投放光标：
+   - 拒绝的中间容器不能覆盖更深层允许投放的容器，例如普通字段不能直接放入
+     Grid，但可以放入 GridItem 的 children；
+   - 更深层拒绝的容器也不能覆盖可接管事件的允许祖先，例如拖动 GridItem 时，
+     鼠标会经过自身 children，但外层 Grid 仍可接收并排序该 GridItem。 */
+.canvas-node-list[data-drop-allowed='false'] .canvas-node-list[data-drop-allowed='true'],
+.canvas-node-list[data-drop-allowed='false'] .canvas-node-list[data-drop-allowed='true'] *,
+.canvas-node-list[data-drop-allowed='true'] .canvas-node-list[data-drop-allowed='false'],
+.canvas-node-list[data-drop-allowed='true'] .canvas-node-list[data-drop-allowed='false'] * {
+  cursor: grabbing !important;
+}
+
+/* 控件指定投放宿主时，用覆盖层绘制虚线，不改控件自身边框和背景。 */
+.canvas-control-sortable-host {
+  min-height: 5rem;
+  position: relative;
+}
+
+.canvas-control-sortable-host::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+.canvas-control-sortable-host > .canvas-node {
+  margin-bottom: 0;
+}
+
+.canvas-control-sortable-host[data-drop-allowed='true']::after {
+  border-color: color-mix(in oklab, var(--color-ring) 70%, var(--color-border));
+}
+
+/* 普通容器的 padding 位于控件根，投放虚线也画在该根上，避免看成外边距。
+   内层保留透明边框占位，不改变原有尺寸、最小高度与拖拽几何。 */
+.canvas-container-control[data-canvas-container-host] {
+  position: relative;
+  outline: 1px dashed var(--color-border);
+  outline-offset: -1px;
+}
+
+.canvas-container-control > .canvas-node-list:not(.canvas-control-sortable-host) {
+  /* 投放层跟随控件的可用高度，拉伸后的列留白也必须能够接收字段。 */
+  height: 100%;
+  border-color: transparent;
+}
+
+/* 根上已覆盖完整提示背景，内层不再叠色，避免 padding 与内容区颜色不一致。 */
+.canvas-container-control
+  > .canvas-node-list:not(.canvas-control-sortable-host)[data-drop-allowed='true']::before {
+  content: none;
+}
+
+.canvas-container-control[data-canvas-container-host][data-drop-allowed='true'] {
+  outline-color: color-mix(in oklab, var(--color-ring) 70%, var(--color-border));
+}
+
+.fm-property-panel [data-slot='form-item-label'] {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* 描述比标签缩小一级，通过字号和字重建立层级，保留现有次要文字色。 */
+.fm-property-panel [data-slot='form-item-description'] {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* 校验规则名称为上级，展开后的条件和提示等配置标签使用普通字重。 */
+.fm-property-panel
+  [data-validator-settings]
+  [data-slot='form-item'][data-form-item-level='2']
+  > [data-slot='form-item-label-wrapper']
+  > [data-slot='form-item-label'] {
+  font-weight: 400;
+}
+
+/* 右侧属性栏各级标签统一使用次要文字色，错误态继续沿用公共组件的语义色。 */
+.fm-property-panel
+  [data-slot='form-item']:not([data-invalid])
+  > [data-slot='form-item-label-wrapper']
+  > [data-slot='form-item-label'] {
+  color: var(--color-muted-foreground);
+}
+
+/* 开关行按实际控件宽度分配空间，说明文字自行换行，开关始终位于右侧。 */
+.fm-property-switch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+
+.fm-property-switch-row > [data-slot='form-item-content'] {
+  width: auto;
+  min-width: 0;
+}
+
+/* 带说明的开关行共享上下两行网格，让开关仅与标签居中对齐。 */
+.fm-property-switch-row:has(
+  > [data-slot='form-item-label-wrapper'] > [data-slot='form-item-description']
+) {
+  row-gap: 4px;
+}
+
+.fm-property-switch-row:has(
+    > [data-slot='form-item-label-wrapper'] > [data-slot='form-item-description']
+  )
+  > [data-slot='form-item-label-wrapper'] {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / span 2;
+  align-items: center;
+}
+
+.fm-property-switch-row:has(
+    > [data-slot='form-item-label-wrapper'] > [data-slot='form-item-description']
+  )
+  > [data-slot='form-item-content'] {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+
+/**
+ * 画布节点视觉状态由稳定 data 属性驱动。描边放在节点内容上方的 overlay 内部，
+ * 避免被子控件背景遮盖或被画布、容器裁切，也不增加设计态 padding / border。
+ */
+.canvas-node:not([data-selected='true']) {
+  background: transparent;
+  outline: none;
+}
+
+.canvas-node[data-hovered='true']:not([data-selected='true']) {
+  background: transparent;
+}
+
+.canvas-node[data-selected='true'] {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+.canvas-node[data-hovered='true']:not([data-selected='true']) > .canvas-node-motion-layer,
+.canvas-node[data-selected='true']:not([data-canvas-hosted]) > .canvas-node-motion-layer {
+  border-radius: var(--fm-canvas-node-radius, var(--radius));
+}
+
+.canvas-node[data-selected='true']:not([data-canvas-hosted]) > .canvas-node-motion-layer {
+  box-shadow: var(--shadow-sm);
+}
+
+.canvas-node-hover-overlay {
+  z-index: 1;
+  border-radius: var(--fm-canvas-node-radius, var(--radius));
+}
+
+/* 字段 hover 时立即显示已本地化的字段名称，不参与画布布局。 */
+.canvas-node-type-name {
+  display: none;
+}
+
+.canvas-node[data-hovered='true'] > .canvas-node-motion-layer > .canvas-node-type-name {
+  display: inline-flex;
+}
+
+.canvas-node[data-hovered='true'] > .canvas-node-motion-layer > .canvas-node-hover-overlay {
+  z-index: 2;
+  opacity: 1;
+  box-shadow: inset 0 0 0 var(--fm-canvas-outline-width, 1px) var(--color-ring);
+}
+
+.canvas-node[data-selected='true'] > .canvas-node-motion-layer > .canvas-node-hover-overlay {
+  z-index: 2;
+  opacity: 1;
+  box-shadow: inset 0 0 0
+    calc(var(--fm-canvas-outline-width, 1px) + var(--fm-canvas-outline-width, 1px))
+    var(--color-ring);
+}
+
+/* 容器接管直接子节点的选中描边时，仍沿用该节点的操作栏和子字段描边。 */
+[data-canvas-custom-selection-outline]
+  > .canvas-node[data-canvas-routed][data-selected='true']
+  > .canvas-node-motion-layer,
+[data-canvas-custom-selection-outline]
+  > .canvas-node[data-canvas-routed][data-selected='true']
+  > .canvas-node-motion-layer
+  > .canvas-node-hover-overlay {
+  box-shadow: none;
+}
+
+.dialog-canvas-positioner {
+  --fm-dialog-canvas-inset: calc(var(--spacing) * 6);
+  padding: var(--fm-dialog-canvas-inset);
+}
+
+.fm-designer [data-dialog-canvas-body]:not([data-empty]) {
+  min-height: var(--fm-dialog-canvas-filled-min-height, calc(var(--spacing) * 52));
+}
+
+/* 仅悬停弹窗自身时显示待选中描边，内部字段与拖拽投放沿用各自提示。 */
+body:not(.fm-sortable-dragging)
+  .fm-designer
+  [data-dialog-canvas-preview]:hover:not([data-selected='true']):not(
+    [data-canvas-hover-descendant]
+  ) {
+  --fm-dialog-canvas-ring-width: 1px;
+  outline: 1px var(--fm-dialog-canvas-ring-style, solid) var(--color-ring);
+  outline-offset: -1px;
+}
+
+/* 弹窗本身选中时沿用字段描边色，内描边不改变尺寸和正文布局。 */
+.fm-designer [data-dialog-canvas-preview][data-selected='true'] {
+  --fm-dialog-canvas-ring-width: 2px;
+  outline: 2px var(--fm-dialog-canvas-ring-style, solid) var(--color-ring);
+  outline-offset: -2px;
+}
+
+.canvas-node-actions {
+  /*
+   * 比旧定位向选中框内收 2px，保留外悬感的同时避免操作栏过于突出。
+   */
+  top: -10px;
+  right: -6px;
+  width: max-content;
+  min-width: max-content;
+  white-space: nowrap;
+  transform: translate(var(--fm-node-actions-shift-x, 0), var(--fm-node-actions-shift-y, 0));
+}
+
+/* 托管节点使用宿主的边界定位，操作栏紧贴单元格右上角，不受内容内边距影响。 */
+.canvas-node[data-canvas-hosted],
+.canvas-node[data-canvas-hosted] > .canvas-node-motion-layer {
+  position: static;
+}
+
+/* 托管节点逐层传递宿主内容高度，让投放区填满内容区；内边距由宿主控制。 */
+.canvas-node[data-canvas-hosted],
+.canvas-node[data-canvas-hosted] > .canvas-node-motion-layer,
+.canvas-node[data-canvas-hosted] > .canvas-node-motion-layer > [data-canvas-field-content],
+.canvas-node[data-canvas-hosted] > .canvas-node-motion-layer > [data-canvas-field-content] > div {
+  height: 100%;
+}
+
+.canvas-node[data-canvas-hosted] > .canvas-node-motion-layer > .canvas-node-actions {
+  top: 0;
+  right: 0;
+}
+
+/* 子表单内操作栏保留原生滚动与裁剪，窄视口只收缩状态说明，操作按钮保持完整。 */
+.canvas-node-actions[data-canvas-nested-actions] {
+  min-width: 0;
+  max-width: var(--fm-node-actions-max-width);
+}
+
+.canvas-node-actions[data-canvas-nested-actions] > [data-canvas-field-state] {
+  min-width: 0;
+  flex-shrink: 1;
+  overflow: hidden;
+}
+
+/* 根画布末尾的投放缓冲区不进入 SortableJS 的子节点索引，也不覆盖表单 padding。 */
+.canvas-form-root[data-has-nodes='true']::after {
+  content: '';
+  flex: 0 0 3rem;
+  width: 100%;
+  pointer-events: none;
+}
+
+/*
+ * group 这类纯容器控件在设计态不接管 children，根节点因此可能为空。
+ * 隐藏这个空 flex item，避免 FormItem 的 gap 为子投放区前额外留一行间距。
+ * 实际投放宿主在跨容器拖走最后一个字段时也会暂时为空，必须保留投放框和高度。
+ */
+.canvas-container-control:empty:not(.canvas-control-sortable-host) {
+  display: none;
+}
+
+/* 拖拽占位进入空容器后，移除空态提示及其首选宽度，避免挤占占位空间。 */
+.canvas-node-list[data-empty='true'][data-canvas-placeholder] > .canvas-empty-hint {
+  display: none;
+}
+
+/* Schema 在松手前仍为空，但拖入的字段应按普通容器的块级布局占位。 */
+.canvas-node-list:not(.canvas-control-sortable-host)[data-empty='true'][data-canvas-placeholder] {
+  display: block;
+}
+
+.fm-sortable-drag-image {
+  position: fixed;
+  top: -10000px;
+  left: -10000px;
+  padding: 0;
+  pointer-events: none;
+  animation: none;
+  transition: none;
+}
+
+/* 指针镜像可能来自 li；移到 body 后仍须清除列表标记，保持原有标签预览。 */
+.fm-sortable-pointer-image {
+  display: block;
+  width: max-content;
+  height: 2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  pointer-events: none;
+  animation: none;
+  transition: none;
+}
+
+.fm-sortable-mirror {
+  z-index: 2147483647;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 7.5rem;
+  max-width: 14rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  overflow: hidden;
+  color: var(--color-card-foreground);
+  opacity: 0.8;
+  pointer-events: none;
+  cursor: grabbing;
+  animation: none;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  box-shadow: var(--shadow-xs);
+  transition: none;
+}
+
+.fm-sortable-mirror-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  color: var(--color-muted-foreground);
+  background: transparent;
+}
+
+.fm-sortable-mirror-icon > * {
+  width: 100%;
+  height: 100%;
+}
+
+.fm-sortable-mirror-icon > img {
+  object-fit: contain;
+}
+
+.fm-sortable-mirror-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-sortable-placeholder {
+  position: relative;
+  min-height: 2rem;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0.375rem;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+/*
+ * 占位描边用绝对定位伪元素绘制在盒模型内部。普通节点切换为 placeholder 时
+ * 不再因真实 border 增加 2px 尺寸，从而避免拖拽开始/结束时页面抖动。
+ */
+.fm-sortable-start-placeholder {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: calc(0.375rem * var(--fm-start-scale, 1));
+}
+
+.fm-sortable-placeholder::before,
+.fm-sortable-start-placeholder::before {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  box-sizing: border-box;
+  pointer-events: none;
+  content: '';
+  border: 1px dashed var(--color-ring);
+  border-radius: inherit;
+}
+
+.fm-sortable-start-placeholder::before {
+  border-width: calc(1px * var(--fm-start-scale, 1));
+}
+
+/* 越过阈值后由启动预览承载反馈，不能等引擎接管才隐藏选中描边和操作栏。 */
+.canvas-node[data-drag-start-preview] > .canvas-node-motion-layer,
+.fm-sortable-placeholder > .canvas-node-motion-layer {
+  box-shadow: none !important;
+}
+
+.canvas-node[data-drag-start-preview] .canvas-node-hover-overlay,
+.fm-sortable-placeholder .canvas-node-hover-overlay {
+  opacity: 0 !important;
+  box-shadow: none !important;
+}
+
+.canvas-node[data-drag-start-preview] .canvas-node-hover-overlay {
+  transition: none !important;
+}
+
+.canvas-node[data-drag-start-preview] .canvas-node-actions,
+.canvas-node[data-drag-start-preview] .canvas-node-type-name,
+.fm-sortable-placeholder[data-canvas-drag-source='canvas'] .canvas-node-actions {
+  display: none;
+}
+
+.fm-sortable-placeholder[data-canvas-drag-source='palette'] {
+  margin-bottom: 1rem;
+  color: transparent !important;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--color-ring) 12%, transparent), transparent),
+    color-mix(in oklab, var(--color-ring) 6%, transparent) !important;
+}
+
+.fm-sortable-placeholder[data-canvas-drag-source='palette'] > * {
+  visibility: hidden;
+}
+
+/* 自由布局的节点在松手前仍保留来源类名，普通投放区的占位沿用字段间距。 */
+[data-container-path]:not([data-layout-absolute='true'], .canvas-control-sortable-host)
+  > .fm-sortable-placeholder[data-field-position]:not(:last-child) {
+  margin-bottom: calc(var(--spacing, 0.25rem) * 4);
+}
+
+.fm-sortable-placeholder[data-canvas-drag-source='canvas']::after,
+.fm-sortable-start-placeholder::after {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  content: '';
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--color-ring) 12%, transparent), transparent),
+    color-mix(in oklab, var(--color-ring) 6%, transparent);
+}
+
+/* 跨容器期间不展示来源标签、列头和控件；松手后由 Vue 按目标位置重新渲染。 */
+.fm-sortable-placeholder[data-canvas-drag-source='canvas'][data-drag-preview='placeholder'] {
+  height: var(--fm-sortable-source-height, 2rem);
+}
+
+/* 横向简化占位脱离来源内容的尺寸，避免宽度为零或沿用整列高度撑高目标。 */
+.fm-sortable-placeholder[data-canvas-drag-source='canvas'][data-drag-preview='placeholder'][data-drag-preview-direction='horizontal'] {
+  min-width: 7.5rem;
+  height: 2rem;
+}
+
+.fm-sortable-placeholder[data-canvas-drag-source='canvas'][data-drag-preview='placeholder'] > * {
+  display: none;
+}
+
+.fm-sortable-source-ghost {
+  opacity: 1 !important;
+}
+
+.fm-sortable-source-ghost > * {
+  visibility: visible;
+}
+
+.fm-sortable-drag {
+  opacity: 0.92;
+}
+
+.fm-sortable-chosen {
+  box-shadow: none;
+}
+
+/* 大纲树拖拽只把 SortableJS 当作手势层，真实落点由 data 属性绘制。 */
+.fm-outline-draggable [data-tree-node] {
+  cursor: grab;
+}
+
+.fm-outline-dragging {
+  cursor: grabbing;
+}
+
+.fm-outline-dragging [data-tree-node] {
+  cursor: grabbing;
+}
+
+/* 拖拽期间只显示选中与落点提示，避免行、缩进线和展开按钮的 hover 混入。 */
+.fm-outline-draggable.fm-outline-dragging
+  :is(
+    [data-tree-node],
+    [data-tree-indent-guide],
+    [data-tree-indent-connector],
+    [data-tree-toggle]
+  ) {
+  transition: none;
+}
+
+.fm-outline-draggable.fm-outline-dragging
+  [data-tree-node]:hover:not([data-selected]):not([data-outline-drop-position='inside']),
+.fm-outline-draggable.fm-outline-dragging [data-tree-indent-guide],
+.fm-outline-draggable.fm-outline-dragging [data-tree-indent-connector],
+.fm-outline-draggable.fm-outline-dragging [data-tree-toggle]:hover {
+  background-color: transparent;
+}
+
+.fm-outline-draggable.fm-outline-dragging
+  [data-tree-node][data-selected]:hover:not([data-outline-drop-position='inside']) {
+  background-color: color-mix(in oklab, var(--color-primary) 15%, transparent);
+}
+
+.fm-outline-draggable.fm-outline-dragging [data-tree-toggle]:hover {
+  color: var(--color-muted-foreground);
+}
+
+/* 大纲是扁平 DOM，拖动容器时需显式让源节点及其可见后代一起淡出。 */
+.fm-outline-dragging [data-tree-node][data-outline-drag-subtree] {
+  opacity: 0.4 !important;
+}
+
+[data-tree-node][data-outline-drop-position='before']::before,
+[data-tree-node][data-outline-drop-position='after']::after {
+  content: '';
+  position: absolute;
+  z-index: 10;
+  /* 左端对齐同级节点的图标前沿：层级缩进 + 16px 展开占位 + 4px 行边距。 */
+  right: 0.25rem;
+  left: calc(var(--outline-drop-indent, 0px) + 1.25rem);
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  pointer-events: none;
+}
+
+[data-tree-node][data-outline-drop-position='before']::before {
+  top: -1px;
+}
+
+/* 第一行上边界处没有可绘制的溢出空间，收回行内避免 2px 插入线被裁成 1px。 */
+[data-tree-items] > [data-tree-node]:first-child[data-outline-drop-position='before']::before {
+  top: 0;
+}
+
+[data-tree-node][data-outline-drop-position='after']::after {
+  bottom: -1px;
+}
+
+[data-tree-node][data-outline-drop-position='inside'] {
+  background: color-mix(in oklab, var(--color-primary) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
+/* 边框缩放在节点内侧命中，提前声明触摸归属，不再依赖外置手柄。 */
+.canvas-node[data-position-locked],
+.canvas-node[data-field-position][data-selected='true'] {
+  touch-action: none;
+}
+
+.canvas-node[data-position-resize-direction='n'],
+.canvas-node[data-position-resize-direction='s'] {
+  cursor: ns-resize;
+}
+
+.canvas-node[data-position-resize-direction='e'],
+.canvas-node[data-position-resize-direction='w'] {
+  cursor: ew-resize;
+}
+
+.canvas-node[data-position-resize-direction='nw'],
+.canvas-node[data-position-resize-direction='se'] {
+  cursor: nwse-resize;
+}
+
+.canvas-node[data-position-resize-direction='ne'],
+.canvas-node[data-position-resize-direction='sw'] {
+  cursor: nesw-resize;
+}
+
+/* 操作栏覆盖边框时，命中区仍沿用缩放光标；离开边框立即恢复按钮交互。 */
+.canvas-node[data-position-resize-direction] > .canvas-node-motion-layer > .canvas-node-actions,
+.canvas-node[data-position-resize-direction]
+  > .canvas-node-motion-layer
+  > .canvas-node-actions
+  button {
+  cursor: inherit;
+}
+
+/* 固定定位框只向编辑包装层传递高度，字段自身仍由 styles 决定是否填满。 */
+.canvas-node[data-position-fixed-height] > .canvas-node-motion-layer,
+.canvas-node[data-position-fixed-height] > .canvas-node-motion-layer > [data-canvas-field-content],
+.canvas-node[data-position-fixed-height]
+  > .canvas-node-motion-layer
+  > [data-canvas-field-content]
+  > [data-canvas-control-wrapper] {
+  height: 100%;
+}

@@ -1,0 +1,1 @@
+import{resolvePanelConfigValue as l}from "./B1r7s7KG.js";const s=/* @__PURE__ */new Set(["modelValue","onUpdate:modelValue","onFocus","onBlur","aria-describedby","size","disabled"]);function a(e,r){if(!e)return;const o={};for(const[n,t]of Object.entries(e))s.has(n)||(o[n]=l(t,r));return o;}export{a as resolvePanelSetterProps};

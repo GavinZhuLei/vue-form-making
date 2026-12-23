@@ -13,6 +13,10 @@ import type { Plugin, ResolvedConfig } from 'vite'
 
 const repository = fileURLToPath(new URL('../../', import.meta.url))
 const defaultUiSource = resolve(repository, 'packages/ui/src')
+// 组件入口与专属样式一起裁剪，避免社区工程带入完整版的选择器和文件路径。
+const componentStylesheets = [
+  { selector: '.fm-form-item', owns: (file: string) => file.startsWith('form-item/') },
+]
 const prefix = '/__form_making_styles__/'
 const baseId = `${prefix}base.css`
 const utilitiesId = `${prefix}utilities.css`
@@ -79,7 +83,8 @@ async function themeParts(uiSource: string, published = false) {
         const owned = rule.clone()
         owned.removeAll()
         rule.walkRules((child) => {
-          if (!/\.fm-(?:rich-text-|form-item)/.test(child.selector)) return
+          if (!componentStylesheets.some(({ selector }) => child.selector.includes(selector)))
+            return
           owned.append(child.clone())
           child.remove()
         })
@@ -222,12 +227,7 @@ export function componentStyles(
   // 导入与生成共用此判定，避免为普通组件创建只有层顺序声明的空样式表。
   function ownerStyleSources(owner: string) {
     const relative = owner.startsWith(`${uiSource}/`) ? owner.slice(uiSource.length + 1) : ''
-    const component =
-      relative === 'rich-text-editor/RichTextEditorRoot.vue'
-        ? 'rich-text'
-        : relative.startsWith('form-item/')
-          ? 'form-item'
-          : undefined
+    const component = componentStylesheets.find(({ owns }) => owns(relative))
     const cssFile =
       relative === 'sonner/index.vue'
         ? resolve(uiSource, 'sonner/style.css')
@@ -429,12 +429,7 @@ export function componentStyles(
         const { component, cssFile } = ownerStyleSources(owner)
         const owned = theme.components.clone()
         owned.walkRules((rule) => {
-          const isRichText = rule.selector.includes('.fm-rich-text-')
-          if (
-            !(component === 'rich-text' && isRichText) &&
-            !(component === 'form-item' && !isRichText)
-          )
-            rule.remove()
+          if (!component || !rule.selector.includes(component.selector)) rule.remove()
         })
         css += owned.toString()
         if (cssFile) {

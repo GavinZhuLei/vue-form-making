@@ -1,0 +1,1 @@
+/*! tailwindcss v4.3.1 | MIT License | https://tailwindcss.com */@layer theme,base,components;@layer utilities{.inline-flex{display:inline-flex}.shrink-0{flex-shrink:0}.items-center{align-items:center}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}}

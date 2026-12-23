@@ -1,0 +1,1 @@
+const c=/* @__PURE__ */new WeakMap();function l(a,n,i){var e,t;return(t=(e=c.get(a))==null?void 0:e.get(n))==null?void 0:t.get(i);}function s(a,n,i){let e=c.get(a);e||(e=/* @__PURE__ */new Map(),c.set(a,e));let t=e.get(n);t||(t=/* @__PURE__ */new Map(),e.set(n,t)),t.set(i.kind,{...i});}export{l as getCachedValidatorRule,s as setCachedValidatorRule};

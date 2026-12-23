@@ -6,7 +6,16 @@ import eslintPrettier from 'eslint-config-prettier'
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/node_modules/**', '**/*.tsbuildinfo', 'pnpm-lock.yaml'],
+    ignores: [
+      'packages/core/**',
+      'packages/ui/**',
+      'packages/renderer/**',
+      'packages/designer/**',
+      '**/dist/**',
+      '**/node_modules/**',
+      '**/*.tsbuildinfo',
+      'pnpm-lock.yaml',
+    ],
   },
   {
     files: ['**/*.{ts,vue}'],

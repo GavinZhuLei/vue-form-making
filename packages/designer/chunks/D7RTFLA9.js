@@ -1,0 +1,1 @@
+import{defineComponent as o,provide as p}from "vue";import{FIELD_CONTEXT_KEY as n}from "./qerufZDG.js";const m=o({name:"ChildPropertyContext",props:{context:{type:Object,required:!0}},setup(r,{slots:e}){return p(n,()=>r.context),()=>{var t;return(t=e.default)==null?void 0:t.call(e);};}});export{m as default};

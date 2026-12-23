@@ -1,0 +1,1 @@
+function x(e,t,h,o){if(!e|| !(t!=null&&t.length))return e;let n=e;for(const u of new Set(t)){const i=e[u];if(typeof i!="string")continue;const l=new Set(h.map((w)=>{var r;return(r=w.props)==null?void 0:r[u];}));if(!l.has(i))continue;let c=1,f=o(i,c);for(;l.has(f);)f=o(i,++c);n===e&&(n={...e}),n[u]=f;}return n;}export{x as resolveUniqueProps};

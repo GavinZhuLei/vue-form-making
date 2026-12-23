@@ -1,0 +1,1 @@
+import{inject as e,computed as o}from "vue";const n=Symbol("field.context");function i(){const t=e(n);if(!t)throw new Error("useFieldContext 必须在设计器字段属性面板内调用");return o(t);}export{n as FIELD_CONTEXT_KEY,i as useFieldContext};

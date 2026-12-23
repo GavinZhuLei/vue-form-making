@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t:o}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"提交表单",description:"校验并提交当前表单",group:"表单"},"en-US":{title:"Submit form",description:"Validate and submit the current form",group:"Form"}}});export{o as t};

@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t:a}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"启用/禁用字段",description:"批量设置目标字段的禁用状态",group:"表单",target:"目标字段",disabled:"禁用"},"en-US":{title:"Enable/disable field",description:"Change the disabled state of target fields",group:"Form",target:"Target field",disabled:"Disabled"}}});export{a as t};

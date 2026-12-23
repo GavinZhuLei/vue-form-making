@@ -1,0 +1,1 @@
+function r(a,u,e){if(!(e!=null&&e.dataSources.length)){a.applyOp(u);return;}a.flushPropEdit(),a.beginPropEdit();for(const c of e.dataSources)a.previewOp({kind:"save-data-source",source:c});a.previewOp(u),a.flushPropEdit();}export{r as commitDataSourceEvent};

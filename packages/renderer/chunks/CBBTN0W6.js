@@ -1,0 +1,1 @@
+import{invalidParameter as o}from "./Ca4zM01y.js";function m(t,i,r,f= !1){(typeof t!="string"|| !t.trim())&&o(i,r);try{const n=new URL(t,"https://form-making.local/");["http:","https:",...f?["blob:"]:[]].includes(n.protocol)||o(i,r);}catch{o(i,r);}}function p(t,i,r,f= !1){f&&t===void 0||(typeof t!="string"|| !f&& !t.trim())&&o(i,r);}export{p as validateText,m as validateUrl};

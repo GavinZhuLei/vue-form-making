@@ -1,0 +1,1 @@
+function d(i,o,r,a){var t;const s=new Map(o.map((n)=>[n.type,n])),e=i.filter((n)=>n.id!==a);let c=0;for(const[n,f]of e.entries())if(((t=s.get(f.type))==null?void 0:t.surface)!=="dialog"&&c++ ===r)return n;return e.length;}export{d as rootCanvasIndex};

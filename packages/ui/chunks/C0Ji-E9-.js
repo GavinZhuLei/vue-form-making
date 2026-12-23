@@ -1,0 +1,1 @@
+const n=Symbol("FmLocaleMessages");function c(t,e){return e?t.replace(/\{([\w.-]+)\}/g,(r,o)=>Object.prototype.hasOwnProperty.call(e,o)?String(e[o]):r):t;}export{n as LOCALE_MESSAGES_KEY,c as interpolateMessage};

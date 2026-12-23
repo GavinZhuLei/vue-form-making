@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t:i}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"跳转页面",description:"跳转到指定地址，支持当前窗口或新窗口",group:"页面",url:"页面地址",newWindow:"新窗口打开"},"en-US":{title:"Navigate to page",description:"Open a URL in the current window or a new window",group:"Page",url:"Page URL",newWindow:"Open in new window"}}});export{i as t};

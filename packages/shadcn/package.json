@@ -1,6 +1,7 @@
 {
   "name": "@form-making/shadcn",
-  "version": "1.0.0-beta.2",
+  "private": true,
+  "version": "1.0.0-beta.3",
   "description": "shadcn 字段定义、控件与设计器配置。",
   "type": "module",
   "license": "Apache-2.0",
@@ -34,16 +35,16 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@form-making/core": "4.0.0-beta.2",
-    "@form-making/renderer": "4.0.0-beta.2",
-    "@form-making/ui": "1.0.0-beta.2",
+    "@form-making/core": "workspace:*",
+    "@form-making/renderer": "workspace:*",
+    "@form-making/ui": "workspace:*",
     "lucide-vue-next": "^1.0.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.1",
     "@vitejs/plugin-vue": "6.0.7",
     "tailwindcss": "^4.3.1",
-    "vite": "^6.4.6",
+    "vite": "6.4.6",
     "vue": "^3.5.0",
     "vue-tsc": "^3.3.11"
   },

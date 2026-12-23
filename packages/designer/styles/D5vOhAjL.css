@@ -1,0 +1,1 @@
+.fm-scroll-hint-horizontal-arrow[data-v-d5236a38]{animation:fm-scroll-hint-horizontal-d5236a38 1s infinite}@keyframes fm-scroll-hint-horizontal-d5236a38{0%,to{transform:translate(var(--fm-scroll-hint-offset, -3px))}50%{transform:translate(0)}}@media (prefers-reduced-motion: reduce){.fm-scroll-hint-horizontal-arrow[data-v-d5236a38]{animation:none}}

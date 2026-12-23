@@ -1,0 +1,4 @@
+const x={// 极窄空间内收缩留白，避免内边距本身超过触发器宽度；常规宽度保持原值。
+xs:"h-6 px-[min(0.5rem,20%)] text-[12px]",sm:"h-7 px-[min(0.625rem,20%)] text-[13px]",md:"h-8 px-[min(0.75rem,20%)] text-sm",lg:"h-9 px-[min(0.875rem,20%)] text-sm"},t={xs:"h-6 px-2 text-xs",sm:"h-7 px-2.5 text-[13px]",md:"h-8 px-3 text-sm",lg:"h-9 px-3.5 text-sm"},p={// 多选标签区参考 Ant Design：左侧只留紧凑装配间距，右侧仍给箭头留足空间。
+xs:"h-6 pl-0.5 pr-2 text-xs",sm:"h-7 pl-1 pr-2.5 text-[13px]",md:"h-8 pl-1 pr-3 text-sm",lg:"h-9 pl-1.5 pr-3.5 text-sm"},s={// 默认 32px 控件配 24px 标签；标签右侧靠近移除图标，减少无效留白。
+xs:"h-4 gap-0.5 pl-1 pr-0.5 text-[10px]",sm:"h-5 gap-0.5 pl-1.5 pr-1 text-xs",md:"h-6 gap-1 pl-2 pr-1 text-xs",lg:"h-7 gap-1 pl-2 pr-1 text-xs"};export{t as SELECT_EMPTY_CONTROL_SIZE_CLASS,p as SELECT_MULTIPLE_SELECTED_CONTROL_SIZE_CLASS,s as SELECT_MULTIPLE_TAG_SIZE_CLASS,x as SELECT_TRIGGER_SIZE_CLASS};

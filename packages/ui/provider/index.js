@@ -1,0 +1,2 @@
+/*! @form-making/ui v1.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
+import{default as o}from "../chunks/wzGyorMR.js";import{useConfigProvider as s}from "../chunks/1QGRxtOz.js";import{resolvePrimaryVars as i}from "../chunks/Avmt2JrG.js";import{defineLocale as m}from "../chunks/o0wVN-1g.js";import{resolveLocaleChain as p,resolveUiMessages as v}from "../chunks/Jul0FOCJ.js";export{o as ConfigProvider,m as defineLocale,p as resolveLocaleChain,i as resolvePrimaryVars,v as resolveUiMessages,s as useConfigProvider};

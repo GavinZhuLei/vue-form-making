@@ -1,0 +1,1 @@
+import{shallowReactive as c}from "vue";function l(){const t=c(/* @__PURE__ */new Map());return{get:(e)=>t.get(e),set(e,r){const s=t.get(e),n=Object.keys(r);s&&n.length===Object.keys(s).length&&n.every((o)=>s[o]===r[o])||t.set(e,{...r});},clear:(e)=>t.delete(e)};}const g=Symbol("designer.position-preview");export{g as POSITION_PREVIEW_KEY,l as createPositionPreview};

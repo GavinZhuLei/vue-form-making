@@ -1,0 +1,48 @@
+{
+  "name": "@form-making/designer",
+  "version": "4.0.0-beta.3",
+  "description": "Visual form designer for Vue 3 with a drag-and-drop canvas, field palette, property panel and toolbar. Uses @form-making/ui for components and theming.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./locale/*": {
+      "types": "./locale/*.d.ts",
+      "import": "./locale/*.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.3",
+    "@codemirror/commands": "^6.10.4",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/language": "^6.12.4",
+    "@codemirror/lint": "^6.9.7",
+    "@codemirror/state": "^6.7.1",
+    "@codemirror/view": "^6.43.8",
+    "@form-making/core": "workspace:*",
+    "@form-making/renderer": "workspace:*",
+    "@form-making/ui": "workspace:*",
+    "@lezer/highlight": "^1.2.3",
+    "codemirror": "^6.0.2",
+    "css-tree": "^3.2.1",
+    "json5": "2.2.3",
+    "lucide-vue-next": "^1.0.0",
+    "prettier": "^3.8.5",
+    "sortablejs": "^1.15.7"
+  },
+  "formMakingEdition": "community",
+  "private": true
+}

@@ -1,0 +1,1 @@
+import e from "json5";function n(o){if(typeof o=="number"&& !Number.isFinite(o))throw new Error();if(o&&typeof o=="object")for(const t of Object.values(o))n(t);}function i(o,t= !1){const r=e.parse(o);if(n(r),!t&&(r===null||typeof r!="object"))throw new Error();return r;}function s(o){return o===void 0||o===""?"":JSON.stringify(o);}export{s as formatJsonValue,i as parseJsonValue};

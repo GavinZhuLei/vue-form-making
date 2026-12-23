@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t:o}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"重置表单",description:"恢复表单初始值并清除运行时状态",group:"表单"},"en-US":{title:"Reset form",description:"Restore initial form values and clear runtime state",group:"Form"}}});export{o as t};

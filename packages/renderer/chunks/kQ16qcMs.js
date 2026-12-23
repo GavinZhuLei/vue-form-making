@@ -1,0 +1,1 @@
+import{defineMessages as e}from "@form-making/core";const{t:o}=e({defaultLocale:"zh-CN",messages:{"zh-CN":{title:"刷新页面",description:"重新加载当前页面",group:"页面"},"en-US":{title:"Refresh page",description:"Reload the current page",group:"Page"}}});export{o as t};

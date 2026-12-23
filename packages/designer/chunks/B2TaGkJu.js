@@ -1,0 +1,1 @@
+import{javascriptLanguage as c}from "@codemirror/lang-javascript";function u(s,r,a){const n=s.slice(r,a);if(!n.includes("?."))return r;let e=0,i=0;return c.parser.parse(n).iterate({enter(t){t.name==="?."&&(e=t.to),t.name===")"&&(i=t.to);}}),i>e&&e>0?a:r+e;}export{u as referenceLabelStart};

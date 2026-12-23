@@ -1,0 +1,1 @@
+function s(o,d,t,u){if(!t)return;let r=o;for(const e of d){if(!r||typeof r!="object")return;r=r[e];}if(!Array.isArray(r))return;const n=r.filter((e)=>e.id!==u),f=n.findIndex((e)=>e.id===t.beforeId);if(f>=0)return f;const i=n.findIndex((e)=>e.id===t.afterId);return i>=0?i+1:0;}export{s as anchoredDropIndex};

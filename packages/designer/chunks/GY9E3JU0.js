@@ -1,0 +1,1 @@
+function r(t){return t.join(".");}function l(t){return t.length===0?[]:t.split(".");}function u(t,n){if(t.length!==n.length)return!1;for(let e=0;e<t.length;e+=1)if(t[e]!==n[e])return!1;return!0;}function f(t,n){if(t.length>n.length)return!1;for(let e=0;e<t.length;e+=1)if(t[e]!==n[e])return!1;return!0;}export{l as decodePath,r as encodePath,f as isAncestorPath,u as pathEquals};

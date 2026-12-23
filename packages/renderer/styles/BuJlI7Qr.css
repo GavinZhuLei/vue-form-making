@@ -1,0 +1,1 @@
+@layer base{:where(.fm-renderer-form:has([data-field-position])){--fm-form-overflow-y: clip;contain:paint!important;overflow-y:clip;overflow-x:clip!important}}
