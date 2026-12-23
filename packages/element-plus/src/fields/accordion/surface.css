@@ -1,0 +1,20 @@
+/* 每个折叠布局隔离背景变量，避免未配置的内层继承外层透明表面。 */
+.fm-accordion-layout {
+  --fm-accordion-surface: initial;
+}
+
+/* 字段背景与原生外框独立；未配置背景时继续使用原生表面。 */
+.fm-native-accordion.el-collapse {
+  --el-collapse-header-bg-color: var(--fm-accordion-surface, var(--el-fill-color-blank));
+  --el-collapse-content-bg-color: var(--fm-accordion-surface, var(--el-fill-color-blank));
+}
+/* 画布的逐项原生壳拼成一个连续分组，首尾规则与填写态一致。 */
+.fm-accordion-item-canvas[data-first='false'] > .fm-native-accordion {
+  border-top-width: 0;
+}
+.fm-accordion-item-canvas[data-last='false'] > .fm-native-accordion {
+  border-bottom-width: 0;
+}
+.fm-accordion-item-canvas[data-last='false'] > .fm-native-accordion > .el-collapse-item {
+  margin-bottom: 0;
+}

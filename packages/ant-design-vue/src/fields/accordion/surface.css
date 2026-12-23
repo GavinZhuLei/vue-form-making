@@ -1,0 +1,33 @@
+/* 每个折叠布局隔离背景变量，避免未配置的内层继承外层透明表面。 */
+.fm-accordion-layout {
+  --fm-accordion-surface: initial;
+}
+
+/* 仅在字段配置了背景时透出背景，原生默认主题与边框保持独立。 */
+.fm-native-accordion.ant-collapse[data-fm-accordion-background],
+.fm-native-accordion[data-fm-accordion-background] > .ant-collapse-item > .ant-collapse-content {
+  background: var(--fm-accordion-surface);
+}
+
+/* 单项壳保留原生侧边框，只有实际首末项呈现整组外框和圆角。 */
+.fm-accordion-item-canvas[data-first='false'] > .fm-native-accordion {
+  border-top-width: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.fm-accordion-item-canvas[data-last='false'] > .fm-native-accordion {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.fm-accordion-item-canvas[data-last='false'] > .fm-native-accordion > .ant-collapse-item,
+.fm-accordion-item-canvas[data-last='false']
+  > .fm-native-accordion
+  > .ant-collapse-item
+  > .ant-collapse-header,
+.fm-accordion-item-canvas[data-last='false']
+  > .fm-native-accordion
+  > .ant-collapse-item
+  > .ant-collapse-content {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}

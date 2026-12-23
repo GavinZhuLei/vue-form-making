@@ -18,8 +18,6 @@ export { timePickerField, TimePickerControl } from './fields/time-picker'
 export { groupField, GroupControl } from './fields/group'
 export { cardLayoutField, CardLayoutControl } from './fields/card-layout'
 export type { CardLayoutProps } from './fields/card-layout'
-export { tabsField, tabPaneField, TabsControl, TabPaneControl } from './fields/tabs'
-export type { TabsFieldProps, TabPaneProps } from './fields/tabs'
 export { flexField, FlexControl } from './fields/flex'
 export { gridField, GridControl } from './fields/grid'
 export { gridItemField, GridItemControl } from './fields/grid-item'
@@ -39,6 +37,16 @@ export {
   CardSubFormControl,
 } from './fields/sub-form'
 export type { InlineSubFormProps, CardSubFormProps } from './fields/sub-form'
+
+export { tabsField, tabPaneField, TabsControl, TabPaneControl } from './fields/tabs'
+export type { TabsFieldProps, TabPaneProps } from './fields/tabs'
+export {
+  accordionField,
+  accordionItemField,
+  AccordionControl,
+  AccordionItemControl,
+} from './fields/accordion'
+export type { AccordionFieldProps, AccordionItemProps } from './fields/accordion'
 
 export { buttonGroupField, ButtonGroupControl } from './fields/button-group'
 export type { ButtonGroupFieldProps } from './fields/button-group'

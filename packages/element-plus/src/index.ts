@@ -68,6 +68,13 @@ export type { CardSubFormProps } from './fields/sub-form/types'
 
 export { tabsField, tabPaneField, TabsControl, TabPaneControl } from './fields/tabs'
 export type { TabsFieldProps, TabPaneProps } from './fields/tabs'
+export {
+  accordionField,
+  accordionItemField,
+  AccordionControl,
+  AccordionItemControl,
+} from './fields/accordion'
+export type { AccordionFieldProps, AccordionItemProps } from './fields/accordion'
 
 export { buttonGroupField, ButtonGroupControl } from './fields/button-group'
 export type { ButtonGroupFieldProps } from './fields/button-group'

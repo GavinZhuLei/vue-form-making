@@ -36,9 +36,6 @@ export type { AlertFieldProps } from './fields/alert'
 export { buttonField, ButtonControl } from './fields/button'
 export type { ButtonFieldProps } from './fields/button'
 
-export { tabsField, tabPaneField, TabsControl, TabPaneControl } from './fields/tabs'
-export type { TabsFieldProps, TabPaneProps } from './fields/tabs'
-
 export {
   inlineSubFormField,
   cardSubFormField,
@@ -46,3 +43,13 @@ export {
   CardSubFormControl,
 } from './fields/sub-form'
 export type { InlineSubFormProps, CardSubFormProps } from './fields/sub-form'
+
+export { tabsField, tabPaneField, TabsControl, TabPaneControl } from './fields/tabs'
+export type { TabsFieldProps, TabPaneProps } from './fields/tabs'
+export {
+  accordionField,
+  accordionItemField,
+  AccordionControl,
+  AccordionItemControl,
+} from './fields/accordion'
+export type { AccordionFieldProps, AccordionItemProps } from './fields/accordion'

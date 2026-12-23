@@ -1,7 +1,10 @@
-import { tabsField, tabPaneField } from '@form-making/ant-design-vue'
 import { defineConfig } from '@form-making/core'
 import { builtinActions, builtinExpressionFunctions } from '@form-making/renderer'
 import {
+  accordionField,
+  accordionItemField,
+  tabsField,
+  tabPaneField,
   inlineSubFormField,
   cardSubFormField,
   cardField,
@@ -35,6 +38,8 @@ import { paletteT } from '../../locale'
 
 export const config = defineConfig({
   fields: [
+    accordionField,
+    accordionItemField,
     tabsField,
     tabPaneField,
     groupField,
@@ -70,7 +75,7 @@ export const config = defineConfig({
     {
       key: 'container',
       title: paletteT('palette.container'),
-      fields: ['group', 'grid', 'card', 'flex', 'tabs', 'table-layout'],
+      fields: ['group', 'grid', 'card', 'flex', 'tabs', 'accordion', 'table-layout'],
     },
     {
       key: 'basic',
