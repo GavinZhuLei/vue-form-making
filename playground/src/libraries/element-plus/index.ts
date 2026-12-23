@@ -79,7 +79,6 @@ export const config = defineConfig({
     colorPickerField,
     textField,
     alertField,
-    cardField,
     buttonField,
     buttonGroupField,
   ],

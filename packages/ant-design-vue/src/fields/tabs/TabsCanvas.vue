@@ -152,6 +152,12 @@ watch(
   { immediate: true },
 )
 
+function markTabControl(event: Event): void {
+  // 只过滤页签和滚动按钮，页签栏留白可用于拖动画布上的整个布局。
+  const control = (event.target as Element).closest('.ant-tabs-tab, .ant-tabs-nav-operations')
+  control?.setAttribute('data-canvas-interactive', '')
+}
+
 function onTabClick(event: MouseEvent): void {
   const trigger = (event.target as HTMLElement).closest('.el-tabs__item, .ant-tabs-tab')
   const label = trigger?.querySelector<HTMLElement>('[data-tab-label]')
@@ -176,12 +182,14 @@ function select(value: string | number): void {
   <div
     ref="root"
     class="fm-tabs-layout fm-native-tabs-canvas relative min-w-0"
+    @pointerdown.capture="markTabControl"
+    @mousedown.capture="markTabControl"
+    @touchstart.capture="markTabControl"
     @click.capture="onTabClick"
   >
     <NativeConfigProvider :theme="antTheme" :locale="antLocale">
       <NativeTabs
         class="min-w-0 pointer-events-auto"
-        data-canvas-interactive
         :active-key="active"
         :type="type"
         :size="antSize"

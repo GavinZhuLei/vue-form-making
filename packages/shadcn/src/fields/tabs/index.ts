@@ -52,7 +52,7 @@ export const tabsField = defineField<TabsFieldProps>({
               name: 'label',
               label: t('label'),
               setter: 'string',
-              setterProps: { trim: true, allowEmpty: false },
+              required: true,
             },
           ],
 

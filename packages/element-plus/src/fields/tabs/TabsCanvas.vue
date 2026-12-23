@@ -180,6 +180,14 @@ watch(
   { immediate: true },
 )
 
+function markTabControl(event: Event): void {
+  // 只过滤页签和滚动按钮，页签栏留白可用于拖动画布上的整个布局。
+  const control = (event.target as Element).closest(
+    '.el-tabs__item, .el-tabs__nav-prev, .el-tabs__nav-next',
+  )
+  control?.setAttribute('data-canvas-interactive', '')
+}
+
 function onTabClick(event: MouseEvent): void {
   const trigger = (event.target as HTMLElement).closest('.el-tabs__item, .ant-tabs-tab')
   const label = trigger?.querySelector<HTMLElement>('[data-tab-label]')
@@ -204,11 +212,13 @@ function select(value: string | number): void {
   <div
     ref="root"
     class="fm-tabs-layout fm-native-tabs-canvas relative min-w-0"
+    @pointerdown.capture="markTabControl"
+    @mousedown.capture="markTabControl"
+    @touchstart.capture="markTabControl"
     @click.capture="onTabClick"
   >
     <NativeTabs
       class="fm-element-tabs min-w-0 pointer-events-auto"
-      data-canvas-interactive
       :class="themeClass"
       :style="themeStyle"
       :model-value="active"
