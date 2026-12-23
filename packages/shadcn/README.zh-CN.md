@@ -8,11 +8,7 @@ FormMaking 的 shadcn 风格字段包，可供表单渲染器和可视化设计�
 
 ## 安装
 
-```sh
-pnpm add @form-making/shadcn@latest @form-making/renderer@latest vue@^3.5.0
-```
-
-安装命令使用 `latest` 标签。以下示例适用于 Vue 3 + Vite 等支持 CSS 导入的工程。
+示例使用[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)中 `packages/shadcn` 的字段源码。请先在工程根目录运行 `pnpm install`，再在 `playground/` 中使用示例。
 
 ## 快速开始
 
@@ -69,7 +65,7 @@ const schema: FormSchema = {
 
 ## 修改字段源码
 
-社区源码仓库包含本包实现。修改字段后，在仓库根目录运行 `pnpm dev` 查看效果，使用 `pnpm --filter @form-making/shadcn typecheck` 检查类型，使用 `pnpm --filter @form-making/shadcn build` 构建本包。通过 npm 安装时无需执行这些开发命令。
+社区源码仓库包含本包实现。修改字段后，在仓库根目录运行 `pnpm dev` 查看效果，使用 `pnpm --filter @form-making/shadcn typecheck` 检查类型，使用 `pnpm --filter @form-making/shadcn build` 构建本包。
 
 ## 相关包
 

@@ -8,11 +8,7 @@ Choose input, select, date, and other fields as needed, together with groups, Fl
 
 ## Install
 
-```sh
-pnpm add @form-making/shadcn@latest @form-making/renderer@latest vue@^3.5.0
-```
-
-The command uses the `latest` tag. The example targets Vue 3 with Vite or another bundler that supports CSS imports.
+The example uses the local `packages/shadcn` source in the [community workspace](https://github.com/GavinZhuLei/vue-form-making/tree/v4). Run `pnpm install` at the workspace root and use the example in `playground/`.
 
 ## Quick start
 
@@ -69,7 +65,7 @@ const schema: FormSchema = {
 
 ## Edit field source
 
-The community source repository includes this package's implementation. After editing a field, run `pnpm dev` from the repository root to inspect the result. Use `pnpm --filter @form-making/shadcn typecheck` to check types and `pnpm --filter @form-making/shadcn build` to build the package. These development commands are not needed when you install from npm.
+The community source repository includes this package's implementation. After editing a field, run `pnpm dev` from the repository root to inspect the result. Use `pnpm --filter @form-making/shadcn typecheck` to check types and `pnpm --filter @form-making/shadcn build` to build the package.
 
 ## Related packages
 

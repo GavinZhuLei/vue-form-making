@@ -8,7 +8,7 @@ This package provides input, selection, date, and time fields, as well as cards,
 
 ## Install from source
 
-This field library is provided as source in `packages/element-plus` in the main and community repositories. It is no longer published to npm. Among the field libraries, only shadcn has an official npm package.
+This field library is provided as source in `packages/element-plus` in the main and community repositories. All three field libraries use local workspace source.
 
 Install dependencies and start the example from the repository root:
 

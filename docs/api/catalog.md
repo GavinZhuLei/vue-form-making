@@ -12,14 +12,14 @@ Check the host's registrations first, then use this catalog to find existing cap
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 表单打印 / Form printing           | 社区版不支持打印。SDK 保留的打印入口只显示版本提示。 / Form printing is unavailable. The SDK's compatibility entry only displays an edition notice.                                                                                                                                                                                  |
 | 表单虚拟渲染 / Form virtualization | 设计器画布和填写页均关闭虚拟渲染，`form.virtualRender` 不会启用它。 / Virtualization is disabled in both the designer canvas and the fill page, regardless of `form.virtualRender`.                                                                                                                                                  |
-| 内置物料 / Built-in materials      | 社区版提供基础子表和卡片子表。自由布局、表单弹窗、弹窗子表和折叠面板不随社区版交付。 / Inline and card subforms are included. Free layout, form dialogs, dialog subforms, and accordions are excluded.                                                                                                                               |
+| 内置物料 / Built-in materials      | 社区版提供标签页、折叠面板、基础子表和卡片子表。自由布局、表单弹窗和弹窗子表不随社区版交付。 / Tabs, accordions, inline and card subforms are included. Free layout, form dialogs and dialog subforms are excluded.                                                                                                                  |
 | 表单弹窗动作 / Form dialog actions | 社区构建不提供 `openDialog` 和 `closeDialog` 内置动作。旧版 npm 渲染器可能仍导出这两项，接入社区版时请按本清单的事件动作表选取。 / The Community build omits the `openDialog` and `closeDialog` built-in actions. Older npm builds may export them. Select actions from this catalog's event action list when integrating Community. |
 
 ## 字段 / Fields
 
-shadcn 由 `@form-making/shadcn` 发布。Element Plus（EP）和 Ant Design Vue（Ant）列表示社区仓库随附源码包的导出。将同一 `type` 的字段从当前宿主使用的库导入，设计器与渲染器共享同一份定义。表格中的 `全部` 指这三个字段包。
+shadcn、Element Plus（EP）和 Ant Design Vue（Ant）三列列出社区工程中各字段源码包的导出。将同一 `type` 的字段从当前宿主使用的库导入，设计器与渲染器共享同一份定义。表格中的 `全部` 指这三个字段包。
 
-Import shadcn definitions from `@form-making/shadcn`. The EP and Ant columns refer to the source packages distributed with the community repository. Select one definition per `type` for each form. “全部 / All” covers the three libraries.
+The shadcn, EP and Ant columns list exports from the three local field packages in the community workspace. Select one definition per `type` for each form. “全部 / All” covers the three libraries.
 
 | 字段 / Field              | `type`            | 导出 / Export          | 字段包 / Library |
 | ------------------------- | ----------------- | ---------------------- | ---------------- |
@@ -40,25 +40,29 @@ Import shadcn definitions from `@form-making/shadcn`. The EP and Ant columns ref
 | 评分 / Rating             | `rate`            | `rateField`            | 全部 / All       |
 | 颜色 / Color picker       | `colorPicker`     | `colorPickerField`     | shadcn, EP       |
 | 提示 / Alert              | `alert`           | `alertField`           | 全部 / All       |
+| 展示文本 / Display text   | `text`            | `textField`            | shadcn           |
 | 按钮 / Button             | `button`          | `buttonField`          | 全部 / All       |
 | 按钮组 / Button group     | `button-group`    | `buttonGroupField`     | shadcn, EP       |
 | 分组 / Group              | `group`           | `groupField`           | shadcn           |
 | 弹性布局 / Flex layout    | `flex`            | `flexField`            | shadcn           |
 | 栅格 / Grid               | `grid`            | `gridField`            | shadcn           |
 | 栅格列 / Grid item        | `grid-item`       | `gridItemField`        | shadcn           |
+| 标签页 / Tabs             | `tabs`            | `tabsField`            | 全部 / All       |
+| 标签页项 / Tab pane       | `tab-pane`        | `tabPaneField`         | 全部 / All       |
+| 折叠面板 / Accordion      | `accordion`       | `accordionField`       | 全部 / All       |
+| 面板项 / Accordion item   | `accordion-item`  | `accordionItemField`   | 全部 / All       |
 | 表格布局 / Table layout   | `table-layout`    | `tableLayoutField`     | shadcn           |
 | 表格单元格 / Table cell   | `table-cell`      | `tableCellField`       | shadcn           |
 | 卡片布局 / Card layout    | `card-layout`     | `cardLayoutField`      | shadcn           |
 | 原生卡片 / Native card    | `card`            | `cardField`            | EP, Ant          |
-| 标签页 / Tabs             | `tabs`            | `tabsField`            | 全部 / All       |
-| 标签页项 / Tab pane       | `tab-pane`        | `tabPaneField`         | 全部 / All       |
 | 基础子表 / Inline subform | `sub-form-inline` | `inlineSubFormField`   | 全部 / All       |
 | 卡片子表 / Card subform   | `sub-form-card`   | `cardSubFormField`     | 全部 / All       |
 
-- 栅格列、表格单元格和标签页项通常只登记在 `fields`，由对应父容器维护。Grid items, table cells, and tab panes usually belong in `fields` only and are managed by their parent definitions.
+- 标签页项和折叠面板项只在 `fields` 中注册，物料组只加入 `tabs` 和 `accordion`。Register both child fields in `fields` and add only `tabs` and `accordion` to the palette.
+- 栅格列和表格单元格通常只登记在 `fields`，由对应父容器维护。Grid items and table cells usually belong in `fields` only and are managed by their parent definitions.
 - 社区示例可在 EP 或 Ant 页面复用 shadcn 的通用布局。复用时只引入需要的布局及子类型，保持宿主自己的输入字段实现。Community applications can reuse shadcn layouts in EP or Ant pages while retaining the host's chosen input implementations.
-- `buttonGroupField` 已在社区版 shadcn 源码中提供。使用 npm 版时检查安装版本的导出，例如 `1.0.0-beta.2` 可用独立按钮 `buttonField`。The community shadcn source exports `buttonGroupField`. Check your installed npm version before importing it. For example, use the standalone `buttonField` with `1.0.0-beta.2`.
-- 保留类型 / Reserved types · `absolute-layout`, `dialog`, `accordion`, `accordion-item`, `sub-form-dialog`。
+- `buttonGroupField` 已在社区版 shadcn 源码中提供。仍使用历史 npm 包时，请检查已安装版本的导出，例如 `1.0.0-beta.2` 可用独立按钮 `buttonField`。The community shadcn source exports `buttonGroupField`. If you still use a legacy npm package, check its exports before importing this field. For example, use the standalone `buttonField` with `1.0.0-beta.2`.
+- 保留类型 / Reserved types · `absolute-layout`, `dialog`, `sub-form-dialog`。
 
 ## 事件动作 / Event actions
 
@@ -75,11 +79,11 @@ Import shadcn definitions from `@form-making/shadcn`. The EP and Ant columns ref
 
 ## 表单方法 / Form methods
 
-| 调用位置 / Entry point                                                              | 方法 / Methods                                                                                                                                                                              |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `FormRendererExpose`、动作中的 `context.form` / renderer instance or action context | `getValue(path)`, `setValue(path, value)`, `setHidden(path, hidden)`, `setDisabled(path, disabled)`, `reset()`, `validate()`, `submit()`, `refreshDynamicValues()`, `requestDataSource(id)` |
-| 使用 `RendererFormApi` 的动作上下文 / action context typed as `RendererFormApi`     | `setFieldValue(id, value)`, `setFieldHidden(id, hidden)`, `setFieldDisabled(id, disabled)`                                                                                                  |
-| `FormDesignerExpose` / designer instance                                            | `scrollToSelected(options?)`                                                                                                                                                                |
+| 调用位置 / Entry point                                                              | 方法 / Methods                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FormRendererExpose`、动作中的 `context.form` / renderer instance or action context | `getValue(target)`, `setValue(target, value)`, `setHidden(target, hidden)`, `setDisabled(target, disabled)`, `reset()`, `validate()`, `submit()`, `refreshDynamicValues()`, `requestDataSource(id)` |
+| 字段 ID 调用示例 / examples using field IDs                                         | `setValue({ id }, value)`, `setHidden({ id }, hidden)`, `setDisabled({ id }, disabled)`                                                                                                             |
+| `FormDesignerExpose` / designer instance                                            | `scrollToSelected(options?)`                                                                                                                                                                        |
 
 参数和返回值见[实例与脚本方法](./zh-CN/renderer.md#实例与脚本方法)。 For signatures and return values, see [instance and script methods](./en/renderer.md#instance-and-script-methods).
 

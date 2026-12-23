@@ -6,7 +6,7 @@ Register 17 basic Ant Design Vue field types and a card container in a FormMakin
 
 ## Install from source
 
-This field library is provided as source in `packages/ant-design-vue` in the main and community repositories. It is no longer published to npm. Among the field libraries, only shadcn has an official npm package.
+This field library is provided as source in `packages/ant-design-vue` in the main and community repositories. All three field libraries use local workspace source.
 
 Install dependencies and start the example from the repository root:
 

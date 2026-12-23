@@ -49,6 +49,35 @@ Import from `@form-making/designer`. Give the surrounding container an explicit 
 | `preview-submit({ value, outcome })` | Preview submission with a data snapshot. Read `outcome.valid` to check validity. Errors include `path: string[]`, `message`, and optional `kind`.            |
 | `scrollToSelected(options?)`         | Method on `FormDesignerExpose`. `CanvasScrollToOptions` supports `behavior`, `block`, and `inline`. Returns whether a selected node was found for scrolling. |
 
+## `useDesigner()` and `DesignerApi`
+
+In the parent component's `<script setup>`, pass a template ref to `useDesigner(designer)`. Add `ref="designer"` to the existing `<FormDesigner>` and call methods such as `api.getSchema()` after it mounts.
+
+```ts
+import { shallowRef } from 'vue'
+import { useDesigner, type DesignerApi, type FormDesignerExpose } from '@form-making/designer'
+
+const designer = shallowRef<FormDesignerExpose | null>(null)
+const api: DesignerApi = useDesigner(designer)
+```
+
+You can destructure the methods before mounting. Each call resolves the current instance from the ref. Calling a method before the designer mounts or after it unmounts throws an error.
+
+In a child component, such as a toolbar component rendered in the `#toolbar` slot, call `const { openImport, openExport } = useDesigner()` in `setup()` to control the nearest `FormDesigner` ancestor. Calling `useDesigner()` without a ref or a matching ancestor throws an error.
+
+Both forms return `DesignerApi`. The read-only `api` property of `FormDesignerExpose` also provides these methods.
+
+| Method                                                                                | Behavior                                                                                                                                               |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `openDataSource(): void`                                                              | Opens the data source manager.                                                                                                                         |
+| `openStyleSheet(): void`                                                              | Opens the style sheet editor.                                                                                                                          |
+| `openImport(): void`                                                                  | Opens the Schema import dialog.                                                                                                                        |
+| `openExport(): void`                                                                  | Opens the Schema export dialog.                                                                                                                        |
+| `getSchema(): FormSchema`                                                             | Commits the active property edit and returns an independent snapshot. Editing the snapshot leaves the form unchanged.                                  |
+| `setSchema(schema: FormSchema, options?: { clearHistory?: boolean }): ValidateResult` | Validates and replaces the form. The replacement is undoable by default. Pass `{ clearHistory: true }` to clear both undo and redo history on success. |
+
+Check `result.ok` after calling `setSchema()`. On success, `result.value` contains the validated Schema. On failure, inspect `result.errors`. The current form and its history remain unchanged.
+
 ## Custom preview
 
 `previewComponent` receives `schema`, `fields`, `device`, `disabled`, `actions`, `expressionFunctions`, `dataSourceResolver`, `scriptRuntime`, and `modelValue`. When wrapping `FormRenderer`, forward those inputs and relay `update:modelValue` and `submit(value, outcome)`. Forward `dataSourceResolver` to share the canvas's data source requests and cache. Keep the wrapper inside the host's locale and icon configuration.

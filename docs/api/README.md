@@ -19,11 +19,7 @@ The Community edition has no printing or form virtualization support. See the [C
 
 ## Design and fill a form in Vue
 
-Install the Community SDK in a Vue 3.5+ project with TypeScript. This example uses the shadcn field package from npm.
-
-```sh
-pnpm add @form-making/core @form-making/designer @form-making/renderer @form-making/shadcn @form-making/ui
-```
+The example uses the local `packages/shadcn` source in the [community workspace](https://github.com/GavinZhuLei/vue-form-making/tree/v4). Run `pnpm install` at the workspace root and use the example in `playground/`.
 
 Use this component in an application page. Drag a text input onto the design canvas, enter a value in the fill section, and click **Submit**.
 

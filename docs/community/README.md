@@ -6,7 +6,7 @@ Add a visual form designer to a Vue application or turn your own Vue components 
 
 ## Developer guides
 
-- [Install and use](../skills/form-making-community/references/en/quickstart.md) Install the SDK from npm, then design, save, and fill a form.
+- [Install and use](../skills/form-making-community/references/en/quickstart.md) Install the workspace dependencies, then design, save, and fill a form.
 - [API reference](../api/README.md) Look up designer, renderer, field, Schema, and host extension APIs.
 - [Add a palette material](../skills/form-making-community/references/en/materials.md) Build an input field or a layout container for the palette, canvas, and fill page.
 - [Built-in catalog](../skills/form-making-community/references/catalog.md) Look up fields, form methods, actions, formula functions, and setters by library or purpose.

@@ -6,7 +6,7 @@
 
 ## 安装与源码接入
 
-本字段库通过主仓库和社区仓库的 `packages/ant-design-vue` 提供源码，不再发布 npm 包。字段库中只有 shadcn 提供官方 npm 包。
+本字段库通过主仓库和社区仓库的 `packages/ant-design-vue` 提供源码，与 shadcn 等字段库一样，通过工作区引用本地源码。
 
 在仓库根目录安装依赖并启动示例：
 

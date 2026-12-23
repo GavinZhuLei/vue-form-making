@@ -49,6 +49,35 @@ const config = defineConfig({
 | `preview-submit({ value, outcome })` | 预览提交，`value` 为数据快照，通过 `outcome.valid` 判断是否通过。`outcome.errors` 含 `path: string[]`、`message` 和可选 `kind`。 |
 | `scrollToSelected(options?)`         | `FormDesignerExpose` 上的方法。`CanvasScrollToOptions` 可设置 `behavior`、`block`、`inline`。返回是否找到可滚动定位的选中节点。  |
 
+## `useDesigner()` 与 `DesignerApi`
+
+在父组件的 `<script setup>` 中，将模板引用传给 `useDesigner(designer)`。在已有的 `<FormDesigner>` 上添加 `ref="designer"`，挂载后即可调用 `api.getSchema()` 等方法。
+
+```ts
+import { shallowRef } from 'vue'
+import { useDesigner, type DesignerApi, type FormDesignerExpose } from '@form-making/designer'
+
+const designer = shallowRef<FormDesignerExpose | null>(null)
+const api: DesignerApi = useDesigner(designer)
+```
+
+可以提前解构方法。每次调用时，方法都会读取引用当前指向的实例。设计器尚未挂载或已卸载时，调用会抛出异常。
+
+在设计器的子组件（例如放入 `#toolbar` 插槽的独立工具栏）中，在 `setup()` 内调用 `const { openImport, openExport } = useDesigner()`，即可操作最近的 `FormDesigner` 祖先。没有该祖先且未传引用时，`useDesigner()` 会抛出异常。
+
+两种用法都返回 `DesignerApi`。也可以通过 `FormDesignerExpose` 的只读属性 `api` 访问以下方法。
+
+| 方法                                                                                  | 行为                                                                                         |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `openDataSource(): void`                                                              | 打开数据源管理。                                                                             |
+| `openStyleSheet(): void`                                                              | 打开样式表编辑器。                                                                           |
+| `openImport(): void`                                                                  | 打开 Schema 导入对话框。                                                                     |
+| `openExport(): void`                                                                  | 打开 Schema 导出对话框。                                                                     |
+| `getSchema(): FormSchema`                                                             | 提交当前属性编辑并返回独立快照。修改快照不会改变设计器中的表单。                             |
+| `setSchema(schema: FormSchema, options?: { clearHistory?: boolean }): ValidateResult` | 校验通过后替换表单，默认可撤销。传入 `{ clearHistory: true }` 会在成功后清空撤销和重做记录。 |
+
+用 `result.ok` 判断 `setSchema()` 是否成功。成功时 `result.value` 为通过校验的 Schema。失败时可读取 `result.errors`，当前表单和历史记录保持不变。
+
 ## 自定义预览
 
 `previewComponent` 会接收 `schema`、`fields`、`device`、`disabled`、`actions`、`expressionFunctions`、`dataSourceResolver`、`scriptRuntime` 和 `modelValue`。包装 `FormRenderer` 时保留这些输入并转发 `update:modelValue` 及 `submit(value, outcome)`。透传 `dataSourceResolver` 可复用画布的数据源请求和缓存。保持包装器处于宿主的语言和图标配置范围内。

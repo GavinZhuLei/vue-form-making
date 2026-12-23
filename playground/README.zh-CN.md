@@ -1,5 +1,7 @@
 # FormMaking Playground
 
+[GitHub](https://github.com/GavinZhuLei/vue-form-making) · [Gitee](https://gitee.com/gavinzhulei/vue-form-making)
+
 简体中文 | [English](./README.md)
 
 在这个示例中，你可以设计表单、切换到填写页面，再查看 Schema 和提交结果。它也演示如何在一个 Vue 应用中组合设计器、渲染器与字段包。

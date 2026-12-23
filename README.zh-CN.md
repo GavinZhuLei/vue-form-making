@@ -9,7 +9,7 @@
 
 FormMaking 是基于 Vue 3 和 TypeScript 的可视化表单设计器，支持拖拽设计、预览和表单渲染。
 
-**[在线体验](https://gavinzhulei.github.io/vue-form-making)**
+**[在线体验](https://gavinzhulei.github.io/vue-form-making)** · [GitHub](https://github.com/GavinZhuLei/vue-form-making) · [Gitee](https://gitee.com/gavinzhulei/vue-form-making)
 
 项目采用 pnpm monorepo 管理，设计器、渲染器和各 UI 库的字段包独立组织。设计器与渲染器共用字段定义，支持扩展字段、容器、属性编辑器、动作和样式。
 
@@ -17,7 +17,7 @@ FormMaking 是基于 Vue 3 和 TypeScript 的可视化表单设计器，支持�
 
 | UI 库          | 接入方式                                                                                                 |
 | -------------- | -------------------------------------------------------------------------------------------------------- |
-| shadcn         | 使用 npm 包 `@form-making/shadcn` 或浏览器全局对象 `FormMakingShadcn`，见下方快速开始。                  |
+| shadcn         | 使用社区仓库中的字段源码，参考 [Playground 注册配置](./playground/src/libraries/shadcn/config.ts)。      |
 | Element Plus   | 使用社区仓库中的字段包，参考 [Playground 注册配置](./playground/src/libraries/element-plus/index.ts)。   |
 | Ant Design Vue | 使用社区仓库中的字段包，参考 [Playground 注册配置](./playground/src/libraries/ant-design-vue/index.ts)。 |
 
@@ -33,7 +33,7 @@ FormMaking 是基于 Vue 3 和 TypeScript 的可视化表单设计器，支持�
 
 - **移动端支持** - 为同一字段配置移动端组件，按终端切换交互方式。
 
-- **灵活的布局容器** - 使用栅格、标签页、表格布局等容器组织复杂表单。
+- **灵活的布局容器** - 使用栅格、卡片、标签页、折叠面板、表格布局等容器组织复杂表单。
 
 - **属性扩展** - 为字段扩展可配置属性和属性编辑器。
 
@@ -45,10 +45,11 @@ FormMaking 是基于 Vue 3 和 TypeScript 的可视化表单设计器，支持�
 
 ## 在 Vue 项目中快速使用
 
-在 Vue 3.5 或更高的 Vue 3 项目中使用 pnpm 安装最新发布的社区版 SDK。SDK 运行时会调用 Vue 3.5 新增的 API，兼容范围为 `^3.5.0`。以下以 Vite 为例，组件会自动加载样式，无需额外配置 Tailwind CSS。
+工程使用 Vue 3.5+。GitHub 分支和自动生成的源码归档均在 `packages/` 下提供四个核心包的本地 ESM 和三套字段库源码。各核心包入口为 `index.js` 和 `index.d.ts`。在工程根目录执行以下命令，示例位于 `playground/`。
 
 ```sh
-pnpm add @form-making/core @form-making/designer @form-making/shadcn
+pnpm install
+pnpm dev
 ```
 
 在 `src/form-fields.ts` 中集中注册设计器和业务页面共用的字段定义。
@@ -106,10 +107,6 @@ const config = defineConfig({
 
 ### 在业务页面填写表单
 
-```sh
-pnpm add @form-making/renderer
-```
-
 将保存的 Schema 传给 `FormPage`，并在页面中导入上面 `src/form-fields.ts` 导出的同一份 `fields`。`FormRenderer` 根据 Schema 中的字段 `type` 查找对应的字段定义，缺少定义的字段无法正常渲染。新增字段时（包括自定义字段），请将其定义加入共享列表。
 
 ```vue
@@ -137,73 +134,6 @@ const values = ref<Record<string, unknown>>({})
   />
   <button type="button" @click="renderer?.submit()">提交</button>
 </template>
-```
-
-## 在 HTML 中直接使用
-
-将下面的内容保存为 `designer.html`，在浏览器打开即可。页面通过 CDN 加载兼容 `^3.5.0` 的 Vue 和最新发布的 SDK，无需安装 npm 依赖或执行构建。脚本按 Vue、渲染器、字段包、设计器的顺序加载，样式自动注入。
-
-```html
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FormMaking 表单设计器</title>
-  </head>
-  <body style="margin: 0">
-    <div id="app"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/vue@^3.5.0/dist/vue.global.prod.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@form-making/renderer@latest/dist/browser/renderer.global.prod.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@form-making/shadcn@latest/dist/browser/shadcn.global.prod.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@form-making/designer@latest/dist/browser/designer.global.prod.js"></script>
-    <script>
-      const { createApp, h, ref } = Vue
-      const { flexField, groupField, inputField, selectField, switchField, textareaField } =
-        FormMakingShadcn
-      const { FormDesigner, defineConfig } = FormMakingDesigner
-      // const { showMessageAction, builtinExpressionFunctions } = FormMakingRenderer
-
-      // 按需从 FormMakingShadcn 选取字段，并将它们加入对应的物料分组。
-      const containerFields = [groupField, flexField]
-      const basicFields = [inputField, textareaField, selectField, switchField]
-
-      const config = defineConfig({
-        fields: [...containerFields, ...basicFields],
-        palette: [
-          {
-            key: 'container',
-            title: '容器字段',
-            fields: containerFields.map((field) => field.type),
-          },
-          { key: 'basic', title: '基础字段', fields: basicFields.map((field) => field.type) },
-        ],
-        // actions: [showMessageAction],
-        // expressionFunctions: builtinExpressionFunctions,
-        schemaCache: { enabled: false },
-      })
-
-      createApp({
-        setup() {
-          const schema = ref({ version: '1.0', form: {}, fields: [] })
-
-          return () =>
-            h('div', { style: 'height: 100dvh' }, [
-              h(FormDesigner, {
-                schema: schema.value,
-                config,
-                'onUpdate:schema': (value) => {
-                  // 可用 JSON.stringify(value) 保存设计结果。
-                  schema.value = value
-                },
-              }),
-            ])
-        },
-      }).mount('#app')
-    </script>
-  </body>
-</html>
 ```
 
 ## API 参考

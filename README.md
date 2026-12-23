@@ -9,7 +9,7 @@
 
 FormMaking is a visual form designer for Vue 3 and TypeScript. Drag and drop fields to build forms, preview them, and render them in your application.
 
-**[Try it online](https://gavinzhulei.github.io/vue-form-making)**
+**[Try it online](https://gavinzhulei.github.io/vue-form-making)** · [GitHub](https://github.com/GavinZhuLei/vue-form-making) · [Gitee](https://gitee.com/gavinzhulei/vue-form-making)
 
 The project uses a pnpm monorepo with separate packages for the designer, renderer, and each UI library's fields. The designer and renderer share field definitions. You can extend fields, containers, property editors, actions, and styles.
 
@@ -17,7 +17,7 @@ The project uses a pnpm monorepo with separate packages for the designer, render
 
 | UI library     | Integration                                                                                                                                  |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| shadcn         | Use the `@form-making/shadcn` npm package or the `FormMakingShadcn` browser global. See the quick start below.                               |
+| shadcn | Use the field source in this workspace. See the [Playground configuration](./playground/src/libraries/shadcn/config.ts). |
 | Element Plus   | Use the field package from the community repository. See the [Playground configuration](./playground/src/libraries/element-plus/index.ts).   |
 | Ant Design Vue | Use the field package from the community repository. See the [Playground configuration](./playground/src/libraries/ant-design-vue/index.ts). |
 
@@ -33,7 +33,7 @@ Support for more UI libraries is planned. Wrap your existing Vue controls as cus
 
 - **Mobile support** - Assign a mobile component to the same field to adapt its interaction to the device.
 
-- **Layout containers** - Organize complex forms with grids, tabs, and table layouts.
+- **Layout containers** - Organize complex forms with grids, cards, tabs, accordions, and table layouts.
 
 - **Property extensions** - Add configurable properties and property editors to fields.
 
@@ -45,10 +45,11 @@ Support for more UI libraries is planned. Wrap your existing Vue controls as cus
 
 ## Quick start with Vue
 
-Use pnpm to install the latest community SDK in a project running Vue 3.5 or a later Vue 3 release. The SDK uses APIs introduced in Vue 3.5 and supports `^3.5.0`. This example uses Vite. Components load their styles automatically without additional Tailwind CSS configuration.
+Run these commands from the workspace root with Vue 3.5+. The GitHub branch and its automatic source archives include four local ESM packages and three field libraries in source form under `packages/`. Each core package provides `index.js` and `index.d.ts`. The example runs in `playground/`.
 
 ```sh
-pnpm add @form-making/core @form-making/designer @form-making/shadcn
+pnpm install
+pnpm dev
 ```
 
 Register the field definitions shared by the designer and the business page in `src/form-fields.ts`.
@@ -110,10 +111,6 @@ const config = defineConfig({
 
 ### Render a fillable form
 
-```sh
-pnpm add @form-making/renderer
-```
-
 Pass the saved schema to `FormPage` and import the same `fields` array from `src/form-fields.ts` in the page. `FormRenderer` looks up definitions by field `type` in the schema. Fields with missing definitions cannot render correctly. Add new field definitions, including custom fields, to the shared list.
 
 ```vue
@@ -141,73 +138,6 @@ const values = ref<Record<string, unknown>>({})
   />
   <button type="button" @click="renderer?.submit()">Submit</button>
 </template>
-```
-
-## Use in plain HTML
-
-Save the following as `designer.html` and open it in a browser. The page loads Vue `^3.5.0` and the latest SDK from a CDN without npm installation or a build step. Load Vue first, followed by the renderer, field package, and designer. The SDK injects its styles automatically.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FormMaking Form Designer</title>
-  </head>
-  <body style="margin: 0">
-    <div id="app"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/vue@^3.5.0/dist/vue.global.prod.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@form-making/renderer@latest/dist/browser/renderer.global.prod.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@form-making/shadcn@latest/dist/browser/shadcn.global.prod.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@form-making/designer@latest/dist/browser/designer.global.prod.js"></script>
-    <script>
-      const { createApp, h, ref } = Vue
-      const { flexField, groupField, inputField, selectField, switchField, textareaField } =
-        FormMakingShadcn
-      const { FormDesigner, defineConfig } = FormMakingDesigner
-      // const { showMessageAction, builtinExpressionFunctions } = FormMakingRenderer
-
-      // Pick the fields you need from FormMakingShadcn and add them to the matching palette groups.
-      const containerFields = [groupField, flexField]
-      const basicFields = [inputField, textareaField, selectField, switchField]
-
-      const config = defineConfig({
-        fields: [...containerFields, ...basicFields],
-        palette: [
-          {
-            key: 'container',
-            title: 'Layout fields',
-            fields: containerFields.map((field) => field.type),
-          },
-          { key: 'basic', title: 'Basic fields', fields: basicFields.map((field) => field.type) },
-        ],
-        // actions: [showMessageAction],
-        // expressionFunctions: builtinExpressionFunctions,
-        schemaCache: { enabled: false },
-      })
-
-      createApp({
-        setup() {
-          const schema = ref({ version: '1.0', form: {}, fields: [] })
-
-          return () =>
-            h('div', { style: 'height: 100dvh' }, [
-              h(FormDesigner, {
-                schema: schema.value,
-                config,
-                'onUpdate:schema': (value) => {
-                  // Use JSON.stringify(value) to save the updated schema.
-                  schema.value = value
-                },
-              }),
-            ])
-        },
-      }).mount('#app')
-    </script>
-  </body>
-</html>
 ```
 
 ## API reference

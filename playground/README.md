@@ -1,5 +1,7 @@
 # FormMaking Playground
 
+[GitHub](https://github.com/GavinZhuLei/vue-form-making) · [Gitee](https://gitee.com/gavinzhulei/vue-form-making)
+
 [简体中文](./README.zh-CN.md) | English
 
 Use this example to design a form, fill it in, and inspect its Schema and submitted values. It also shows how to combine the designer, renderer, and field packages in a Vue application.

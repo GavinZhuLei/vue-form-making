@@ -2,15 +2,9 @@
 
 ## 安装 SDK
 
-在使用 Vue 3.5+ 和 TypeScript 的项目中安装社区版。示例以 Vite 和 shadcn 为基础，npm 组件会自动加载样式。
+示例使用[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)中 `packages/shadcn` 的字段源码。请先在工程根目录运行 `pnpm install`，再在 `playground/` 中使用示例。
 
-```sh
-pnpm add @form-making/core@latest @form-making/designer@latest @form-making/renderer@latest @form-making/shadcn@latest @form-making/ui@latest
-```
-
-使用 npm 时，将 `pnpm add` 改为 `npm install`。示例直接使用 `@form-making/ui` 的控件，因此将它声明为应用依赖。仓库已使用 FormMaking 时，沿用锁文件和兼容的版本组合。各包的版本号可以不同。
-
-shadcn 字段包通过 npm 发布。Element Plus 和 Ant Design Vue 字段包以社区仓库源码交付。接入这两套库时参考社区 Playground 的注册配置和字段包依赖。[Element Plus 配置](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/element-plus/index.ts) · [Ant Design Vue 配置](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/ant-design-vue/index.ts)
+[Element Plus 配置](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/element-plus/index.ts) · [Ant Design Vue 配置](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/ant-design-vue/index.ts)
 
 ## 跑通设计和填写
 

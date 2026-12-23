@@ -19,11 +19,7 @@
 
 ## 在 Vue 页面里设计和填写
 
-在使用 Vue 3.5+ 和 TypeScript 的项目中安装社区版 SDK。这段示例通过 npm 接入 shadcn 字段包。
-
-```sh
-pnpm add @form-making/core @form-making/designer @form-making/renderer @form-making/shadcn @form-making/ui
-```
+示例使用[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)中 `packages/shadcn` 的字段源码。请先在工程根目录运行 `pnpm install`，再在 `playground/` 中使用示例。
 
 将下面的组件放入应用页面。先把文本输入拖入设计器，在填写区输入值，再点击提交。
 

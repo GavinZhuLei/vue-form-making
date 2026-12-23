@@ -5,7 +5,7 @@ description: Integrate FormMaking Community in Vue 3 projects and extend its des
 
 # FormMaking Community
 
-Work in the user's application using the public SDK. Inspect the package manager, installed SDK versions, UI library, and design and fill entry points. Preserve the project's organization and extend existing registrations. For a new Vue 3.5+ integration with no defined field library, start with the published shadcn fields. Element Plus and Ant Design Vue field implementations ship as community repository source.
+Work in the user's application using the public SDK. Inspect the package manager, installed SDK versions, UI library, and design and fill entry points. Preserve the project's organization and extend existing registrations. For a new Vue 3.5+ integration with no defined field library, start with the shadcn fields in the community workspace. All three field libraries ship as source. The GitHub branch and its automatic source archives include the four core SDKs as local ESM packages under `packages/`.
 
 ## Select the host language
 

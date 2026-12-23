@@ -6,7 +6,7 @@
 
 ## 开发指南
 
-- [安装和使用](../skills/form-making-community/references/zh-CN/quickstart.md)从 npm 安装 SDK，设计、保存和填写表单。
+- [安装和使用](../skills/form-making-community/references/zh-CN/quickstart.md)安装社区工程依赖，设计、保存和填写表单。
 - [API 参考](../api/README.zh-CN.md)查阅设计器、渲染器、字段、Schema 和宿主扩展接口。
 - [新增物料规范](../skills/form-making-community/references/zh-CN/materials.md)开发输入字段或布局容器，接入物料库、画布和填写页。
 - [内置能力清单](../skills/form-making-community/references/catalog.md)按组件库和用途查找字段、表单方法、动作、公式和 setter。

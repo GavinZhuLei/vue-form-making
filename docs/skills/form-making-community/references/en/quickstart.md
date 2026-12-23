@@ -2,15 +2,9 @@
 
 ## Install the SDK
 
-Install the community SDK in a Vue 3.5+ project with TypeScript. The example uses Vite and the shadcn field library. The npm components load their styles automatically.
+The example uses the local `packages/shadcn` source in the [community workspace](https://github.com/GavinZhuLei/vue-form-making/tree/v4). Run `pnpm install` at the workspace root and use the example in `playground/`.
 
-```sh
-pnpm add @form-making/core@latest @form-making/designer@latest @form-making/renderer@latest @form-making/shadcn@latest @form-making/ui@latest
-```
-
-For npm, replace `pnpm add` with `npm install`. The example imports components directly from `@form-making/ui`, so it declares that package as an application dependency. For an existing FormMaking application, keep its lockfile and compatible package versions. Package version numbers can differ.
-
-The shadcn field library is published to npm. Element Plus and Ant Design Vue field libraries ship as source in the community repository. Refer to the corresponding Playground registrations and field package dependencies to integrate them. [Element Plus configuration](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/element-plus/index.ts) · [Ant Design Vue configuration](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/ant-design-vue/index.ts)
+[Element Plus configuration](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/element-plus/index.ts) · [Ant Design Vue configuration](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/ant-design-vue/index.ts)
 
 ## Design and fill a form
 
