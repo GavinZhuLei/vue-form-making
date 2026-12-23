@@ -7,6 +7,7 @@ import type { UiTheme } from '@form-making/ui'
 import { playgroundLibraries } from './libraries'
 import { useLibrarySession } from './useLibrarySession'
 import { exampleEnUS, exampleZhCN } from './locale'
+import DesignerToolbar from './components/DesignerToolbar.vue'
 import PlaygroundHeader from './header/index.vue'
 import { defaultPrimaryKey, resolvePrimaryPreset } from './primary-presets'
 
@@ -91,7 +92,9 @@ function toggleLocale(): void {
           :config="active.config"
           :icons="active.icons"
           class="flex-1"
-        />
+        >
+          <template #toolbar><DesignerToolbar :messages="locale.designer" /></template>
+        </FormDesigner>
       </section>
     </div>
   </ConfigProvider>
