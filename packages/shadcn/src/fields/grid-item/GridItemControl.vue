@@ -33,7 +33,7 @@ defineProps<
   <div
     :id="id"
     v-bind="$attrs"
-    class="fm-grid-item-control h-full min-w-0 space-y-4 [align-content:var(--fm-grid-align-items,normal)]"
+    class="fm-grid-item-control h-full min-w-0 fm-item-list [align-content:var(--fm-grid-align-items,normal)]"
   >
     <slot />
   </div>

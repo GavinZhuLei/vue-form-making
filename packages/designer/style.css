@@ -495,7 +495,7 @@ body:not(.fm-sortable-dragging)
 }
 
 .fm-sortable-placeholder[data-canvas-drag-source='palette'] {
-  margin-bottom: 1rem;
+  margin-bottom: var(--fm-item-gap);
   color: transparent !important;
   background:
     linear-gradient(90deg, color-mix(in oklab, var(--color-ring) 12%, transparent), transparent),
@@ -509,7 +509,7 @@ body:not(.fm-sortable-dragging)
 /* 自由布局的节点在松手前仍保留来源类名，普通投放区的占位沿用字段间距。 */
 [data-container-path]:not([data-layout-absolute='true'], .canvas-control-sortable-host)
   > .fm-sortable-placeholder[data-field-position]:not(:last-child) {
-  margin-bottom: calc(var(--spacing, 0.25rem) * 4);
+  margin-bottom: var(--fm-item-gap);
 }
 
 .fm-sortable-placeholder[data-canvas-drag-source='canvas']::after,

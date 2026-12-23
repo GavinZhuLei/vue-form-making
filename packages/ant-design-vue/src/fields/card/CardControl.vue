@@ -151,7 +151,7 @@ const shellStyle = computed(() => ({
           </div>
         </div>
       </template>
-      <div class="space-y-4" :style="{ padding: `${padding}px` }"><slot /></div>
+      <div class="fm-item-list" :style="{ padding: `${padding}px` }"><slot /></div>
       <div
         v-if="footer || footerActions.length"
         class="fm-ant-card-footer"

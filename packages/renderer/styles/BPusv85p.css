@@ -1,0 +1,1 @@
+.fm-form-item[data-error-overlay][data-invalid]>[data-slot=form-item-content]{position:relative}.fm-form-item[data-error-overlay][data-invalid]>[data-slot=form-item-content]>[data-slot=form-item-error]{position:absolute;inset-block-start:100%;inset-inline-start:0;z-index:1;pointer-events:none}

@@ -158,7 +158,7 @@ const shellStyle = computed(() => ({
         </div>
       </ElConfigProvider>
     </template>
-    <div class="space-y-4"><slot /></div>
+    <div class="fm-item-list"><slot /></div>
     <template v-if="footer || footerActions.length" #footer>
       <div v-if="footer" class="fm-card-footer-text">{{ footer }}</div>
       <div

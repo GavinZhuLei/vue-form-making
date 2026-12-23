@@ -16,7 +16,7 @@ defineProps<
 </script>
 
 <template>
-  <div :id="id" v-bind="$attrs" role="group" class="w-full space-y-4">
+  <div :id="id" v-bind="$attrs" role="group" class="w-full fm-item-list">
     <slot />
   </div>
 </template>

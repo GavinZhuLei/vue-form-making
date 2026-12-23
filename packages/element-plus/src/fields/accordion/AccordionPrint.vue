@@ -2,5 +2,5 @@
 defineOptions({ name: 'FmAccordionPrint' })
 </script>
 <template>
-  <section class="fm-accordion-print space-y-4"><slot /></section>
+  <section class="fm-accordion-print fm-item-list"><slot /></section>
 </template>

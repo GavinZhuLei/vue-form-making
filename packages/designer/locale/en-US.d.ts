@@ -530,6 +530,17 @@ declare const enUS: {
                 horizontal: string;
             };
             form: {
+                basic: string;
+                validation: string;
+                advanced: string;
+                labelSuffix: string;
+                validateTrigger: string;
+                onBlur: string;
+                onChange: string;
+                onSubmit: string;
+                expandOnError: string;
+                scrollToError: string;
+                itemGap: string;
                 virtualRender: string;
                 width: string;
                 padding: string;
@@ -1516,6 +1527,17 @@ declare const enUS: {
             horizontal: string;
         };
         form: {
+            basic: string;
+            validation: string;
+            advanced: string;
+            labelSuffix: string;
+            validateTrigger: string;
+            onBlur: string;
+            onChange: string;
+            onSubmit: string;
+            expandOnError: string;
+            scrollToError: string;
+            itemGap: string;
             virtualRender: string;
             width: string;
             padding: string;

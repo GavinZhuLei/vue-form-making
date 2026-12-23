@@ -5,7 +5,7 @@ import { FieldDefinition, FieldValueType } from '../index.js';
 import { FieldTargetInfo } from './fieldTargets.js';
 import '../types/BfCWZK7u.js';
 import 'zod';
-import '../types/DwKiwX3Q.js';
+import '../types/uE7XCUiQ.js';
 import 'csstype';
 
 declare const expressionSizeLimit = 1000000;

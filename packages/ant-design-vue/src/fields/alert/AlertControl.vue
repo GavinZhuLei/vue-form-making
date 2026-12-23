@@ -47,7 +47,7 @@ const antLocale = useAntLocale()
 
 <style>
 /* 原生提示的 margin: 0 会覆盖表单的字段间距，恢复已有工具类的底部外边距。 */
-:where(.space-y-4 > :not(:last-child)).ant-alert.fm-ant-alert {
+:where(.fm-item-list > :not(:last-child)).ant-alert.fm-ant-alert {
   margin-block-end: revert-layer;
 }
 </style>

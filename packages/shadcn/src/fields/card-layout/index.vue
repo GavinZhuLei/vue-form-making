@@ -99,7 +99,7 @@ const cardPadding = computed(() => (Number.isFinite(props.padding) ? props.paddi
         />
       </template>
     </template>
-    <div class="space-y-4">
+    <div class="fm-item-list">
       <slot />
     </div>
     <template v-if="footerActions?.length" #footer="{ size: actionSize }">

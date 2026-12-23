@@ -6,6 +6,7 @@ import {
   type FieldContainerSlotProps,
   type FieldNode,
 } from '@form-making/core'
+import { REVEAL_CHILD_KEY, type RevealChild } from '@form-making/core/internal/field-container'
 import { staticFieldState } from '@form-making/core/internal/expression'
 import { NATIVE_ACCORDION_STATE } from './canvasContext'
 import NativeCollapse, { CollapsePanel as NativePanel } from 'ant-design-vue/es/collapse'
@@ -23,6 +24,7 @@ defineEmits<{ 'update:modelValue': [unknown] }>()
 defineSlots<{ default?: (request: FieldContainerSlotProps) => unknown }>()
 
 const context = inject<FieldContainerContext>(FIELD_CONTAINER_CONTEXT_KEY)
+const revealChild = inject<RevealChild | undefined>(REVEAL_CHILD_KEY, undefined)
 
 const design = context?.design
 
@@ -80,7 +82,7 @@ function contains(node: FieldNode, id: string): boolean {
 }
 
 const selectedPane = computed(() => {
-  const id = design?.selectedNodeId
+  const id = design?.selectedNodeId ?? (context && revealChild?.(context.node))
 
   return id ? context?.fields.find((node) => contains(node, id)) : undefined
 })

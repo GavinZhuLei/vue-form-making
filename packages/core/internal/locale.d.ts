@@ -1,6 +1,6 @@
 /*! @form-making/core v4.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
 import { FieldDefinition } from '../index.js';
-import '../types/Df509F9N.js';
+import '../types/1eLsH6l8.js';
 import 'zod';
 import 'csstype';
 import '../types/BfCWZK7u.js';

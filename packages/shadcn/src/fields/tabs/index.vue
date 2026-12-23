@@ -5,6 +5,7 @@ import {
   type FieldContainerContext,
   type FieldContainerSlotProps,
 } from '@form-making/core'
+import { REVEAL_CHILD_KEY, type RevealChild } from '@form-making/core/internal/field-container'
 import { staticFieldState } from '@form-making/core/internal/expression'
 import { Tabs, type TabsItem } from '@form-making/ui'
 import { paneProps } from './structure'
@@ -17,6 +18,7 @@ defineEmits<{ 'update:modelValue': [unknown] }>()
 defineSlots<{ default?: (request: FieldContainerSlotProps) => unknown }>()
 
 const context = inject<FieldContainerContext>(FIELD_CONTAINER_CONTEXT_KEY)
+const revealChild = inject<RevealChild | undefined>(REVEAL_CHILD_KEY, undefined)
 
 const current = ref<string>()
 
@@ -36,6 +38,17 @@ const panes = computed(() =>
     ]
   }),
 )
+watch(
+  () => context && revealChild?.(context.node),
+  (id) => {
+    if (!id) return
+
+    const pane = panes.value.find((item) => item.id === id && !item.disabled)
+    if (pane) current.value = pane.value
+  },
+  { immediate: true },
+)
+
 const paneIds = computed(() => new Map(panes.value.map(({ value, id }) => [value, id])))
 const active = computed(() => {
   const available = panes.value.filter((pane) => !pane.disabled)

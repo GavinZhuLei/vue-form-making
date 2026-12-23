@@ -8,6 +8,6 @@ defineProps<TabPaneProps>()
 <template>
   <section class="fm-tab-pane-print space-y-2">
     <h3 class="font-semibold">{{ label }}</h3>
-    <slot />
+    <div class="fm-item-list"><slot /></div>
   </section>
 </template>

@@ -6,7 +6,7 @@ defineProps<TabPaneProps>()
 </script>
 
 <template>
-  <div class="fm-tab-pane min-w-0"><slot /></div>
+  <div class="fm-tab-pane min-w-0 fm-item-list"><slot /></div>
 </template>
 
 <style>

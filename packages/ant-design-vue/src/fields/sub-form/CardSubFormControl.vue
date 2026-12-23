@@ -149,7 +149,7 @@ const measurementVersion = computed(() => [
                 />
               </div>
             </template>
-            <div class="space-y-4">
+            <div class="fm-item-list">
               <slot v-if="designing" />
               <slot v-else name="record" :record-key="record.key" />
             </div>

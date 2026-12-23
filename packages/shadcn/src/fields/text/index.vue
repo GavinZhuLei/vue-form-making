@@ -17,8 +17,13 @@ const content = computed(() =>
 </template>
 
 <style scoped>
+@layer base {
+  :where(.fm-display-text) {
+    margin: 0;
+  }
+}
+
 :where(.fm-display-text) {
-  margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.5;
