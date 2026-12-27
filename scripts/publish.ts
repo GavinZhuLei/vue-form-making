@@ -208,17 +208,27 @@ function npmEnvironment(first: boolean) {
 async function waitForTag(pkg: Package, tag: string) {
   const { name, version, file } = pkg
   const integrity = integrityOf(file)
-  for (let i = 0; i < 12; i++) {
+  // npm 接受上传后仍可能处理数分钟，版本与标签也可能分别同步。
+  const deadline = Date.now() + 300_000
+  let observed: string
+  while (true) {
     const data = await metadata(name)
     const remote = data.versions[version]
     if (remote) {
       assert.equal(remote.dist.integrity, integrity, name + ' npm 摘要不一致')
       if (data['dist-tags'][tag] === version) return
     }
-    await delay(5000)
+    observed = `版本${remote ? '已可见' : '尚不可见'}，${tag}=${data['dist-tags'][tag] ?? '未设置'}`
+    const remaining = deadline - Date.now()
+    if (remaining <= 0) break
+
+    console.log(`${name}@${version} 等待 npm 同步：${observed}`)
+    await delay(Math.min(5000, remaining))
   }
 
-  throw new Error(name + ' 未确认 npm 版本或标签，请核对后再重试')
+  throw new Error(
+    `${name}@${version} npm 已接受变更，但等待 5 分钟后仍未确认版本或标签：${observed}；请核对摘要和标签后重跑工作流续发`,
+  )
 }
 
 async function publish(pkg: Package & { first: boolean }) {
