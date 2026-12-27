@@ -23,7 +23,9 @@ export const panelSectionField = defineField<{ title?: string }>({
     styles: {},
     children: [],
   },
-  design: { propsConfig: { title: { label: t('title') } } },
+  design: {
+    propsConfig: { title: { label: t('title') } },
+  },
 })
 
 export const sectionPanelField = defineField<{

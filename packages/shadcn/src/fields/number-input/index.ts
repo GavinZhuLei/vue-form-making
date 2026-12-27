@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { Binary } from 'lucide-vue-next'
 import { defineField, useFieldLocale } from '@form-making/core'
 import NumberInputControl from './NumberInputControl.vue'
@@ -60,6 +61,7 @@ export const numberInputField = defineField<NumberInputFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: { focus: methods.focus, blur: methods.blur },
     propsConfig: {
       placeholder: { label: t('props.placeholder') },
       min: { label: t('props.min'), setter: 'number' },

@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { defineField, useFieldLocale } from '@form-making/core'
 import { focusValueEvents } from '@form-making/renderer/shared'
 import { Clock } from 'lucide-vue-next'
@@ -38,6 +39,12 @@ export const timePickerField = defineField<TimePickerFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      handleOpen: methods.handleOpen,
+      handleClose: methods.handleClose,
+    },
     propsConfig: {
       placeholder: { label: t('props.placeholder'), setter: 'text' },
       format: { label: t('props.format'), setter: 'text' },

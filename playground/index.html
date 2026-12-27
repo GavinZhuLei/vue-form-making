@@ -20,8 +20,70 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5XBPQDLL"></script>
     <script async src="https://hm.baidu.com/hm.js?d9c8f076e09757caa0ea051ca7a4650e"></script>
+    <style>
+      #playground-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        background: #fff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        #playground-splash {
+          background: #09090b;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        #playground-splash path {
+          stroke: #0066ff;
+          stroke-width: 15;
+          stroke-linejoin: round;
+          stroke-dasharray: 1 1;
+          animation: playground-draw 1.8s ease-in-out infinite;
+        }
+      }
+
+      @keyframes playground-draw {
+        0% {
+          stroke-dashoffset: 1;
+          fill-opacity: 0.12;
+        }
+        48% {
+          stroke-dashoffset: 0;
+          fill-opacity: 0.12;
+          stroke-opacity: 1;
+        }
+        68%,
+        79% {
+          fill-opacity: 1;
+          stroke-opacity: 0;
+        }
+        100% {
+          fill-opacity: 0.12;
+          stroke-opacity: 0;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="playground-splash" role="status" aria-label="正在加载设计器">
+      <svg
+        width="64"
+        height="48"
+        viewBox="0 0 800 600"
+        fill="#0066ff"
+        overflow="visible"
+        aria-hidden="true"
+      >
+        <path pathLength="1" d="M0 0H200V600H0Z" />
+        <path pathLength="1" d="M220 186.666666667L500 0H580V113.333333333L220 353.333333333Z" />
+        <path pathLength="1" d="M300 333.333333333L500 200V600L300 466.666666667Z" />
+        <path pathLength="1" d="M600 0H700A100 100 0 0 1 800 100V600H600Z" />
+      </svg>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

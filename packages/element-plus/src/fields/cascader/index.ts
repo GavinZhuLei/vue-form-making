@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { defineField, useFieldLocale } from '@form-making/core'
 import {
   focusValueEvents,
@@ -61,6 +62,15 @@ export const cascaderField = defineField<CascaderFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      getCheckedNodes: {
+        ...methods.getCheckedNodes,
+        parameters: [methods.getCheckedNodes.parameters[0]],
+      },
+      togglePopperVisible: methods.togglePopperVisible,
+    },
     propsConfig: {
       options: { label: '', section: 'opts', setter: 'treeOptions' },
       placeholder: { label: t('props.placeholder'), setter: 'text' },

@@ -1,4 +1,4 @@
-/*! @form-making/core v4.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/core v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
 import { FieldPositionAnchor, FieldPosition } from '../index.js';
 import 'zod';
 

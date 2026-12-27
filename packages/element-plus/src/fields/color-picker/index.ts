@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { defineField, useFieldLocale } from '@form-making/core'
 import { valueEvents } from '@form-making/renderer/shared'
 import { Palette } from 'lucide-vue-next'
@@ -30,6 +31,12 @@ export const colorPickerField = defineField<ColorPickerFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      show: methods.show,
+      hide: methods.hide,
+    },
     propsConfig: {
       showAlpha: { label: t('props.showAlpha'), setter: 'boolean' },
       colorFormat: {

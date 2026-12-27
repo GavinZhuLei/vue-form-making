@@ -8,7 +8,7 @@ import {
 import { Ellipsis } from 'lucide-vue-next'
 import { Button, Card, DropdownMenuItem } from '@form-making/ui'
 import { useRendererLocale } from '@form-making/renderer/shared'
-import { cardActionButton } from './actionArea'
+import ButtonControl from '../button/ButtonControl.vue'
 import type { CardLayoutProps } from './index'
 
 defineOptions({ name: 'FmCardLayoutControl', inheritAttrs: false })
@@ -84,8 +84,7 @@ const cardPadding = computed(() => (Number.isFinite(props.padding) ? props.paddi
         >
           {{ actionLabel(action) }}
         </DropdownMenuItem>
-        <component
-          :is="cardActionButton.component"
+        <ButtonControl
           v-else
           v-bind="buttonProps(action)"
           :label="actionLabel(action)"
@@ -103,14 +102,13 @@ const cardPadding = computed(() => (Number.isFinite(props.padding) ? props.paddi
       <slot />
     </div>
     <template v-if="footerActions?.length" #footer="{ size: actionSize }">
-      <component
-        :is="cardActionButton.component"
+      <ButtonControl
         v-for="action in footerActions"
         v-bind="buttonProps(action)"
         :key="action.id"
         :label="actionLabel(action)"
         :data-card-action-id="action.id"
-        :shape="action.props?.shape === 'circle' ? 'default' : action.props?.shape"
+        :shape="action.props?.shape === 'round' ? 'round' : 'default'"
         :size="actionSize"
         :disabled="disabled"
         :inert="designing || undefined"

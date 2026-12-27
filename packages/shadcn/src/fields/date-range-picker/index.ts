@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { CalendarRange } from 'lucide-vue-next'
 import { defineField, useFieldLocale } from '@form-making/core'
 import { focusValueEvents, isObjectRecord, isOptionValue } from '@form-making/renderer/shared'
@@ -72,6 +73,12 @@ export const dateRangePickerField = defineField<DateRangePickerFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      open: methods.open,
+      close: methods.close,
+    },
     propsConfig: {
       ...datePickerCommonPropsConfig,
       startPlaceholder: { label: t('props.startPlaceholder') },

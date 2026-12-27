@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { defineField, useFieldLocale } from '@form-making/core'
 import { valueEvents } from '@form-making/renderer/shared'
 import { ToggleLeft } from 'lucide-vue-next'
@@ -30,6 +31,7 @@ export const switchField = defineField<SwitchFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: { focus: methods.focus },
     propsConfig: {
       activeText: { label: t('props.activeText'), setter: 'text' },
       inactiveText: { label: t('props.inactiveText'), setter: 'text' },

@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { TextCursorInput } from 'lucide-vue-next'
 import { defineField, useFieldLocale } from '@form-making/core'
 import InputControl from './InputControl.vue'
@@ -64,6 +65,12 @@ export const inputField = defineField<InputFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      select: methods.select,
+      clear: methods.clear,
+    },
     propsConfig: {
       placeholder: { label: t('props.placeholder') },
       type: {

@@ -2,20 +2,17 @@
 
 [English](./README.md)
 
-使用 Vue 3 和 FormMaking 构建设计器或填写页面时，可通过本包注册 17 类 Ant Design Vue 基础字段及卡片容器。
+使用 Vue 3 和 FormMaking 构建设计器或填写页面时，可通过本包注册 Ant Design Vue 输入框、日期选择器、分页、分割线和卡片等字段。
 
-## 安装与源码接入
-
-本字段库通过主仓库和社区仓库的 `packages/ant-design-vue` 提供源码，与 shadcn 等字段库一样，通过工作区引用本地源码。
-
-在仓库根目录安装依赖并启动示例：
+## 安装
 
 ```sh
-pnpm install
-pnpm --filter playground dev
+pnpm add @form-making/renderer @form-making/ant-design-vue vue@^3.5.0
 ```
 
-在示例中选择 Ant Design Vue。工作区应用通过 `"@form-making/ant-design-vue": "workspace:*"` 引用本地字段包，沿用仓库的 Vite 和 TypeScript 源码解析配置。独立项目需要接入字段源码及相应构建配置，或自行构建分发。
+社区版不支持表单打印。下文的打印行为仅适用于完整版。
+
+如需修改字段源码，在[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)根目录运行 `pnpm install` 和 `pnpm dev`，在 Playground 中选择对应的组件库。
 
 ## 注册字段
 

@@ -9,10 +9,8 @@ Pass a Schema and field definitions to `FormRenderer`, then receive form values 
 ## Install
 
 ```sh
-pnpm add @form-making/renderer@latest vue@^3.5.0
+pnpm add @form-making/renderer @form-making/shadcn vue@^3.5.0
 ```
-
-The example uses the local `packages/shadcn` source in the [community workspace](https://github.com/GavinZhuLei/vue-form-making/tree/v4). Run `pnpm install` at the workspace root and use the example in `playground/`.
 
 ## Quick start
 
@@ -63,4 +61,4 @@ const schema: FormSchema = {
 - [@form-making/shadcn](https://github.com/GavinZhuLei/vue-form-making/tree/v4/packages/shadcn): shadcn-style fields.
 - [@form-making/designer](https://www.npmjs.com/package/@form-making/designer): Visual form designer.
 
-The community edition excludes the open and close dialog actions from `builtinActions` and does not export `openDialogAction` or `closeDialogAction`. Both remain available in the full edition.
+In the full edition, use `printAction` or call `await $form.print()` and `await $form.print(["group"])` in event scripts. The community edition omits the script method and excludes `printAction`, `openDialogAction`, and `closeDialogAction` from both `builtinActions` and named exports.

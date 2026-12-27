@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { createFieldId, defineField, useFieldLocale } from '@form-making/core'
 import { PanelTop } from 'lucide-vue-next'
 import AccordionControl from './index.vue'
@@ -22,8 +23,6 @@ export const accordionField = defineField<AccordionFieldProps & { panels?: never
   title: t('title'),
   icon: { kind: 'component', component: AccordionLayoutIcon },
   component: AccordionControl,
-  canvasComponent: AccordionControl,
-  sortableHost: '.fm-accordion-layout',
   printComponent: AccordionPrint,
   formItem: false,
   bindable: false,
@@ -59,6 +58,9 @@ export const accordionField = defineField<AccordionFieldProps & { panels?: never
   },
 
   design: {
+    methodsConfig: { setActiveNames: methods.setActiveNames },
+    canvasComponent: AccordionControl,
+    sortableHost: '.fm-accordion-layout',
     removeConfirmCount: (node) => countFields(node.children ?? []),
 
     propsConfig: {
@@ -117,7 +119,6 @@ export const accordionItemField = defineField<AccordionItemProps>({
   title: t('item'),
   icon: { kind: 'component', component: PanelTop },
   component: AccordionItemControl,
-  canvasComponent: AccordionItemCanvas,
 
   resolveLayout: () => ({ style: { marginBottom: 0 } }),
 
@@ -146,6 +147,7 @@ export const accordionItemField = defineField<AccordionItemProps>({
   },
 
   design: {
+    canvasComponent: AccordionItemCanvas,
     uniqueProps: ['value'],
 
     removeConfirmCount: (node) => countFields(node.children ?? []),

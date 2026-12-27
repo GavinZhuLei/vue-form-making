@@ -1,0 +1,1 @@
+/*! tailwindcss v4.3.1 | MIT License | https://tailwindcss.com */@layer theme,base,components;@layer utilities{.flex{display:flex}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.gap-1{gap:var(--spacing, .25rem)}}

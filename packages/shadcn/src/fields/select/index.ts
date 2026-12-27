@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { ChevronsUpDown } from 'lucide-vue-next'
 import { defineField, useFieldLocale, type PanelConfigContext } from '@form-making/core'
 import {
@@ -40,7 +41,7 @@ function isNonSingleMode({ field }: PanelConfigContext): boolean {
 
 /**
  * options 的属性面板 setter 与默认 `opts` 分区由 designer 的内置注册表提供；
- * renderer 不依赖 designer，运行时 FormRenderer 只读 component + defaultSchema.
+ * 填写时使用节点已保存的属性，创建模板不参与回填。
  */
 export const selectField = defineField<SelectFieldProps>({
   type: 'select',
@@ -80,6 +81,12 @@ export const selectField = defineField<SelectFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      open: methods.open,
+      close: methods.close,
+    },
     propsConfig: {
       defaultValue: {
         setterProps: {

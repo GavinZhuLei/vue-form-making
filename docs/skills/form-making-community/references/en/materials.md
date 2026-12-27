@@ -31,7 +31,7 @@ The [order panel control](../../assets/vue/materials/order-panel/index.vue) forw
 - To keep a `children` container transparent, omit `name` or set `bind: false` on its Schema node. The order panel example omits `name`, so its children stay in the current data scope, for example `{ "orderReference": "PO-1001" }`.
 - To create an object scope, allow binding in the field definition by omitting `bindable` or setting `bindable: true`. Give the Schema node a valid `name`, such as `order`, and omit `bind` or set `bind: true`. The formula editor then suggests `$values.order.orderReference`, and the corresponding path in submitted data is `order.orderReference`.
 - `items` describes a record array template and follows the separate subform contract.
-- Use the default drop area for an ordinary container. When children must participate directly in the container's CSS layout, use `sortableHost` to identify the component root or a unique direct child and render the default slot directly in that element. The SDK handles drops, ordering, and structure checks.
+- Use the default drop area for an ordinary container. When children must participate directly in the container's CSS layout, use `design.sortableHost` to identify the component root or a unique direct child and render the default slot directly in that element. The SDK handles drops, ordering, and structure checks.
 
 ## Check the integration
 

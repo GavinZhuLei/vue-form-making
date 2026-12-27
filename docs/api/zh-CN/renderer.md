@@ -35,7 +35,9 @@
 
 通过组件模板 ref 使用 `FormRendererExpose<Model>`。执行自定义动作时，`context.form` 提供 `FormApi`。`RendererFormApi` 是 `FieldEventFormApi` 的别名，公共方法统一支持路径和 `{ id }`。数据路径可传字符串或 `Array<string | number>`，例如 `['orders', 0, 'amount']`。数字指定行索引。
 
-从 `@form-making/core` 导入类型 `FieldTarget` 和 `FieldConfigResult<T>`。前者支持绑定路径和 `{ id }`，后者表示单个结果、`undefined` 或嵌套数组。每省略一层子表下标，结果就多一层数组。`getProps(target)` 等配置读取方法使用这一结果类型，`callMethod<T>(target, method, args?)` 调用已挂载控件的公开方法，返回 `Promise<FieldConfigResult<T>>`。
+从 `@form-making/core` 导入类型 `FieldTarget` 和 `FieldConfigResult<T>`。前者支持绑定路径和 `{ id }`，后者表示单个结果、`undefined` 或嵌套数组。每省略一层子表下标，结果就多一层数组。`getProps(target)` 等配置读取方法使用这一结果类型。
+
+`callMethod<T>(target, method, args?)` 只调用单个控件，返回 `Promise<T | undefined>`。传完整路径（如 `rows.0.name`）或字段 ID。按 ID 调用时，`rowIndexes` 从外到内补齐当前事件未确定的行，索引从 0 开始。虚拟离屏控件按需挂载。
 
 | 成员                                                         | 行为                                                                                                              |
 | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
@@ -53,11 +55,13 @@
 
 如果在运行时之外构造表单能力，使用 `createFormApi(implementation, { base?, active? })` 或 `createFieldEventFormApi(...)`。`base` 提供委托，`active()` 用于阻止失效上下文继续写入，不支持的方法会抛出上下文错误。`createFormApiDefinition(valueProperties?, scope?)` 生成 `$form` 编辑器元数据，`scope` 可为 `form`、`fieldEvent` 或 `readonly`。这些函数来自 `@form-making/core`，`FormScriptApi` 是 `FormApi` 的类型别名。
 
-共享 SDK 契约还声明 `print(): Promise<void>`、`openDialog(id)`、`closeDialog(id)` 和 `closeCurrentDialog()`。社区版的打印入口只显示版本提示，内置物料库也没有表单弹窗和弹窗子表。可用动作见[社区版内置能力清单](../catalog.md#community-edition)。
+共享 SDK 契约还声明 `print(): Promise<void>`、`print(fieldIds: string[]): Promise<void>`、`openDialog(id)`、`closeDialog(id)` 和 `closeCurrentDialog()`。社区版仅组件实例保留打印方法，调用时显示版本提示，脚本不提供 `$form.print`，内置物料库也没有表单弹窗和弹窗子表。可用动作见[社区版内置能力清单](../catalog.md#community-edition)。
 
 ## 共享字段入口
 
 自定义字段或字段包从 `@form-making/renderer/shared` 导入以下可复用能力。实际表单组件和内置动作、公式由宿主从 renderer 根入口导入。
+
+分页控件使用 `PaginationFieldProps` 配置页码和每页条数的键名，默认分别为 `page` 和 `pageSize`。`paginationRules` 提供校验规则，`usePaginationField` 返回分页状态及 `setPage`、`setPageSize`、`setTotal` 方法。
 
 在封装组件的 setup 中调用 `useForwardMethods({ include?, exclude? })`，将返回的函数绑定到内部控件的 ref。默认转发控件显式公开的方法，普通 setup 组件用 `include` 指定方法名。`exclude` 排除指定方法，封装组件自己公开的同名成员优先。
 

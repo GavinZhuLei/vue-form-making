@@ -17,9 +17,9 @@ Check the host's registrations first, then use this catalog to find existing cap
 
 ## 字段 / Fields
 
-shadcn、Element Plus（EP）和 Ant Design Vue（Ant）三列列出社区工程中各字段源码包的导出。将同一 `type` 的字段从当前宿主使用的库导入，设计器与渲染器共享同一份定义。表格中的 `全部` 指这三个字段包。
+“字段包”列标明哪些库导出该字段，包括 shadcn、Element Plus（EP）和 Ant Design Vue（Ant）。将同一 `type` 的字段从当前宿主使用的库导入，设计器与渲染器共享同一份定义。表格中的 `全部` 指这三个字段包。
 
-The shadcn, EP and Ant columns list exports from the three local field packages in the community workspace. Select one definition per `type` for each form. “全部 / All” covers the three libraries.
+The Library column identifies which packages export each field: shadcn, Element Plus (EP), or Ant Design Vue (Ant). Select one definition per `type` for each form. “全部 / All” covers the three libraries.
 
 | 字段 / Field              | `type`            | 导出 / Export          | 字段包 / Library |
 | ------------------------- | ----------------- | ---------------------- | ---------------- |
@@ -41,6 +41,8 @@ The shadcn, EP and Ant columns list exports from the three local field packages 
 | 颜色 / Color picker       | `colorPicker`     | `colorPickerField`     | shadcn, EP       |
 | 提示 / Alert              | `alert`           | `alertField`           | 全部 / All       |
 | 展示文本 / Display text   | `text`            | `textField`            | shadcn           |
+| 分页 / Pagination         | `pagination`      | `paginationField`      | 全部 / All       |
+| 分割线 / Divider          | `divider`         | `dividerField`         | 全部 / All       |
 | 按钮 / Button             | `button`          | `buttonField`          | 全部 / All       |
 | 按钮组 / Button group     | `button-group`    | `buttonGroupField`     | shadcn, EP       |
 | 分组 / Group              | `group`           | `groupField`           | shadcn           |
@@ -61,7 +63,7 @@ The shadcn, EP and Ant columns list exports from the three local field packages 
 - 标签页项和折叠面板项只在 `fields` 中注册，物料组只加入 `tabs` 和 `accordion`。Register both child fields in `fields` and add only `tabs` and `accordion` to the palette.
 - 栅格列和表格单元格通常只登记在 `fields`，由对应父容器维护。Grid items and table cells usually belong in `fields` only and are managed by their parent definitions.
 - 社区示例可在 EP 或 Ant 页面复用 shadcn 的通用布局。复用时只引入需要的布局及子类型，保持宿主自己的输入字段实现。Community applications can reuse shadcn layouts in EP or Ant pages while retaining the host's chosen input implementations.
-- `buttonGroupField` 已在社区版 shadcn 源码中提供。仍使用历史 npm 包时，请检查已安装版本的导出，例如 `1.0.0-beta.2` 可用独立按钮 `buttonField`。The community shadcn source exports `buttonGroupField`. If you still use a legacy npm package, check its exports before importing this field. For example, use the standalone `buttonField` with `1.0.0-beta.2`.
+- 旧版字段包可能缺少 `buttonGroupField` 等导出。请核对已安装的版本，按需升级同批 SDK。Older packages may lack exports such as `buttonGroupField`. Check installed versions and upgrade related packages together.
 - 保留类型 / Reserved types · `absolute-layout`, `dialog`, `sub-form-dialog`。
 
 ## 事件动作 / Event actions

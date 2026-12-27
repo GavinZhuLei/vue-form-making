@@ -35,7 +35,9 @@ Errors evaluating conditional required rules are reported to the host console.
 
 Use `FormRendererExpose<Model>` on a component template ref. For custom actions, `context.form` supplies `FormApi`. `RendererFormApi` aliases `FieldEventFormApi`. Both support paths and `{ id }` targets. Data paths can be strings or `Array<string | number>`, such as `['orders', 0, 'amount']`. Use numeric segments for array indexes.
 
-Import `FieldTarget` and `FieldConfigResult<T>` from `@form-making/core`. A target accepts a binding path or `{ id }`. Configuration readers such as `getProps(target)` return a value, `undefined`, or nested arrays, with one array level per omitted subform index. Use `callMethod<T>(target, method, args?)` to invoke a public method on a mounted control. It returns `Promise<FieldConfigResult<T>>`.
+Import `FieldTarget` and `FieldConfigResult<T>` from `@form-making/core`. A target accepts a binding path or `{ id }`. Configuration readers such as `getProps(target)` return a value, `undefined`, or nested arrays, with one array level per omitted subform index.
+
+`callMethod<T>(target, method, args?)` invokes a single control and returns `Promise<T | undefined>`. Use a full path such as `rows.0.name` or a field ID. For ID targets, supply zero-based `rowIndexes` from outermost to innermost for levels outside the current event scope. Virtualized controls mount on demand.
 
 | Member                                                       | Behavior                                                                                                                                                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -53,11 +55,13 @@ Import `FieldTarget` and `FieldConfigResult<T>` from `@form-making/core`. A targ
 
 To construct a form API outside the renderer, use `createFormApi(implementation, { base?, active? })` or `createFieldEventFormApi(...)`. `base` delegates unimplemented members. `active()` guards writes from invalidated contexts. Unsupported methods throw a context error. `createFormApiDefinition(valueProperties?, scope?)` creates the `$form` editor metadata for `form`, `fieldEvent`, or `readonly` scope. These helpers come from `@form-making/core`, which also exports `FormScriptApi` as an alias for `FormApi`.
 
-The shared SDK contract also declares `print(): Promise<void>`, `openDialog(id)`, `closeDialog(id)`, and `closeCurrentDialog()`. In Community, the print entry only displays an edition notice, and the built-in palette has no form dialogs or dialog subforms. See the [Community catalog](../catalog.md#community-edition) for available actions.
+The shared SDK contract also declares `print(): Promise<void>`, `print(fieldIds: string[]): Promise<void>`, `openDialog(id)`, `closeDialog(id)`, and `closeCurrentDialog()`. In Community, only the component instance exposes the print method, which displays an edition notice. Scripts have no `$form.print` method, and its built-in palette has no form dialogs or dialog subforms. See the [Community catalog](../catalog.md#community-edition) for available actions.
 
 ## Shared field entry point
 
 Field implementations can reuse these exports from `@form-making/renderer/shared`. The host imports the form component and built-in actions and formulas from the renderer root.
+
+Use `PaginationFieldProps` to configure the page and page-size keys, which default to `page` and `pageSize`. The `paginationRules` object provides validation rules. The `usePaginationField` composable returns pagination state and the `setPage`, `setPageSize`, and `setTotal` methods.
 
 Call `useForwardMethods({ include?, exclude? })` in the wrapper’s setup and bind the returned function to the inner control’s ref. By default it forwards explicitly exposed methods. For ordinary setup components, list method names in `include`. The `exclude` list filters methods, and the wrapper’s own exposed members take precedence.
 

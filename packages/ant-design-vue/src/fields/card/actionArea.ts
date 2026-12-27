@@ -1,12 +1,14 @@
-import type { ActionAreaDefinition, ActionButtonDefinition } from '@form-making/core'
+import type { ActionAreaConfig } from '@form-making/core'
 import { useFieldLocale } from '@form-making/core'
 import { buttonField } from '../button'
 import { cardLocale } from './locale'
 
 const { t } = useFieldLocale(cardLocale)
-export const cardActionButton: ActionButtonDefinition = {
-  component: buttonField.component,
+
+export const cardActionArea: ActionAreaConfig = {
+  createBy: 'position',
   defaultProps: {
+    position: 'footer',
     label: buttonField.defaultSchema.props.label ?? '',
     type: 'default',
     shape: 'default',
@@ -14,18 +16,12 @@ export const cardActionButton: ActionButtonDefinition = {
     ghost: false,
   },
   // 只复用操作区需要的外观配置，不继承独立按钮的完整属性面板。
-  propsConfig: Object.fromEntries(
-    Object.entries(buttonField.design?.propsConfig ?? {}).filter(([key]) =>
-      ['label', 'type', 'shape', 'danger', 'ghost'].includes(key),
-    ),
-  ),
-}
-
-export const cardActionArea: ActionAreaDefinition = {
-  button: cardActionButton,
-  createBy: 'position',
-  defaultProps: { position: 'footer' },
   propsConfig: {
+    ...Object.fromEntries(
+      Object.entries(buttonField.design?.propsConfig ?? {}).filter(([key]) =>
+        ['label', 'type', 'shape', 'danger', 'ghost'].includes(key),
+      ),
+    ),
     position: {
       label: t('position'),
       setter: 'enum',

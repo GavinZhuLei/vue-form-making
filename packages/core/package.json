@@ -1,6 +1,6 @@
 {
   "name": "@form-making/core",
-  "version": "4.0.0-beta.3",
+  "version": "4.0.0-beta.4",
   "description": "FormMaking Platform core: FormSchema (Zod-inferred), defineField, defineConfig, validateSchema.",
   "type": "module",
   "license": "Apache-2.0",
@@ -43,5 +43,10 @@
     "zod": "^4.4.3"
   },
   "formMakingEdition": "community",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GavinZhuLei/vue-form-making.git",
+    "directory": "packages/core"
+  },
   "private": true
 }

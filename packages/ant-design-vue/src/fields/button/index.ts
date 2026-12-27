@@ -1,7 +1,7 @@
 import { defineField, useFieldLocale } from '@form-making/core'
-import { MousePointerClick } from 'lucide-vue-next'
 import ButtonControl from './ButtonControl.vue'
 import type { ButtonFieldProps } from './types'
+import { ButtonIcon } from './icons'
 import { buttonLocale } from './locale'
 import { clickEvents } from '@form-making/renderer/shared'
 
@@ -12,7 +12,7 @@ const { t } = useFieldLocale(buttonLocale)
 export const buttonField = defineField<ButtonFieldProps>({
   type: 'button',
   title: t('title'),
-  icon: { kind: 'component', component: MousePointerClick },
+  icon: { kind: 'component', component: ButtonIcon },
   component: ButtonControl,
   bindable: false,
   printComponent: false,

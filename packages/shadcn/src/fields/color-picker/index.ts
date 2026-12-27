@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { Palette } from 'lucide-vue-next'
 import { defineField, useFieldLocale } from '@form-making/core'
 import { ColorPicker, type ColorPickerFormat, type ColorPickerSize } from '@form-making/ui'
@@ -50,6 +51,12 @@ export const colorPickerField = defineField<ColorPickerFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      open: methods.open,
+      close: methods.close,
+    },
     propsConfig: {
       format: {
         label: t('props.format'),

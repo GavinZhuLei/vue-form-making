@@ -23,6 +23,7 @@ Use the public entry points and TypeScript declarations of the installed SDK. Th
 | `@form-making/renderer` | Fill component, action definitions, and formula definitions |
 | `@form-making/renderer/shared` | Field support for events, values, icons, locales, and styles |
 | `@form-making/ui`, `@form-making/ui/provider` | `ConfigProvider`, theming, and locale utilities |
-| `@form-making/designer/browser`, `@form-making/renderer/browser` | Browser-global distribution and corresponding type entries. See the [community README](https://github.com/GavinZhulei/vue-form-making/blob/v4/README.md) for plain HTML usage. |
+| `@form-making/shadcn`, `@form-making/element-plus`, `@form-making/ant-design-vue` | Import and register the same field definitions for design and rendering |
+| `@form-making/designer/browser`, `@form-making/renderer/browser` | Browser globals and types in the npm packages. These entries are absent from the local ESM packages in the community workspace. |
 
 Choose a field library from the [built-in catalog](../../catalog.md). Use the renderer's `shared` entry for reusable support inside custom field modules.

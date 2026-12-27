@@ -25,7 +25,7 @@ export const cardLayoutField = defineField<CardLayoutProps>({
   component: CardLayoutControl,
   printComponent: CardLayoutPrint,
   formItem: false,
-  actionArea: cardActionArea,
+  actionArea: true,
   virtualization: { children: 'list' },
   valueType: 'object',
   validateValue: isObjectRecord,
@@ -49,6 +49,7 @@ export const cardLayoutField = defineField<CardLayoutProps>({
     node.children !== undefined && node.items === undefined ? [] : ['卡片布局必须使用 children'],
 
   design: {
+    actionAreaConfig: cardActionArea,
     propsConfig: {
       title: { label: t('props.title'), setter: 'text' },
       description: { label: t('props.description'), setter: 'text' },

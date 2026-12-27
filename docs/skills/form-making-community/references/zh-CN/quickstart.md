@@ -2,9 +2,27 @@
 
 ## 安装 SDK
 
-示例使用[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)中 `packages/shadcn` 的字段源码。请先在工程根目录运行 `pnpm install`，再在 `playground/` 中使用示例。
+在已有的 Vue 3.5+ 项目中运行以下命令。订单示例直接导入四个核心包和 shadcn 字段包。
+
+```bash
+pnpm add @form-making/core @form-making/ui @form-making/renderer @form-making/designer @form-making/shadcn
+```
+
+不指定标签时默认安装 `latest`。当前社区版发布流程会将较新的 beta 版本同步到 `latest`。如需固定版本，请按包锁定同一批次的版本号。
+
+在 Vue 3.5+ 项目中，只需填写表单时，安装渲染器和一套字段库即可。
+
+```bash
+pnpm add @form-making/renderer @form-making/shadcn
+```
+
+如果项目使用 Element Plus 或 Ant Design Vue，请改用 `@form-making/element-plus` 或 `@form-making/ant-design-vue`。按下方配置核对字段导出和物料分组，订单示例仍使用 shadcn。
 
 [Element Plus 配置](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/element-plus/index.ts) · [Ant Design Vue 配置](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/ant-design-vue/index.ts)
+
+Element Plus 和 Ant Design Vue 的 Playground 配置还从 `@form-making/shadcn` 导入分组、栅格等布局。复用这些布局时，请同时安装该包。
+
+如需修改字段源码，在[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)根目录运行 `pnpm install` 和 `pnpm dev`。Playground 通过 `workspace:*` 使用本地包。
 
 ## 跑通设计和填写
 

@@ -1,4 +1,4 @@
-import type { ActionAreaDefinition, ActionButtonDefinition } from '@form-making/core'
+import type { ActionAreaConfig } from '@form-making/core'
 import { useFieldLocale } from '@form-making/core'
 import { buttonField } from '../button'
 import { buttonLocale } from '../button/locale'
@@ -11,21 +11,17 @@ const shapeLabels = {
   circle: buttonT('shape.circle'),
   round: buttonT('shape.round'),
 }
-export const cardActionButton: ActionButtonDefinition = {
-  component: buttonField.component,
+
+export const cardActionArea: ActionAreaConfig = {
+  createBy: 'position',
   defaultProps: {
+    position: 'footer',
     label: buttonField.defaultSchema.props.label ?? '',
     variant: 'default',
     shape: 'default',
   },
-  propsConfig: buttonField.design?.propsConfig ?? {},
-}
-
-export const cardActionArea: ActionAreaDefinition = {
-  button: cardActionButton,
-  createBy: 'position',
-  defaultProps: { position: 'footer' },
   propsConfig: {
+    ...(buttonField.design?.propsConfig ?? {}),
     position: {
       label: t('props.position'),
       setter: 'enum',

@@ -1,2 +1,2 @@
-/*! @form-making/core v4.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
-export{n as DEFAULT_ITEM_GAP,o as FORM_ITEM_GAP_KEY,m as REVEAL_CHILD_KEY,r as containsAbsoluteLayout,q as formItemLabel,t as indexFieldChildren,u as isAllowedFieldChild,p as itemGapStyle,s as resolveFieldChildrenVirtualization,i as styleSheetFieldStyles}from'../chunks/5QP45CH7.js';
+/*! @form-making/core v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+export{o as DEFAULT_ITEM_GAP,p as FORM_ITEM_GAP_KEY,n as REVEAL_CHILD_KEY,s as containsAbsoluteLayout,r as formItemLabel,u as indexFieldChildren,v as isAllowedFieldChild,q as itemGapStyle,g as replaceNestingSelectors,t as resolveFieldChildrenVirtualization,j as styleSheetFieldStyles}from'../chunks/5UYR4Z2E.js';

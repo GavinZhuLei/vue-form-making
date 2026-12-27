@@ -22,10 +22,12 @@ import {
   switchField,
   cascaderField,
   treeSelectField,
+  paginationField,
   sliderField,
   rateField,
   colorPickerField,
   alertField,
+  dividerField,
   cardField,
 } from '@form-making/element-plus'
 import {
@@ -74,11 +76,13 @@ export const config = defineConfig({
     switchField,
     cascaderField,
     treeSelectField,
+    paginationField,
     sliderField,
     rateField,
     colorPickerField,
     textField,
     alertField,
+    dividerField,
     buttonField,
     buttonGroupField,
   ],
@@ -106,6 +110,7 @@ export const config = defineConfig({
         'switch',
         'cascader',
         'treeSelect',
+        'pagination',
         'slider',
         'rate',
         'colorPicker',
@@ -114,7 +119,7 @@ export const config = defineConfig({
     {
       key: 'general',
       title: paletteT('palette.general'),
-      fields: ['text', 'alert', 'button', 'button-group'],
+      fields: ['text', 'alert', 'divider', 'button', 'button-group'],
     },
     {
       key: 'sub-form',

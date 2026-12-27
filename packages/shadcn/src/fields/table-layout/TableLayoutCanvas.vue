@@ -31,6 +31,7 @@ import {
   useMarqueeSelection,
 } from '@form-making/ui'
 import TableLayoutControl from './TableLayoutControl.vue'
+import { AddColumnIcon, AddRowIcon } from './icons'
 import type { TableCommand, TableLayoutProps, TableSelection } from './types'
 import {
   cellProps,
@@ -220,11 +221,35 @@ const marquee = useMarqueeSelection({
 })
 
 const marqueeRect = marquee.rect
-const unregisterToolbarAction = context.design?.registerToolbarAction?.(() => {
-  if (marquee.active.value || selected.value.length < 2) return undefined
+function append(command: 'row-after' | 'column-after') {
+  const table = context.node
+  const { rowCount, columnWidths } = tableProps(table)
+  const row = rowCount - 1
+  const column = columnWidths.length - 1
+  const end = { top: row, bottom: row, left: column, right: column }
+  const result = executeTableCommand(table, end, command)
 
-  return { label: t('merge'), icon: Combine, run: ({ keyboard }) => run('merge', keyboard) }
-})
+  // 末尾追加不移动原单元格，保留整表选择、选区和扩选起点。
+  context.design?.apply({ props: result.props, children: result.children })
+}
+
+const unregisterToolbarActions = [
+  context.design?.registerToolbarAction?.(() => {
+    if (marquee.active.value || selected.value.length < 2) return undefined
+
+    return { label: t('merge'), icon: Combine, run: ({ keyboard }) => run('merge', keyboard) }
+  }),
+  context.design?.registerToolbarAction?.(() => ({
+    label: t('addRow'),
+    icon: AddRowIcon,
+    run: () => append('row-after'),
+  })),
+  context.design?.registerToolbarAction?.(() => ({
+    label: t('addColumn'),
+    icon: AddColumnIcon,
+    run: () => append('column-after'),
+  })),
+]
 
 watch(
   () => context.design?.selectedNodeId,
@@ -498,7 +523,7 @@ watch(
 )
 
 onBeforeUnmount(() => {
-  unregisterToolbarAction?.()
+  for (const unregister of unregisterToolbarActions) unregister?.()
   stopResize?.(true)
   observer?.disconnect()
 })

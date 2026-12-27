@@ -17,7 +17,6 @@ export const tabsField = defineField<TabsFieldProps>({
   title: t('title'),
   icon: { kind: 'component', component: TabsLayoutIcon },
   component: TabsControl,
-  canvasComponent: TabsCanvas,
   printComponent: TabsPrint,
   formItem: false,
   bindable: false,
@@ -38,6 +37,7 @@ export const tabsField = defineField<TabsFieldProps>({
     ],
   },
   design: {
+    canvasComponent: TabsCanvas,
     removeConfirmCount: (node) => countPaneFields(node.children ?? []),
 
     propsConfig: {

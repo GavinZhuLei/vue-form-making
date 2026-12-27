@@ -8,7 +8,9 @@ FormMaking 的 shadcn 风格字段包，可供表单渲染器和可视化设计�
 
 ## 安装
 
-示例使用[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)中 `packages/shadcn` 的字段源码。请先在工程根目录运行 `pnpm install`，再在 `playground/` 中使用示例。
+```sh
+pnpm add @form-making/renderer @form-making/shadcn vue@^3.5.0
+```
 
 ## 快速开始
 

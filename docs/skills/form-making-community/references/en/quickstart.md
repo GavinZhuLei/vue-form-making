@@ -2,9 +2,27 @@
 
 ## Install the SDK
 
-The example uses the local `packages/shadcn` source in the [community workspace](https://github.com/GavinZhuLei/vue-form-making/tree/v4). Run `pnpm install` at the workspace root and use the example in `playground/`.
+Run this in an existing Vue 3.5+ app. The order demo imports all four core packages and the shadcn field library.
+
+```bash
+pnpm add @form-making/core @form-making/ui @form-making/renderer @form-making/designer @form-making/shadcn
+```
+
+The default tag is `latest`. Community releases promote newer beta builds to `latest`. For reproducible installs, pin each package to its version from the same release.
+
+For a fill-only page in a Vue 3.5+ app, install the renderer and one field library.
+
+```bash
+pnpm add @form-making/renderer @form-making/shadcn
+```
+
+For Element Plus or Ant Design Vue, use `@form-making/element-plus` or `@form-making/ant-design-vue`. Check the exports and palette in the configurations below. The order demo uses shadcn.
 
 [Element Plus configuration](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/element-plus/index.ts) · [Ant Design Vue configuration](https://github.com/GavinZhulei/vue-form-making/blob/v4/playground/src/libraries/ant-design-vue/index.ts)
+
+The Element Plus and Ant Design Vue Playground configurations also import groups, grids, and other layouts from `@form-making/shadcn`. Install it too if you reuse those layouts.
+
+To edit field source, run `pnpm install` and `pnpm dev` at the [community workspace](https://github.com/GavinZhuLei/vue-form-making/tree/v4) root. The Playground uses local packages via `workspace:*`.
 
 ## Design and fill a form
 

@@ -28,7 +28,6 @@ export const gridField = defineField<GridFieldProps>({
   icon: { kind: 'component', component: LayoutGrid },
   component: GridControl,
   printComponent: GridControl,
-  sortableHost: '.fm-grid-control',
   formItem: false,
   // 子节点必须是 grid-item，列由 ChildListSetter 管理。
   allowedChildren: ['grid-item'],
@@ -67,6 +66,7 @@ export const gridField = defineField<GridFieldProps>({
     ],
   },
   design: {
+    sortableHost: '.fm-grid-control',
     // columns 是哨兵 prop, 仅占位让属性面板生成一行.
     // 用字符串标记 'childList' 引用 designer 内置的 ChildListSetter, 由 resolvePanelRow
     // 渲染时查 BUILTIN_SETTERS 解析, 避免 字段包导入 designer (依赖方向红线).

@@ -1,11 +1,18 @@
 ---
 name: form-making-community
-description: Integrate FormMaking Community in Vue 3 projects and extend its designer or renderer with palette fields, containers, property setters, event actions, and formula functions. 在 Vue 项目中接入 FormMaking 社区版，或扩展物料、容器、属性、事件动作和公式函数。
+description: Install FormMaking Community packages from npm, integrate them in Vue 3 projects, and extend the designer or renderer with palette fields, containers, property setters, event actions, and formula functions. 通过 npm 在 Vue 项目中接入 FormMaking 社区版，或扩展物料、容器、属性、事件动作和公式函数。
 ---
 
 # FormMaking Community
 
-Work in the user's application using the public SDK. Inspect the package manager, installed SDK versions, UI library, and design and fill entry points. Preserve the project's organization and extend existing registrations. For a new Vue 3.5+ integration with no defined field library, start with the shadcn fields in the community workspace. All three field libraries ship as source. The GitHub branch and its automatic source archives include the four core SDKs as local ESM packages under `packages/`.
+Work in the user's application using the public SDK. Inspect the package manager, installed SDK versions, UI library, and design and fill entry points. Preserve the project's organization and extend existing registrations.
+
+## Choose packages
+
+- In a standalone Vue 3.5+ app, use npm packages. For fill-only use `@form-making/renderer` and one field library. Match the host with `@form-making/element-plus` or `@form-making/ant-design-vue`, defaulting to `@form-making/shadcn` when unspecified. Check the catalog before switching libraries. The Element Plus and Ant Design Vue Playground examples also import shared layouts from shadcn. Include that package when reusing those definitions.
+- Install every direct import. The bundled order demo also needs `@form-making/core`, `@form-making/ui`, and `@form-making/designer` and uses shadcn. Follow the quickstart for the exact command.
+- Preserve existing pins. The default `latest` tag can point to a beta. Check the installed exports and match release batches across packages, even when their major versions differ.
+- In the community workspace, keep the local ESM SDKs and field sources linked via `workspace:*`. Run the Playground from the repository root.
 
 ## Select the host language
 

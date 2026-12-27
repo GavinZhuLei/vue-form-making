@@ -1,0 +1,66 @@
+name: 发布社区 npm 包
+
+on:
+  push:
+    branches: [v4]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-npm
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'GavinZhuLei/vue-form-making'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.plan.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - id: plan
+        run: node scripts/publish.ts plan
+      - if: steps.plan.outputs.changed == 'true'
+        uses: pnpm/action-setup@v6
+      - if: steps.plan.outputs.changed == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r --filter './packages/*' build
+          pnpm pack:npm
+      - if: steps.plan.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-packages
+          path: dist/npm/*.tgz
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-packages
+          path: dist/npm
+      # 使用支持 OIDC 管理 dist-tag 的 npm CLI。
+      - run: npm install --global npm@11.21.0 --ignore-scripts --no-audit --no-fund
+      - run: node scripts/publish.ts publish
+        env:
+          NPM_BOOTSTRAP_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}

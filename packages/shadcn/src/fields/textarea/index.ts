@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { AlignLeft } from 'lucide-vue-next'
 import { defineField, useFieldLocale } from '@form-making/core'
 import TextareaControl from './TextareaControl.vue'
@@ -63,6 +64,12 @@ export const textareaField = defineField<TextareaFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      select: methods.select,
+      clear: methods.clear,
+    },
     propsConfig: {
       placeholder: { label: t('props.placeholder') },
       rows: {

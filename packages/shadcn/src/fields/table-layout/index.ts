@@ -20,7 +20,6 @@ export const tableLayoutField = defineField<TableLayoutProps>({
   icon: { kind: 'component', component: Grid3x3 },
   component: TableLayoutControl,
   printComponent: TableLayoutControl,
-  canvasComponent: TableLayoutCanvas,
   formItem: false,
   bindable: false,
   allowedChildren: ['table-cell'],
@@ -37,6 +36,7 @@ export const tableLayoutField = defineField<TableLayoutProps>({
     ),
   },
   design: {
+    canvasComponent: TableLayoutCanvas,
     removeConfirmCount: tableFieldCount,
     // 行列结构只能通过原子命令编辑，不能单独修改数字造成空洞。
     propsConfig: {
@@ -64,7 +64,6 @@ export const tableCellField = defineField<TableCellProps>({
   icon: { kind: 'component', component: Square },
   component: TableCellControl,
   printComponent: TableCellControl,
-  sortableHost: '.fm-table-cell-content',
   formItem: false,
   bindable: false,
   allowedParents: ['table-layout'],
@@ -90,6 +89,7 @@ export const tableCellField = defineField<TableCellProps>({
     },
   },
   design: {
+    sortableHost: '.fm-table-cell-content',
     childMetaDefaults: { hideLabel: true },
     nodeActions: { move: false, copy: false, remove: false },
     propsConfig: {

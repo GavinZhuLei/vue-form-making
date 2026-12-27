@@ -1,10 +1,10 @@
-/*! @form-making/renderer v4.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/renderer v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
 import * as _form_making_core from '@form-making/core';
 import { ValidatorRule, FormApi, FieldEventFormApi, FormSchema, FieldDevice, FieldDefinition, IconCatalog, ActionDefinition, ExpressionFunctionDefinition, DataSourceProvider, DataSourceResolver, ScriptRuntime, JsonValue } from '@form-making/core';
 export { FieldDefinition, FieldMeta, FieldNode, FieldPrintProps, FormSchema, ValidatorRule } from '@form-making/core';
 import * as vue from 'vue';
 import { Component } from 'vue';
-export { R as RendererLocale, a as RendererMessageKey, b as RendererMessages, c as RendererTranslate } from './types/CRfluyE-.js';
+export { R as RendererLocale, a as RendererMessageKey, b as RendererMessages, c as RendererTranslate } from './types/DqObEjWG.js';
 import { ToastPosition } from '@form-making/ui';
 import '@form-making/ui/provider';
 import '@form-making/core/internal/locale';
@@ -30,8 +30,10 @@ interface ValidateOutcome {
 /** 兼容既有导出名称，API 清单与签名统一由 core 定义。 */
 type RendererFormApi = FieldEventFormApi;
 type FormRendererExpose<Model extends Record<string, unknown> = Record<string, unknown>> = FormApi<Model, Promise<ValidateOutcome>, void> & {
-    /** 打印当前填写内容，浏览器关闭打印对话框后完成。 */
+    /** 打印整表，可直接绑定为点击回调。 */
     print(): Promise<void>;
+    /** 按表单顺序打印指定字段，无有效目标时直接完成。 */
+    print(fieldIds: string[]): Promise<void>;
 };
 
 declare const __VLS_export: <Model extends Record<string, unknown> = Record<string, unknown>>(__VLS_props: NonNullable<Awaited<typeof __VLS_setup>>["props"], __VLS_ctx?: __VLS_PrettifyLocal<Pick<NonNullable<Awaited<typeof __VLS_setup>>, "attrs" | "emit" | "slots">>, __VLS_exposed?: NonNullable<Awaited<typeof __VLS_setup>>["expose"], __VLS_setup?: Promise<{

@@ -9,10 +9,8 @@
 ## 安装
 
 ```sh
-pnpm add @form-making/renderer@latest vue@^3.5.0
+pnpm add @form-making/renderer @form-making/shadcn vue@^3.5.0
 ```
-
-示例使用[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)中 `packages/shadcn` 的字段源码。请先在工程根目录运行 `pnpm install`，再在 `playground/` 中使用示例。
 
 ## 快速开始
 
@@ -63,4 +61,4 @@ const schema: FormSchema = {
 - [@form-making/shadcn](https://github.com/GavinZhuLei/vue-form-making/tree/v4/packages/shadcn)：shadcn 风格字段。
 - [@form-making/designer](https://www.npmjs.com/package/@form-making/designer)：可视化设计器。
 
-社区版不提供打开弹窗和关闭弹窗动作：`builtinActions` 不包含这两个动作，也不导出 `openDialogAction`、`closeDialogAction`。完整版继续提供。
+完整版可使用 `printAction` 或在事件脚本中调用 `await $form.print()` 和 `await $form.print(["group"])`。社区版的脚本不提供打印方法，`builtinActions` 和具名导出均不包含 `printAction`、`openDialogAction` 和 `closeDialogAction`。

@@ -1,6 +1,6 @@
 {
   "name": "@form-making/designer",
-  "version": "4.0.0-beta.3",
+  "version": "4.0.0-beta.4",
   "description": "Visual form designer for Vue 3 with a drag-and-drop canvas, field palette, property panel and toolbar. Uses @form-making/ui for components and theming.",
   "type": "module",
   "license": "Apache-2.0",
@@ -44,5 +44,10 @@
     "sortablejs": "^1.15.7"
   },
   "formMakingEdition": "community",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GavinZhuLei/vue-form-making.git",
+    "directory": "packages/designer"
+  },
   "private": true
 }

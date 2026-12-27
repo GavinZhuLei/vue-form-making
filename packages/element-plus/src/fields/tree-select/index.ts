@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { defineField, useFieldLocale } from '@form-making/core'
 import {
   focusValueEvents,
@@ -51,6 +52,14 @@ export const treeSelectField = defineField<TreeSelectFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      getCheckedKeys: methods.getCheckedKeys,
+      getCheckedNodes: methods.getCheckedNodes,
+      getCurrentKey: methods.getCurrentKey,
+      getCurrentNode: methods.getCurrentNode,
+    },
     propsConfig: {
       options: { label: '', section: 'opts', setter: 'treeOptions' },
       placeholder: { label: t('props.placeholder'), setter: 'text' },

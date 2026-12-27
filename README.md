@@ -13,13 +13,31 @@ FormMaking is a visual form designer for Vue 3 and TypeScript. Drag and drop fie
 
 The project uses a pnpm monorepo with separate packages for the designer, renderer, and each UI library's fields. The designer and renderer share field definitions. You can extend fields, containers, property editors, actions, and styles.
 
+## Install from npm
+
+For a fill-only page in a Vue 3.5+ app, install the renderer and one field library.
+
+```bash
+pnpm add @form-making/renderer @form-making/shadcn
+```
+
+For the designer and fill-page examples below, install all four direct imports.
+
+```bash
+pnpm add @form-making/core @form-making/designer @form-making/renderer @form-making/shadcn
+```
+
+The default tag is `latest`. Community releases promote newer beta builds to `latest`. For reproducible installs, pin each package to its version from the same release.
+
 ## Supported UI libraries
 
 | UI library     | Integration                                                                                                                                  |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| shadcn | Use the field source in this workspace. See the [Playground configuration](./playground/src/libraries/shadcn/config.ts). |
-| Element Plus   | Use the field package from the community repository. See the [Playground configuration](./playground/src/libraries/element-plus/index.ts).   |
-| Ant Design Vue | Use the field package from the community repository. See the [Playground configuration](./playground/src/libraries/ant-design-vue/index.ts). |
+| shadcn | `@form-making/shadcn` · [Playground configuration](./playground/src/libraries/shadcn/config.ts) |
+| Element Plus   | `@form-making/element-plus` · [Playground configuration](./playground/src/libraries/element-plus/index.ts) |
+| Ant Design Vue | `@form-making/ant-design-vue` · [Playground configuration](./playground/src/libraries/ant-design-vue/index.ts) |
+
+The Element Plus and Ant Design Vue Playground configurations also import groups, grids, and other layouts from `@form-making/shadcn`. Install it too if you reuse those layouts.
 
 Support for more UI libraries is planned. Wrap your existing Vue controls as custom fields, or [open an issue](https://github.com/GavinZhulei/vue-form-making/issues) with the library, the controls you need, and your use case.
 
@@ -45,14 +63,14 @@ Support for more UI libraries is planned. Wrap your existing Vue controls as cus
 
 ## Quick start with Vue
 
-Run these commands from the workspace root with Vue 3.5+. The GitHub branch and its automatic source archives include four local ESM packages and three field libraries in source form under `packages/`. Each core package provides `index.js` and `index.d.ts`. The example runs in `playground/`.
+To run the Playground or edit field source, use these commands at the community repository root. The Playground uses four local ESM core packages and three field libraries from source under `packages/`.
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-Register the field definitions shared by the designer and the business page in `src/form-fields.ts`.
+In your own Vue app, install the designer and fill-page dependencies above. Register the field definitions shared by the designer and the business page in `src/form-fields.ts`.
 
 ```ts
 import {

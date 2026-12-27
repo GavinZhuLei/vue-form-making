@@ -20,29 +20,7 @@ export const buttonGroupField = defineField<ButtonGroupFieldProps>({
   component: ButtonGroupControl,
   printComponent: false,
   bindable: false,
-  actionArea: {
-    button: {
-      component: buttonField.component,
-      defaultProps: {
-        label: buttonField.defaultSchema.props.label ?? '',
-        variant: 'outline',
-        shape: 'default',
-      },
-      propsConfig: buttonField.design?.propsConfig ?? {},
-    },
-    propsConfig: {
-      shape: {
-        ...buttonField.design?.propsConfig?.shape,
-        setterProps: {
-          defaultValue: 'default',
-          options: [
-            { label: buttonT('shape.default'), value: 'default' },
-            { label: buttonT('shape.round'), value: 'round' },
-          ],
-        },
-      },
-    },
-  },
+  actionArea: true,
   defaultSchema: {
     meta: {},
     props: { orientation: 'horizontal' },
@@ -55,6 +33,26 @@ export const buttonGroupField = defineField<ButtonGroupFieldProps>({
     ],
   },
   design: {
+    actionAreaConfig: {
+      defaultProps: {
+        label: buttonField.defaultSchema.props.label ?? '',
+        variant: 'outline',
+        shape: 'default',
+      },
+      propsConfig: {
+        ...buttonField.design?.propsConfig,
+        shape: {
+          ...buttonField.design?.propsConfig?.shape,
+          setterProps: {
+            defaultValue: 'default',
+            options: [
+              { label: buttonT('shape.default'), value: 'default' },
+              { label: buttonT('shape.round'), value: 'round' },
+            ],
+          },
+        },
+      },
+    },
     propsConfig: {
       orientation: {
         label: t('orientation'),

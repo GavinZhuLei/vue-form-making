@@ -4,27 +4,27 @@
 
 ## `defineField()`
 
-从 `@form-making/core` 导入。`defineField<Props, Comp, Events, Styles, ContainerStyles>(definition)` 返回同形状的 `FieldDefinition` 并保留泛型提示。`type`、`title`、`component` 和 `defaultSchema` 必填。先查[内置能力](../../catalog.md)和宿主注册表，确保每份 `fields` 中的 `type` 唯一。
+从 `@form-making/core` 导入。`defineField<Props, Comp, Events, Styles, ContainerStyles>(definition)` 返回同形状的 `FieldDefinition` 并保留泛型提示。`type`、`title`、`component` 必填。`defaultSchema` 与 `design` 独立可选，从物料库新增字段需要模板。先查[内置能力](../../catalog.md)和宿主注册表，确保每份 `fields` 中的 `type` 唯一。
 
-| 字段定义成员                         | 类型和行为                                                                                                                                                                                               |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`、`title`                      | `string`。`type` 用于匹配 Schema；`title` 用于展示，支持延迟文案。                                                                                                                                       |
-| `component`                          | 字段的基础 Vue 控件，省略移动端或画布分支时复用。                                                                                                                                                        |
-| `defaultSchema`                      | 生成实例的无 ID 模板。外层 `type` 取自字段定义，详细规则见下文。                                                                                                                                         |
-| `valueType`                          | `'string' \| 'boolean' \| 'number' \| 'object'`，或 `(node) => FieldValueType`。默认 `string`，复杂对象和数组用 `object`。                                                                               |
-| `validateValue(value, node)`         | 可选同步布尔检查，验证实际值的形状。                                                                                                                                                                     |
-| `validateStructure(node)`            | 可选同步结构检查，返回 `string[]`，空数组表示通过。                                                                                                                                                      |
-| `icon`                               | `FieldIcon`，取 `{ kind: 'component', component, props? }` 或 `{ kind: 'image', src, alt? }`。                                                                                                           |
-| `canvasComponent`、`mobileComponent` | `canvasComponent` 用于电脑画布。若 `mobileComponent` 已配置，移动画布与移动填写均使用它；否则沿用电脑控件和电脑属性。                                                                                    |
-| `propScopes`                         | `FieldPropScopes<Props>`，按控件属性指定 `FieldPropScope`（`shared`、`pc`、`mobile`），默认 `shared`。设备属性共用同一份 `props` 数据。                                                                  |
-| `bindable`、`formItem`               | 均默认 `true`。分别控制设计器是否允许设置绑定、以及宿主是否包裹 `FormItem`。                                                                                                                             |
-| `events`                             | `{ [key]: { label, componentEvent } }`，定义可配置事件及它对应的控件 Vue 事件名。实例动作保存于 `node.events`。                                                                                          |
-| `design`                             | 可选 `FieldDesign`，配置属性区、校验、样式、操作和分区。                                                                                                                                                 |
-| `allowedParents`、`allowedChildren`  | 约束直接父子关系，两边须同时满足。省略或空数组表示不限。`allowedChildren` 也可为 `(child: FieldChildCandidate) => boolean`。                                                                             |
-| `sortableHost`                       | `#id` 或 `.class`，用于让容器本身或其直接子元素承接默认插槽投放。省略时用框架生成的投放区。                                                                                                              |
-| `dragPreview`                        | `{ enter?, leave? }`，跨容器拖入或拖出时可选择 `preserve` 或 `placeholder`；默认保留外观。                                                                                                               |
-| `resolveLayout(context)`             | 返回 `FieldNodeLayout`（`{ class?, style? }`）或 `undefined`。`FieldNodeLayoutContext` 提供 `node`、`parent?`、`index`、`parentWidth?`、`device?`、`surface?`。                                          |
-| `actionArea`                         | 为容器提供操作按钮。`ActionAreaDefinition` 要求 `button`，可设置 `createBy`、`defaultProps`、`propsConfig` 和 `group(props)`。`ActionButtonDefinition` 提供 `component`、`defaultProps`、`propsConfig`。 |
+| 字段定义成员                                | 类型和行为                                                                                                                                                      |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`、`title`                             | `string`。`type` 用于匹配 Schema；`title` 用于展示，支持延迟文案。                                                                                              |
+| `component`                                 | 字段的基础 Vue 控件，省略移动端或画布分支时复用。                                                                                                               |
+| `defaultSchema`                             | 生成实例的无 ID 模板。外层 `type` 取自字段定义，详细规则见下文。                                                                                                |
+| `valueType`                                 | `'string' \| 'boolean' \| 'number' \| 'object'`，或 `(node) => FieldValueType`。默认 `string`，复杂对象和数组用 `object`。                                      |
+| `validateValue(value, node)`                | 可选同步布尔检查，验证实际值的形状。                                                                                                                            |
+| `validateStructure(node)`                   | 可选同步结构检查，返回 `string[]`，空数组表示通过。                                                                                                             |
+| `icon`                                      | `FieldIcon`，取 `{ kind: 'component', component, props? }` 或 `{ kind: 'image', src, alt? }`。                                                                  |
+| `design.canvasComponent`、`mobileComponent` | `design.canvasComponent` 用于电脑画布。若 `mobileComponent` 已配置，移动画布与移动填写均使用它；否则沿用电脑控件和电脑属性。                                    |
+| `propScopes`                                | `FieldPropScopes<Props>`，按控件属性指定 `FieldPropScope`（`shared`、`pc`、`mobile`），默认 `shared`。设备属性共用同一份 `props` 数据。                         |
+| `bindable`、`formItem`                      | 均默认 `true`。分别控制设计器是否允许设置绑定、以及宿主是否包裹 `FormItem`。                                                                                    |
+| `events`                                    | `{ [key]: { label, componentEvent } }`，定义可配置事件及它对应的控件 Vue 事件名。实例动作保存于 `node.events`。                                                 |
+| `design`                                    | 可选 `FieldDesign`，配置属性区、校验、样式、操作和分区。                                                                                                        |
+| `allowedParents`、`allowedChildren`         | 约束直接父子关系，两边须同时满足。省略或空数组表示不限。`allowedChildren` 也可为 `(child: FieldChildCandidate) => boolean`。                                    |
+| `design.sortableHost`                       | `#id` 或 `.class`，用于让容器本身或其直接子元素承接默认插槽投放。省略时用框架生成的投放区。                                                                     |
+| `design.dragPreview`                        | `{ enter?, leave? }`，跨容器拖入或拖出时可选择 `preserve` 或 `placeholder`；默认保留外观。                                                                      |
+| `resolveLayout(context)`                    | 返回 `FieldNodeLayout`（`{ class?, style? }`）或 `undefined`。`FieldNodeLayoutContext` 提供 `node`、`parent?`、`index`、`parentWidth?`、`device?`、`surface?`。 |
+| `actionArea`                                | 设为 `true` 启用操作区。控件自行渲染按钮，`design.actionAreaConfig`（`ActionAreaConfig`）提供新增、编辑与分组配置。                                             |
 
 控件用 `modelValue` 和 `update:modelValue` 交互，向实际输入透传 `id`、`aria-describedby`、禁用、只读与校验状态。宿主负责 `FormItem`。组件定义可用普通常量、`markRaw()` 或 `shallowRef()` 管理。`FieldDevice` 为 `pc` 或 `mobile`。`resolveFieldControlProps(node, { definition?, device? })` 构造控件属性，过滤初始化值、公共禁用、数据源元数据及不适用的设备属性。`resolveFieldPresentation(definition, device)` 返回组件和有效设备，`isFieldPropApplicable(name, definition, device)` 判定单项属性。
 

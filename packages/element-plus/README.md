@@ -6,18 +6,15 @@ Use Element Plus fields in your Vue application. Each definition works with both
 
 This package provides input, selection, date, and time fields, as well as cards, inline subforms, and card subforms. Available definitions are exposed through the package's public exports.
 
-## Install from source
-
-This field library is provided as source in `packages/element-plus` in the main and community repositories. All three field libraries use local workspace source.
-
-Install dependencies and start the example from the repository root:
+## Install
 
 ```sh
-pnpm install
-pnpm --filter playground dev
+pnpm add @form-making/renderer @form-making/element-plus vue@^3.5.0
 ```
 
-Select Element Plus in the example. Workspace applications reference the local field package with `"@form-making/element-plus": "workspace:*"` and use the repository's Vite and TypeScript source resolution settings. Standalone projects need the field sources and matching build configuration, or a package they build themselves.
+Form printing is available only in the full edition. The printing behavior described below applies to that edition.
+
+To edit field source, run `pnpm install` and `pnpm dev` at the [community workspace](https://github.com/GavinZhuLei/vue-form-making/tree/v4) root and select the library in the Playground.
 
 ## Render a form
 

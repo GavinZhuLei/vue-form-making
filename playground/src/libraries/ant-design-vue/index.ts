@@ -21,9 +21,11 @@ import {
   switchField,
   cascaderField,
   treeSelectField,
+  paginationField,
   sliderField,
   rateField,
   alertField,
+  dividerField,
   buttonField,
 } from '@form-making/ant-design-vue'
 import {
@@ -65,10 +67,12 @@ export const config = defineConfig({
     switchField,
     cascaderField,
     treeSelectField,
+    paginationField,
     sliderField,
     rateField,
     textField,
     alertField,
+    dividerField,
     buttonField,
   ],
   actions: builtinActions,
@@ -96,6 +100,7 @@ export const config = defineConfig({
         'switch',
         'cascader',
         'treeSelect',
+        'pagination',
         'slider',
         'rate',
       ],
@@ -103,7 +108,7 @@ export const config = defineConfig({
     {
       key: 'general',
       title: paletteT('palette.general'),
-      fields: ['text', 'alert', 'button'],
+      fields: ['text', 'alert', 'divider', 'button'],
     },
     {
       key: 'sub-form',

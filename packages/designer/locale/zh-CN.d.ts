@@ -1,4 +1,4 @@
-/*! @form-making/designer v4.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/designer v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
 declare const zhCN: {
     designer: {
         community: {
@@ -446,6 +446,17 @@ declare const zhCN: {
             click: string;
         };
         event: {
+            propertyName: string;
+            propertyValue: string;
+            addProperty: string;
+            invalidProperty: string;
+            fixedArg: string;
+            expressionArg: string;
+            addArg: string;
+            removeArg: string;
+            argument: string;
+            selectMethod: string;
+            noMethods: string;
             formReady: string;
             formReset: string;
             formChange: string;
@@ -711,6 +722,7 @@ declare const zhCN: {
             };
             advanced: {
                 cssLabel: string;
+                emptyDeclarations: string;
                 cssOnlyValue: string;
                 cssHint: string;
                 cssExample: string;
@@ -835,6 +847,10 @@ declare const zhCN: {
             add: string;
         };
         validator: {
+            addRule: string;
+            removeRule: string;
+            emptyRules: string;
+            selectTarget: string;
             required: string;
             pattern: string;
             min: string;
@@ -939,6 +955,18 @@ declare const zhCN: {
             readonly empty: "\u6682\u65E0\u6570\u636E";
             readonly remove: "\u79FB\u9664";
             readonly more: "\u66F4\u591A";
+        };
+        readonly pagination: {
+            readonly label: "\u5206\u9875";
+            readonly previous: "\u4E0A\u4E00\u9875";
+            readonly next: "\u4E0B\u4E00\u9875";
+            readonly page: "\u7B2C {page} \u9875";
+            readonly more: "\u66F4\u591A\u9875\u7801";
+            readonly total: "\u5171 {total} \u6761";
+            readonly pageSize: "\u6BCF\u9875\u6761\u6570";
+            readonly perPage: "{size} \u6761/\u9875";
+            readonly jump: "\u8DF3\u81F3";
+            readonly suffix: "\u9875";
         };
         readonly dialog: {
             readonly title: "\u5BF9\u8BDD\u6846";

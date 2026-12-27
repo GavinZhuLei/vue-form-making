@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { defineField, useFieldLocale } from '@form-making/core'
 import {
   focusValueEvents,
@@ -50,6 +51,7 @@ export const selectField = defineField<SelectFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: { focus: methods.focus, blur: methods.blur },
     propsConfig: {
       options: { label: '', section: 'opts', setterProps: { showDescription: false } },
       placeholder: { label: t('props.placeholder'), setter: 'text' },

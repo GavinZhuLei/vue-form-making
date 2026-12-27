@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { defineField, useFieldLocale } from '@form-making/core'
 import { valueEvents } from '@form-making/renderer/shared'
 import { Star } from 'lucide-vue-next'
@@ -32,6 +33,10 @@ export const rateField = defineField<RateFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      setCurrentValue: methods.setCurrentValue,
+      resetCurrentValue: methods.resetCurrentValue,
+    },
     propsConfig: {
       max: { label: t('props.max'), setter: 'number' },
       allowHalf: { label: t('props.allowHalf'), setter: 'boolean' },

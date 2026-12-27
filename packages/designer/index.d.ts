@@ -1,4 +1,4 @@
-/*! @form-making/designer v4.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/designer v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
 import * as vue from 'vue';
 import { Component, Ref, ComputedRef } from 'vue';
 import { FormSchema, ValidateResult, DesignerConfig, IconCatalog, HttpDataSource, FieldEventAction, FieldNode, ActionTarget, FieldDefinition, ScriptApiRegistry, ActionDefinition, ExpressionFunctionDefinition, FieldPosition, FieldContainerPatch, ValidatorRule, FieldState, FormStyleSheet, DataSource, FieldIcon, ExpressionContext, ExpressionValue, ExpressionEvaluationOptions } from '@form-making/core';
@@ -328,6 +328,8 @@ type __VLS_Props$5 = {
     size?: 'xs' | 'sm' | 'md' | 'lg';
     trim?: boolean;
     allowEmpty?: boolean;
+    /** 失焦时拒绝与其他配置冲突的值，恢复上次提交的内容。 */
+    excludedValues?: readonly string[];
     disabled?: boolean;
 };
 declare const __VLS_export$8: vue.DefineComponent<__VLS_Props$5, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
@@ -344,6 +346,7 @@ declare const __VLS_export$8: vue.DefineComponent<__VLS_Props$5, {}, {}, {}, {},
     trim: boolean;
     modelValue: string | number;
     allowEmpty: boolean;
+    excludedValues: readonly string[];
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
 declare const _default$8: typeof __VLS_export$8;
 

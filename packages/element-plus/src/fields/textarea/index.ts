@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { defineField, useFieldLocale } from '@form-making/core'
 import { focusValueEvents } from '@form-making/renderer/shared'
 import { AlignLeft } from 'lucide-vue-next'
@@ -31,6 +32,13 @@ export const textareaField = defineField<TextareaFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      select: methods.select,
+      clear: methods.clear,
+      resizeTextarea: methods.resizeTextarea,
+    },
     propsConfig: {
       placeholder: { label: t('props.placeholder'), setter: 'text' },
       rows: { label: t('props.rows'), setter: 'number', setterProps: { min: 1, integer: true } },

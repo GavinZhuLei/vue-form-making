@@ -1,18 +1,18 @@
-/*! @form-making/core v4.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
-import { S as ScriptRuntime, H as HttpScriptResponse, F as FormScriptApi } from './types/uE7XCUiQ.js';
-export { a as FieldConfigResult, b as FieldEventFormApi, c as FieldTarget, d as FormApi, e as HttpScriptError, f as HttpScriptRequest, g as ScriptApiEntry, h as ScriptApiFunctionEntry, i as ScriptApiParameter, j as ScriptApiRegistry, k as ScriptApiValueEntry, l as ScriptContextDefinition, m as ScriptExecutionError, n as ScriptExecutionErrorCode, o as ScriptExecutionInput, p as ScriptExecutor, q as ScriptParameterDefinition, r as ScriptStage, s as ScriptValuePath, t as createFieldEventFormApi, u as createFormApi, v as createFormApiDefinition, w as defineScriptApi } from './types/uE7XCUiQ.js';
+/*! @form-making/core v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+import { S as ScriptRuntime, H as HttpScriptResponse, F as FormScriptApi } from './types/kwn-OxXC.js';
+export { a as FieldConfigResult, b as FieldEventFormApi, c as FieldTarget, d as FormApi, e as HttpScriptError, f as HttpScriptRequest, g as ScriptApiEntry, h as ScriptApiFunctionEntry, i as ScriptApiParameter, j as ScriptApiRegistry, k as ScriptApiValueEntry, l as ScriptContextDefinition, m as ScriptExecutionError, n as ScriptExecutionErrorCode, o as ScriptExecutionInput, p as ScriptExecutor, q as ScriptParameterDefinition, r as ScriptStage, s as ScriptValuePath, t as createFieldEventFormApi, u as createFormApi, v as createFormApiDefinition, w as defineScriptApi } from './types/kwn-OxXC.js';
 import { J as JsonValue } from './types/BfCWZK7u.js';
 import { z } from 'zod';
-import { E as ExpressionFunctionDefinition, A as ActionDefinition, a as ActionExecutionContext, b as ActionRuntimeDefinition, c as ExpressionContext, d as ExpressionEngine, e as ExpressionVariableDefinition } from './types/xy8rR5VI.js';
-export { f as ActionEditorContext, g as ActionParameterContext, h as ActionParameterDefinition, i as ActionParams, j as ActionTarget, k as ActionValidationContext, l as ActionValidationMessage, m as ExpressionAnalysis, n as ExpressionDiagnostic, o as ExpressionDiagnosticCode, p as ExpressionEvaluationOptions, q as ExpressionEvaluationResult, r as ExpressionFunctionContext, s as ExpressionParameterDefinition, t as ExpressionReference, u as ExpressionType, v as ExpressionValue, w as defineAction, x as validateActionParams } from './types/xy8rR5VI.js';
+import { E as ExpressionFunctionDefinition, F as FieldDefinition, S as StyleSystemConfig, a as FieldDevice, b as ExpressionVariableDefinition } from './types/B9AqT4QM.js';
+export { A as ActionAreaConfig, B as BuiltinSectionAnchorKey, c as BuiltinSectionKey, C as ContainerSummaryColumn, d as CssProperties, e as ExpressionAnalysis, f as ExpressionContext, g as ExpressionDiagnostic, h as ExpressionDiagnosticCode, i as ExpressionEngine, j as ExpressionEvaluationOptions, k as ExpressionEvaluationResult, l as ExpressionFunctionContext, m as ExpressionParameterDefinition, n as ExpressionReference, o as ExpressionType, p as ExpressionValue, q as FIELD_CONTAINER_CONTEXT_KEY, r as FieldChildCandidate, s as FieldChildrenVirtualization, t as FieldContainerContext, u as FieldContainerDesignContext, v as FieldContainerPatch, w as FieldContainerRecord, x as FieldContainerSlotProps, y as FieldDesign, z as FieldIcon, D as FieldNodeLayout, G as FieldNodeLayoutContext, H as FieldPrintProps, I as FieldPropScope, J as FieldPropScopes, K as FieldValueType, L as FieldVirtualizationContext, P as PanelConfig, M as PanelConfigContext, N as PanelConfigDomain, O as PanelConfigEntry, Q as PanelConfigResolvable, R as PanelConfigResolver, T as PanelSectionKey, U as PanelSetterPropValue, V as PanelSetterProps, W as PropSection, X as SectionPlacement, Y as SetterComponent, Z as StyleGroupDefinition, _ as StylePanelConfig, $ as StylePanelConfigEntry, a0 as StylePropertyDefinition, a1 as StylePropertyEditor, a2 as StyleTarget, a3 as ValidatorDesignItem, a4 as ValidatorsConfig, a5 as collectContainerSummaryFields, a6 as defineField, a7 as defineFieldDesign, a8 as validateFieldChildren } from './types/B9AqT4QM.js';
+import { A as ActionDefinition, a as ActionExecutionContext, b as ActionRuntimeDefinition } from './types/DY98wX-j.js';
+export { c as ActionEditorContext, d as ActionParameterContext, e as ActionParameterDefinition, f as ActionParams, g as ActionTarget, h as ActionValidationContext, i as ActionValidationMessage, j as createExpressionEngine, k as defineAction, l as defineExpressionFunction, v as validateActionParams } from './types/DY98wX-j.js';
 import { Component } from 'vue';
-import { F as FieldDefinition, S as StyleSystemConfig, a as FieldDevice } from './types/Bsf4-Z7d.js';
-export { A as ActionAreaDefinition, b as ActionButtonDefinition, B as BuiltinSectionAnchorKey, c as BuiltinSectionKey, C as ContainerSummaryColumn, d as CssProperties, e as FIELD_CONTAINER_CONTEXT_KEY, f as FieldChildCandidate, g as FieldChildrenVirtualization, h as FieldContainerContext, i as FieldContainerDesignContext, j as FieldContainerPatch, k as FieldContainerRecord, l as FieldContainerSlotProps, m as FieldDesign, n as FieldIcon, o as FieldNodeLayout, p as FieldNodeLayoutContext, q as FieldPrintProps, r as FieldPropScope, s as FieldPropScopes, t as FieldValueType, u as FieldVirtualizationContext, P as PanelConfig, v as PanelConfigContext, w as PanelConfigDomain, x as PanelConfigEntry, y as PanelConfigResolvable, z as PanelConfigResolver, D as PanelSectionKey, E as PanelSetterPropValue, G as PanelSetterProps, H as PropSection, I as SectionPlacement, J as SetterComponent, K as StyleGroupDefinition, L as StylePanelConfig, M as StylePanelConfigEntry, N as StylePropertyDefinition, O as StylePropertyEditor, Q as StyleTarget, V as ValidatorDesignItem, R as ValidatorsConfig, T as collectContainerSummaryFields, U as defineField, W as defineFieldDesign, X as validateFieldChildren } from './types/Bsf4-Z7d.js';
 import { E as EventSource, F as FieldEventConfig, a as FormSchema, V as ValidatorRule, b as FieldNode, c as FormConfig, d as FieldEventAction } from './types/1eLsH6l8.js';
 export { A as ActionButton, e as FORM_EVENT_NAMES, f as FieldDynamicValue, g as FieldMeta, h as FieldNodeTemplate, i as FieldPosition, j as FieldPositionAnchor, k as FieldState, l as FormContentAlign, m as FormContentJustify, n as FormEventName, o as FormEvents, p as FormLabelAlign, q as FormLabelWidth, r as FormSize, s as FormStyleClass, t as FormStyleSheet, u as isFieldEventConfig } from './types/1eLsH6l8.js';
 import { LocaleMessageDictionary, DeepPartialMessages, LocaleTranslate } from './internal/locale.js';
 import { $ZodIssue } from 'zod/v4/core';
-export { c as compileFormStyleChunks, a as compileFormStyleSheet, r as resolveLocalStyleClass, s as serializeStyleDeclarations, b as styleSheetInlineStyles } from './types/B_1aAVE1.js';
+export { c as compileFormStyleChunks, a as compileFormStyleSheet, r as resolveLocalStyleClass, s as serializeStyleDeclarations, b as styleSheetInlineStyles } from './types/CVNjogre.js';
 import 'csstype';
 
 type ConfigValue<T extends string = string> = {
@@ -287,7 +287,7 @@ interface PaletteGroupDefinition {
     title: string;
     /** lucide 图标的 PascalCase 名称。 */
     icon?: string;
-    /** 按数组顺序展示字段类型；未列出的字段不会出现在物料库，但仍可被渲染。 */
+    /** 按数组顺序展示具有 defaultSchema 的字段；未列出或没有模板的字段仍可渲染。 */
     fields: string[];
 }
 interface DesignerConfig {
@@ -519,12 +519,12 @@ declare function resolveFieldControlProps(node: FieldNode, options?: {
     device?: FieldDevice;
 }): Record<string, unknown>;
 
-type PresentationDefinition = Pick<FieldDefinition, 'component' | 'mobileComponent' | 'canvasComponent' | 'propScopes'>;
+type PresentationDefinition = Pick<FieldDefinition, 'component' | 'mobileComponent' | 'design' | 'propScopes'>;
 /** 组件版本、画布实现与属性过滤必须使用同一条回退规则。 */
 declare function resolveFieldPresentation(definition: PresentationDefinition, device: FieldDevice): {
     device: FieldDevice;
     component: unknown;
-    canvasComponent: unknown;
+    readonly canvasComponent: unknown;
 };
 /** 只判断配置属性的适用范围，宿主协议属性仍由各宿主统一管理。 */
 declare function isFieldPropApplicable(name: string, definition: PresentationDefinition | undefined, device: FieldDevice): boolean;
@@ -576,9 +576,6 @@ interface ActionExecutor<Form extends FormScriptApi = FormScriptApi> {
 /** 每个调用方拥有独立能力列表；重复标识直接报错。 */
 declare function createActionExecutor<Form extends FormScriptApi = FormScriptApi>(actions?: readonly ActionRuntimeDefinition<object, Form>[], options?: ActionExecutorOptions): ActionExecutor<Form>;
 
-declare function defineExpressionFunction<const T extends ExpressionFunctionDefinition>(definition: T): T;
-declare function createExpressionEngine(context: ExpressionContext): ExpressionEngine;
-
 /** 表单只是变量来源之一；通用编辑器和引擎不读取 Schema。 */
 declare function createFormExpressionVariables(options: {
     schema: FormSchema;
@@ -586,5 +583,5 @@ declare function createFormExpressionVariables(options: {
     root?: string;
 }): ExpressionVariableDefinition[];
 
-export { ActionDefinition, ActionExecutionContext, ActionRuntimeDefinition, EventSource, ExpressionContext, ExpressionEngine, ExpressionFunctionDefinition, ExpressionVariableDefinition, FieldDefinition, FieldDevice, FieldEventAction, FieldEventConfig, FieldNode, FormConfig, FormSchema, FormScriptApi, HttpScriptResponse, JsonValue, OptionDataSourceError, SchemaValidationError, ScriptRuntime, StyleSystemConfig, VALIDATOR_KIND_ORDER, ValidatorRule, collectEventBindings, createActionExecutor, createDataSourceId, createDataSourceResolver, createExpressionEngine, createFieldId, createFormExpressionVariables, createInitialFormValues, createSubmitPayload, defineConfig, defineExpressionFunction, defineFieldLocale, defineIcons, defineMessages, extractData, hasRequiredValidator, inspectOptionsData, isFieldPropApplicable, mapOptionsData, normalizeValidators, parseDataPath, readEventConfig, resolveContainerStyles, resolveFieldControlProps, resolveFieldPresentation, resolveFieldStyles, resolveFormStyles, updateEventConfig, useFieldLocale, validateSchema };
+export { ActionDefinition, ActionExecutionContext, ActionRuntimeDefinition, EventSource, ExpressionFunctionDefinition, ExpressionVariableDefinition, FieldDefinition, FieldDevice, FieldEventAction, FieldEventConfig, FieldNode, FormConfig, FormSchema, FormScriptApi, HttpScriptResponse, JsonValue, OptionDataSourceError, SchemaValidationError, ScriptRuntime, StyleSystemConfig, VALIDATOR_KIND_ORDER, ValidatorRule, collectEventBindings, createActionExecutor, createDataSourceId, createDataSourceResolver, createFieldId, createFormExpressionVariables, createInitialFormValues, createSubmitPayload, defineConfig, defineFieldLocale, defineIcons, defineMessages, extractData, hasRequiredValidator, inspectOptionsData, isFieldPropApplicable, mapOptionsData, normalizeValidators, parseDataPath, readEventConfig, resolveContainerStyles, resolveFieldControlProps, resolveFieldPresentation, resolveFieldStyles, resolveFormStyles, updateEventConfig, useFieldLocale, validateSchema };
 export type { ActionExecutor, ActionExecutorOptions, BuiltinValidatorKind, ConfigValue, DataSource, DataSourceBase, DataSourceExecutionResult, DataSourceOption, DataSourceProvider, DataSourceResolver, DesignerConfig, EventBinding, FieldLocaleDefinition, HttpBody, HttpDataSource, IconCatalog, IconOption, OptionDataErrorCode, OptionPropertySuggestion, OptionsDataInspection, OptionsDataSource, OptionsDataSourceMapping, OptionsMode, PaletteGroupDefinition, RequestEntry, ResolvedOptionsData, ResolvedStyles, SchemaIssue, ScriptHandler, StaticDataSource, ValidateResult };

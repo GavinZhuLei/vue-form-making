@@ -15,7 +15,7 @@ export const cardField = defineField<CardFieldProps>({
   component: CardControl,
   printComponent: CardPrint,
   formItem: false,
-  actionArea: cardActionArea,
+  actionArea: true,
   valueType: 'object',
   validateValue: isObjectRecord,
   virtualization: { children: 'list' },
@@ -36,6 +36,7 @@ export const cardField = defineField<CardFieldProps>({
     children: [],
   },
   design: {
+    actionAreaConfig: cardActionArea,
     stylesConfig: { padding: { visible: false } },
     propsConfig: {
       title: { label: t('title'), setter: 'text' },

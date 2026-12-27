@@ -29,13 +29,6 @@ export function createSubFormField(
       component: options.icon,
     },
     component,
-    ...(variant !== 'card'
-      ? { canvasComponent: options.canvasComponent ?? createSubFormCanvas('inline') }
-      : {}),
-    ...(variant === 'inline' ? { sortableHost: '.fm-sub-form-columns' as const } : {}),
-    ...(variant === 'inline'
-      ? { dragPreview: { enter: 'placeholder' as const, leave: 'placeholder' as const } }
-      : {}),
     events: valueEvents,
     ...(variant === 'inline'
       ? {
@@ -66,6 +59,13 @@ export function createSubFormField(
       ...(variant === 'inline' ? { containerStyles: { padding: 0 } } : {}),
     },
     design: {
+      ...(variant !== 'card'
+        ? { canvasComponent: options.canvasComponent ?? createSubFormCanvas('inline') }
+        : {}),
+      ...(variant === 'inline' ? { sortableHost: '.fm-sub-form-columns' as const } : {}),
+      ...(variant === 'inline'
+        ? { dragPreview: { enter: 'placeholder' as const, leave: 'placeholder' as const } }
+        : {}),
       ...(variant === 'inline' ? { containerStylesConfig: false as const } : {}),
       validatorsConfig: { required: true, minItems: true, maxItems: true, custom: true },
       propsConfig: {

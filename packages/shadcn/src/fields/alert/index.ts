@@ -1,4 +1,4 @@
-import { Info } from 'lucide-vue-next'
+import { TriangleAlert } from 'lucide-vue-next'
 import { defineField, useFieldLocale } from '@form-making/core'
 import { Select, type AlertType } from '@form-making/ui'
 import AlertControl from './AlertControl.vue'
@@ -20,7 +20,7 @@ const { t } = useFieldLocale(alertLocale)
 export const alertField = defineField<AlertFieldProps>({
   type: 'alert',
   title: t('title'),
-  icon: { kind: 'component', component: Info },
+  icon: { kind: 'component', component: TriangleAlert },
   component: AlertControl,
   printComponent: AlertPrint,
   bindable: false,

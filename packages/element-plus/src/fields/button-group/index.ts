@@ -29,13 +29,7 @@ export const buttonGroupField = defineField<ButtonGroupFieldProps>({
   component: ButtonGroupControl,
   printComponent: false,
   bindable: false,
-  actionArea: {
-    button: {
-      component: buttonField.component,
-      defaultProps: buttonDefaultProps,
-      propsConfig: buttonPropsConfig,
-    },
-  },
+  actionArea: true,
   defaultSchema: {
     meta: {},
     props: { direction: 'horizontal' },
@@ -48,6 +42,7 @@ export const buttonGroupField = defineField<ButtonGroupFieldProps>({
     ],
   },
   design: {
+    actionAreaConfig: { defaultProps: buttonDefaultProps, propsConfig: buttonPropsConfig },
     propsConfig: {
       direction: {
         label: t('direction'),

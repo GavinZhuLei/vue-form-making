@@ -1,4 +1,4 @@
-/*! @form-making/ui v1.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/ui v1.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
 import * as vue from 'vue';
 import { InjectionKey, Ref, VNodeChild, StyleValue, HTMLAttributes, Component, ObjectDirective, ComputedRef } from 'vue';
 import * as class_variance_authority_types from 'class-variance-authority/types';
@@ -19,7 +19,7 @@ type ButtonVariant = NonNullable<VariantProps<typeof buttonStyles>['variant']>;
 type ButtonSize = NonNullable<VariantProps<typeof buttonStyles>['size']>;
 type ButtonShape = NonNullable<VariantProps<typeof buttonStyles>['shape']>;
 
-type __VLS_Props$1o = {
+type __VLS_Props$1v = {
     variant?: ButtonVariant;
     /** xs/sm/md/lg 分别为 24/28/32/36px；不传时取 ConfigProvider 的尺寸，默认 md。 */
     size?: ButtonSize;
@@ -44,10 +44,10 @@ type __VLS_Props$1o = {
     class?: string;
 };
 declare var __VLS_13: {};
-type __VLS_Slots$1$ = {} & {
+type __VLS_Slots$23 = {} & {
     default?: (props: typeof __VLS_13) => any;
 };
-declare const __VLS_base$1$: vue.DefineComponent<__VLS_Props$1o, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1o> & Readonly<{}>, {
+declare const __VLS_base$23: vue.DefineComponent<__VLS_Props$1v, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1v> & Readonly<{}>, {
     loading: boolean;
     ariaLabel: string;
     variant: ButtonVariant;
@@ -61,10 +61,10 @@ declare const __VLS_base$1$: vue.DefineComponent<__VLS_Props$1o, {}, {}, {}, {},
     ariaPressed: boolean | "true" | "false";
     iconOnly: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2k: __VLS_WithSlots$1$<typeof __VLS_base$1$, __VLS_Slots$1$>;
-declare const _default$2j: typeof __VLS_export$2k;
+declare const __VLS_export$2x: __VLS_WithSlots$23<typeof __VLS_base$23, __VLS_Slots$23>;
+declare const _default$2w: typeof __VLS_export$2x;
 
-type __VLS_WithSlots$1$<T, S> = T & {
+type __VLS_WithSlots$23<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -85,42 +85,42 @@ interface ButtonGroupSeparatorProps {
     class?: string;
 }
 
-declare var __VLS_1$o: {};
-type __VLS_Slots$1_ = {} & {
-    default?: (props: typeof __VLS_1$o) => any;
+declare var __VLS_1$q: {};
+type __VLS_Slots$22 = {} & {
+    default?: (props: typeof __VLS_1$q) => any;
 };
-declare const __VLS_base$1_: vue.DefineComponent<ButtonGroupProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<ButtonGroupProps> & Readonly<{}>, {
+declare const __VLS_base$22: vue.DefineComponent<ButtonGroupProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<ButtonGroupProps> & Readonly<{}>, {
     class: string;
     orientation: ButtonGroupOrientation;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2j: __VLS_WithSlots$1_<typeof __VLS_base$1_, __VLS_Slots$1_>;
-declare const _default$2i: typeof __VLS_export$2j;
+declare const __VLS_export$2w: __VLS_WithSlots$22<typeof __VLS_base$22, __VLS_Slots$22>;
+declare const _default$2v: typeof __VLS_export$2w;
 
-type __VLS_WithSlots$1_<T, S> = T & {
+type __VLS_WithSlots$22<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-declare const __VLS_export$2i: vue.DefineComponent<ButtonGroupSeparatorProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<ButtonGroupSeparatorProps> & Readonly<{}>, {
+declare const __VLS_export$2v: vue.DefineComponent<ButtonGroupSeparatorProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<ButtonGroupSeparatorProps> & Readonly<{}>, {
     class: string;
     orientation: ButtonGroupOrientation;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const _default$2h: typeof __VLS_export$2i;
+declare const _default$2u: typeof __VLS_export$2v;
 
 declare var __VLS_8$X: {};
-type __VLS_Slots$1Z = {} & {
+type __VLS_Slots$21 = {} & {
     default?: (props: typeof __VLS_8$X) => any;
 };
-declare const __VLS_base$1Z: vue.DefineComponent<ButtonGroupTextProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<ButtonGroupTextProps> & Readonly<{}>, {
+declare const __VLS_base$21: vue.DefineComponent<ButtonGroupTextProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<ButtonGroupTextProps> & Readonly<{}>, {
     class: string;
     asChild: boolean;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2h: __VLS_WithSlots$1Z<typeof __VLS_base$1Z, __VLS_Slots$1Z>;
-declare const _default$2g: typeof __VLS_export$2h;
+declare const __VLS_export$2u: __VLS_WithSlots$21<typeof __VLS_base$21, __VLS_Slots$21>;
+declare const _default$2t: typeof __VLS_export$2u;
 
-type __VLS_WithSlots$1Z<T, S> = T & {
+type __VLS_WithSlots$21<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -169,13 +169,13 @@ interface InputProps {
     class?: string;
 }
 
-type __VLS_Slots$1Y = {
+type __VLS_Slots$20 = {
     'inline-start'?: () => unknown;
     'inline-end'?: () => unknown;
     'block-start'?: () => unknown;
     'block-end'?: () => unknown;
 };
-declare const __VLS_base$1Y: vue.DefineComponent<InputProps, {
+declare const __VLS_base$20: vue.DefineComponent<InputProps, {
     focus: () => void | undefined;
     blur: () => void | undefined;
     select: () => void | undefined;
@@ -211,10 +211,10 @@ declare const __VLS_base$1Y: vue.DefineComponent<InputProps, {
     blockStart: string;
     blockEnd: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2g: __VLS_WithSlots$1Y<typeof __VLS_base$1Y, __VLS_Slots$1Y>;
-declare const _default$2f: typeof __VLS_export$2g;
+declare const __VLS_export$2t: __VLS_WithSlots$20<typeof __VLS_base$20, __VLS_Slots$20>;
+declare const _default$2s: typeof __VLS_export$2t;
 
-type __VLS_WithSlots$1Y<T, S> = T & {
+type __VLS_WithSlots$20<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -270,16 +270,16 @@ interface ImagePreviewGroupExpose {
 }
 
 declare function openPreview(): void;
-declare var __VLS_1$n: {};
+declare var __VLS_1$p: {};
 declare var __VLS_8$W: {
     progress: number | undefined;
 };
-type __VLS_Slots$1X = {} & {
-    fallback?: (props: typeof __VLS_1$n) => any;
+type __VLS_Slots$1$ = {} & {
+    fallback?: (props: typeof __VLS_1$p) => any;
 } & {
     placeholder?: (props: typeof __VLS_8$W) => any;
 };
-declare const __VLS_base$1X: vue.DefineComponent<ImageProps, {
+declare const __VLS_base$1$: vue.DefineComponent<ImageProps, {
     openPreview: typeof openPreview;
 }, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     preview: () => any;
@@ -302,20 +302,20 @@ declare const __VLS_base$1X: vue.DefineComponent<ImageProps, {
     previewSrc: string;
     previewIndex: number;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2f: __VLS_WithSlots$1X<typeof __VLS_base$1X, __VLS_Slots$1X>;
-declare const _default$2e: typeof __VLS_export$2f;
+declare const __VLS_export$2s: __VLS_WithSlots$1$<typeof __VLS_base$1$, __VLS_Slots$1$>;
+declare const _default$2r: typeof __VLS_export$2s;
 
-type __VLS_WithSlots$1X<T, S> = T & {
+type __VLS_WithSlots$1$<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-declare var __VLS_1$m: {};
-type __VLS_Slots$1W = {} & {
-    default?: (props: typeof __VLS_1$m) => any;
+declare var __VLS_1$o: {};
+type __VLS_Slots$1_ = {} & {
+    default?: (props: typeof __VLS_1$o) => any;
 };
-declare const __VLS_base$1W: vue.DefineComponent<ImagePreviewGroupProps, ImagePreviewGroupExpose, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1_: vue.DefineComponent<ImagePreviewGroupProps, ImagePreviewGroupExpose, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     close: () => any;
     change: (index: number, previous: number) => any;
     open: (index: number) => any;
@@ -327,10 +327,10 @@ declare const __VLS_base$1W: vue.DefineComponent<ImagePreviewGroupProps, ImagePr
     preview: boolean | ImagePreviewOptions;
     items: Array<string | ImagePreviewItem>;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2e: __VLS_WithSlots$1W<typeof __VLS_base$1W, __VLS_Slots$1W>;
-declare const _default$2d: typeof __VLS_export$2e;
+declare const __VLS_export$2r: __VLS_WithSlots$1_<typeof __VLS_base$1_, __VLS_Slots$1_>;
+declare const _default$2q: typeof __VLS_export$2r;
 
-type __VLS_WithSlots$1W<T, S> = T & {
+type __VLS_WithSlots$1_<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -407,7 +407,7 @@ interface UploadProps {
     class?: string;
 }
 
-declare var __VLS_1$l: {};
+declare var __VLS_1$n: {};
 declare var __VLS_8$V: {};
 declare var __VLS_18$1: {};
 declare var __VLS_35$1: {};
@@ -425,8 +425,8 @@ declare var __VLS_41: {
 declare var __VLS_44: {
     file: UploadFile;
 };
-type __VLS_Slots$1V = {} & {
-    'drag-icon'?: (props: typeof __VLS_1$l) => any;
+type __VLS_Slots$1Z = {} & {
+    'drag-icon'?: (props: typeof __VLS_1$n) => any;
 } & {
     trigger?: (props: typeof __VLS_8$V) => any;
 } & {
@@ -440,7 +440,7 @@ type __VLS_Slots$1V = {} & {
 } & {
     'file-extra'?: (props: typeof __VLS_44) => any;
 };
-declare const __VLS_base$1V: vue.DefineComponent<UploadProps, UploadExpose, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1Z: vue.DefineComponent<UploadProps, UploadExpose, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     preview: (file: UploadFile) => any;
     drop: (event: DragEvent) => any;
     download: (file: UploadFile) => any;
@@ -483,10 +483,10 @@ declare const __VLS_base$1V: vue.DefineComponent<UploadProps, UploadExpose, {}, 
     headers: Record<string, string>;
     withCredentials: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2d: __VLS_WithSlots$1V<typeof __VLS_base$1V, __VLS_Slots$1V>;
-declare const _default$2c: typeof __VLS_export$2d;
+declare const __VLS_export$2q: __VLS_WithSlots$1Z<typeof __VLS_base$1Z, __VLS_Slots$1Z>;
+declare const _default$2p: typeof __VLS_export$2q;
 
-type __VLS_WithSlots$1V<T, S> = T & {
+type __VLS_WithSlots$1Z<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -536,7 +536,7 @@ interface AutoCompleteExpose {
     close(): void;
 }
 
-type __VLS_Slots$1U = {
+type __VLS_Slots$1Y = {
     item?: (props: {
         option: AutoCompleteOption;
         index: number;
@@ -555,7 +555,7 @@ type __VLS_Slots$1U = {
     'inline-start'?: () => unknown;
     'inline-end'?: () => unknown;
 };
-declare const __VLS_base$1U: vue.DefineComponent<AutoCompleteProps, AutoCompleteExpose, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
+declare const __VLS_base$1Y: vue.DefineComponent<AutoCompleteProps, AutoCompleteExpose, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
     select: (value: string, option: AutoCompleteOption) => any;
     clear: () => any;
     search: (query: string) => any;
@@ -592,10 +592,10 @@ declare const __VLS_base$1U: vue.DefineComponent<AutoCompleteProps, AutoComplete
     keepPopperSize: boolean;
     inputClass: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2c: __VLS_WithSlots$1U<typeof __VLS_base$1U, __VLS_Slots$1U>;
-declare const _default$2b: typeof __VLS_export$2c;
+declare const __VLS_export$2p: __VLS_WithSlots$1Y<typeof __VLS_base$1Y, __VLS_Slots$1Y>;
+declare const _default$2o: typeof __VLS_export$2p;
 
-type __VLS_WithSlots$1U<T, S> = T & {
+type __VLS_WithSlots$1Y<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -634,13 +634,13 @@ interface NumberInputProps {
     class?: string;
 }
 
-type __VLS_Slots$1T = {
+type __VLS_Slots$1X = {
     'inline-start'?: () => unknown;
     'inline-end'?: () => unknown;
     'block-start'?: () => unknown;
     'block-end'?: () => unknown;
 };
-declare const __VLS_base$1T: vue.DefineComponent<NumberInputProps, {
+declare const __VLS_base$1X: vue.DefineComponent<NumberInputProps, {
     focus: () => void | undefined;
     blur: () => void | undefined;
 }, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
@@ -674,31 +674,31 @@ declare const __VLS_base$1T: vue.DefineComponent<NumberInputProps, {
     step: number;
     restoreDefaultOnEmpty: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2b: __VLS_WithSlots$1T<typeof __VLS_base$1T, __VLS_Slots$1T>;
-declare const _default$2a: typeof __VLS_export$2b;
+declare const __VLS_export$2o: __VLS_WithSlots$1X<typeof __VLS_base$1X, __VLS_Slots$1X>;
+declare const _default$2n: typeof __VLS_export$2o;
 
-type __VLS_WithSlots$1T<T, S> = T & {
+type __VLS_WithSlots$1X<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$1n = {
+type __VLS_Props$1u = {
     for?: string;
     class?: string;
 };
 declare var __VLS_8$U: {};
-type __VLS_Slots$1S = {} & {
+type __VLS_Slots$1W = {} & {
     default?: (props: typeof __VLS_8$U) => any;
 };
-declare const __VLS_base$1S: vue.DefineComponent<__VLS_Props$1n, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1n> & Readonly<{}>, {
+declare const __VLS_base$1W: vue.DefineComponent<__VLS_Props$1u, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1u> & Readonly<{}>, {
     class: string;
     for: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$2a: __VLS_WithSlots$1S<typeof __VLS_base$1S, __VLS_Slots$1S>;
-declare const _default$29: typeof __VLS_export$2a;
+declare const __VLS_export$2n: __VLS_WithSlots$1W<typeof __VLS_base$1W, __VLS_Slots$1W>;
+declare const _default$2m: typeof __VLS_export$2n;
 
-type __VLS_WithSlots$1S<T, S> = T & {
+type __VLS_WithSlots$1W<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -741,7 +741,7 @@ interface FormContext {
 declare const FORM_CONTEXT_KEY: InjectionKey<FormContext>;
 
 /** 仅提供 FormItem 的布局默认值和根元素；数据绑定与校验由调用方处理。 */
-type __VLS_Props$1m = {
+type __VLS_Props$1t = {
     /**
      * 表单级默认 label 定位 + 对齐. 'top' 垂直, 'left' / 'right' 水平.
      * FormItem 未显式传 labelAlign 时生效.
@@ -764,14 +764,14 @@ type __VLS_Props$1m = {
     class?: string;
 };
 declare var __VLS_11$2: {};
-type __VLS_Slots$1R = {} & {
+type __VLS_Slots$1V = {} & {
     default?: (props: typeof __VLS_11$2) => any;
 };
-declare const __VLS_base$1R: vue.DefineComponent<__VLS_Props$1m, {
+declare const __VLS_base$1V: vue.DefineComponent<__VLS_Props$1t, {
     rootEl: vue.Ref<HTMLElement | null, HTMLElement | null>;
 }, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
     submit: (event: Event) => any;
-}, string, vue.PublicProps, Readonly<__VLS_Props$1m> & Readonly<{
+}, string, vue.PublicProps, Readonly<__VLS_Props$1t> & Readonly<{
     onSubmit?: ((event: Event) => any) | undefined;
 }>, {
     size: FormSize;
@@ -782,16 +782,16 @@ declare const __VLS_base$1R: vue.DefineComponent<__VLS_Props$1m, {
     labelWidth: FormLabelWidth;
     tag: "form" | "div";
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$29: __VLS_WithSlots$1R<typeof __VLS_base$1R, __VLS_Slots$1R>;
-declare const _default$28: typeof __VLS_export$29;
+declare const __VLS_export$2m: __VLS_WithSlots$1V<typeof __VLS_base$1V, __VLS_Slots$1V>;
+declare const _default$2l: typeof __VLS_export$2m;
 
-type __VLS_WithSlots$1R<T, S> = T & {
+type __VLS_WithSlots$1V<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$1l = {
+type __VLS_Props$1s = {
     /** 标签的 for 目标及说明文字的 id 前缀；未传时自动生成。 */
     fieldId?: string;
     label?: string;
@@ -825,7 +825,7 @@ type __VLS_Props$1l = {
     /** 追加根节点 class, 常见用途是 grid 表单里改 col-span. */
     class?: string;
 };
-type __VLS_Slots$1Q = {
+type __VLS_Slots$1U = {
     default?: (props: {
         /** 应绑定到控件 id，与标签的 for 对应。 */
         fieldId: string;
@@ -837,7 +837,7 @@ type __VLS_Slots$1Q = {
         size: FormSize;
     }) => unknown;
 };
-declare const __VLS_base$1Q: vue.DefineComponent<__VLS_Props$1l, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1l> & Readonly<{}>, {
+declare const __VLS_base$1U: vue.DefineComponent<__VLS_Props$1s, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1s> & Readonly<{}>, {
     description: string;
     label: string;
     size: FormSize;
@@ -853,10 +853,10 @@ declare const __VLS_base$1Q: vue.DefineComponent<__VLS_Props$1l, {}, {}, {}, {},
     helpText: string;
     labelMinWidth: FormLabelWidth;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$28: __VLS_WithSlots$1Q<typeof __VLS_base$1Q, __VLS_Slots$1Q>;
-declare const _default$27: typeof __VLS_export$28;
+declare const __VLS_export$2l: __VLS_WithSlots$1U<typeof __VLS_base$1U, __VLS_Slots$1U>;
+declare const _default$2k: typeof __VLS_export$2l;
 
-type __VLS_WithSlots$1Q<T, S> = T & {
+type __VLS_WithSlots$1U<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -892,7 +892,7 @@ interface AlertProps {
     class?: string;
 }
 
-type __VLS_Slots$1P = {
+type __VLS_Slots$1T = {
     default?: () => unknown;
     title?: () => unknown;
     description?: () => unknown;
@@ -900,7 +900,7 @@ type __VLS_Slots$1P = {
     action?: () => unknown;
     'close-icon'?: () => unknown;
 };
-declare const __VLS_base$1P: vue.DefineComponent<AlertProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
+declare const __VLS_base$1T: vue.DefineComponent<AlertProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
     close: (value: MouseEvent) => any;
 }, string, vue.PublicProps, Readonly<AlertProps> & Readonly<{
     onClose?: ((value: MouseEvent) => any) | undefined;
@@ -916,65 +916,82 @@ declare const __VLS_base$1P: vue.DefineComponent<AlertProps, {}, {}, {}, {}, vue
     closable: boolean;
     closeText: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$27: __VLS_WithSlots$1P<typeof __VLS_base$1P, __VLS_Slots$1P>;
-declare const _default$26: typeof __VLS_export$27;
+declare const __VLS_export$2k: __VLS_WithSlots$1T<typeof __VLS_base$1T, __VLS_Slots$1T>;
+declare const _default$2j: typeof __VLS_export$2k;
 
-type __VLS_WithSlots$1P<T, S> = T & {
+type __VLS_WithSlots$1T<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$1k = {
+type __VLS_Props$1r = {
+    class?: string;
+};
+declare var __VLS_1$m: {};
+type __VLS_Slots$1S = {} & {
+    default?: (props: typeof __VLS_1$m) => any;
+};
+declare const __VLS_base$1S: vue.DefineComponent<__VLS_Props$1r, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1r> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$2j: __VLS_WithSlots$1S<typeof __VLS_base$1S, __VLS_Slots$1S>;
+declare const _default$2i: typeof __VLS_export$2j;
+
+type __VLS_WithSlots$1S<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$1q = {
+    class?: string;
+};
+declare var __VLS_1$l: {};
+type __VLS_Slots$1R = {} & {
+    default?: (props: typeof __VLS_1$l) => any;
+};
+declare const __VLS_base$1R: vue.DefineComponent<__VLS_Props$1q, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1q> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$2i: __VLS_WithSlots$1R<typeof __VLS_base$1R, __VLS_Slots$1R>;
+declare const _default$2h: typeof __VLS_export$2i;
+
+type __VLS_WithSlots$1R<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$1p = {
     class?: string;
 };
 declare var __VLS_1$k: {};
-type __VLS_Slots$1O = {} & {
+type __VLS_Slots$1Q = {} & {
     default?: (props: typeof __VLS_1$k) => any;
 };
-declare const __VLS_base$1O: vue.DefineComponent<__VLS_Props$1k, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1k> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$26: __VLS_WithSlots$1O<typeof __VLS_base$1O, __VLS_Slots$1O>;
-declare const _default$25: typeof __VLS_export$26;
+declare const __VLS_base$1Q: vue.DefineComponent<__VLS_Props$1p, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1p> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$2h: __VLS_WithSlots$1Q<typeof __VLS_base$1Q, __VLS_Slots$1Q>;
+declare const _default$2g: typeof __VLS_export$2h;
 
-type __VLS_WithSlots$1O<T, S> = T & {
+type __VLS_WithSlots$1Q<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$1j = {
-    class?: string;
+type __VLS_Props$1o = {
+    orientation?: 'horizontal' | 'vertical';
+    decorative?: boolean;
 };
-declare var __VLS_1$j: {};
-type __VLS_Slots$1N = {} & {
-    default?: (props: typeof __VLS_1$j) => any;
-};
-declare const __VLS_base$1N: vue.DefineComponent<__VLS_Props$1j, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1j> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$25: __VLS_WithSlots$1N<typeof __VLS_base$1N, __VLS_Slots$1N>;
-declare const _default$24: typeof __VLS_export$25;
+declare const __VLS_export$2g: vue.DefineComponent<__VLS_Props$1o, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1o> & Readonly<{}>, {
+    orientation: "horizontal" | "vertical";
+    decorative: boolean;
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const _default$2f: typeof __VLS_export$2g;
 
-type __VLS_WithSlots$1N<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
+type __VLS_Props$1n = {
+    orientation?: 'horizontal' | 'vertical';
+    decorative?: boolean;
 };
-
-type __VLS_Props$1i = {
-    class?: string;
-};
-declare var __VLS_1$i: {};
-type __VLS_Slots$1M = {} & {
-    default?: (props: typeof __VLS_1$i) => any;
-};
-declare const __VLS_base$1M: vue.DefineComponent<__VLS_Props$1i, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1i> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$24: __VLS_WithSlots$1M<typeof __VLS_base$1M, __VLS_Slots$1M>;
-declare const _default$23: typeof __VLS_export$24;
-
-type __VLS_WithSlots$1M<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
-};
+declare const __VLS_export$2f: vue.DefineComponent<__VLS_Props$1n, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1n> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const _default$2e: typeof __VLS_export$2f;
 
 type DialogWidth = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 type DialogFooterLayout = 'full' | 'center' | 'left' | 'right';
@@ -1088,7 +1105,7 @@ interface AlertDialogService {
     alert: (options: Omit<AlertDialogOptions, 'showCancel' | 'onCancel'>) => AlertDialogHandle;
 }
 
-type __VLS_Slots$1L = {
+type __VLS_Slots$1P = {
     trigger?: () => unknown;
     media?: () => unknown;
     title?: () => unknown;
@@ -1102,7 +1119,7 @@ type __VLS_Slots$1L = {
         loading: boolean;
     }) => unknown;
 };
-declare const __VLS_base$1L: vue.DefineComponent<AlertDialogProps, DialogExpose, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
+declare const __VLS_base$1P: vue.DefineComponent<AlertDialogProps, DialogExpose, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
     close: () => any;
     cancel: (context: DialogActionContext) => any;
     confirm: (context: DialogActionContext) => any;
@@ -1128,10 +1145,10 @@ declare const __VLS_base$1L: vue.DefineComponent<AlertDialogProps, DialogExpose,
     confirmDisabled: boolean;
     confirmVariant: ButtonVariant;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$23: __VLS_WithSlots$1L<typeof __VLS_base$1L, __VLS_Slots$1L>;
-declare const _default$22: typeof __VLS_export$23;
+declare const __VLS_export$2e: __VLS_WithSlots$1P<typeof __VLS_base$1P, __VLS_Slots$1P>;
+declare const _default$2d: typeof __VLS_export$2e;
 
-type __VLS_WithSlots$1L<T, S> = T & {
+type __VLS_WithSlots$1P<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -1144,73 +1161,73 @@ declare var __VLS_8$T: {
     open: boolean;
     close: () => void;
 };
-type __VLS_Slots$1K = {} & {
+type __VLS_Slots$1O = {} & {
     default?: (props: typeof __VLS_8$T) => any;
 };
-declare const __VLS_base$1K: vue.DefineComponent<AlertDialogProps$1, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1O: vue.DefineComponent<AlertDialogProps$1, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     "update:open": (value: boolean) => any;
 }, string, vue.PublicProps, Readonly<AlertDialogProps$1> & Readonly<{
     "onUpdate:open"?: ((value: boolean) => any) | undefined;
 }>, {
     unmountOnHide: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$22: __VLS_WithSlots$1K<typeof __VLS_base$1K, __VLS_Slots$1K>;
-declare const _default$21: typeof __VLS_export$22;
+declare const __VLS_export$2d: __VLS_WithSlots$1O<typeof __VLS_base$1O, __VLS_Slots$1O>;
+declare const _default$2c: typeof __VLS_export$2d;
 
-type __VLS_WithSlots$1K<T, S> = T & {
+type __VLS_WithSlots$1O<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
 declare var __VLS_8$S: {};
-type __VLS_Slots$1J = {} & {
+type __VLS_Slots$1N = {} & {
     default?: (props: typeof __VLS_8$S) => any;
 };
-declare const __VLS_base$1J: vue.DefineComponent<AlertDialogTriggerProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<AlertDialogTriggerProps> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$21: __VLS_WithSlots$1J<typeof __VLS_base$1J, __VLS_Slots$1J>;
-declare const _default$20: typeof __VLS_export$21;
+declare const __VLS_base$1N: vue.DefineComponent<AlertDialogTriggerProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<AlertDialogTriggerProps> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$2c: __VLS_WithSlots$1N<typeof __VLS_base$1N, __VLS_Slots$1N>;
+declare const _default$2b: typeof __VLS_export$2c;
 
-type __VLS_WithSlots$1J<T, S> = T & {
+type __VLS_WithSlots$1N<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
 declare var __VLS_8$R: {};
-type __VLS_Slots$1I = {} & {
+type __VLS_Slots$1M = {} & {
     default?: (props: typeof __VLS_8$R) => any;
 };
-declare const __VLS_base$1I: vue.DefineComponent<AlertDialogPortalProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<AlertDialogPortalProps> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$20: __VLS_WithSlots$1I<typeof __VLS_base$1I, __VLS_Slots$1I>;
-declare const _default$1$: typeof __VLS_export$20;
+declare const __VLS_base$1M: vue.DefineComponent<AlertDialogPortalProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<AlertDialogPortalProps> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$2b: __VLS_WithSlots$1M<typeof __VLS_base$1M, __VLS_Slots$1M>;
+declare const _default$2a: typeof __VLS_export$2b;
 
-type __VLS_WithSlots$1I<T, S> = T & {
+type __VLS_WithSlots$1M<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$1h = AlertDialogOverlayProps & {
+type __VLS_Props$1m = AlertDialogOverlayProps & {
     class?: string;
     blur?: number;
     local?: boolean;
 };
 declare var __VLS_8$Q: {};
-type __VLS_Slots$1H = {} & {
+type __VLS_Slots$1L = {} & {
     default?: (props: typeof __VLS_8$Q) => any;
 };
-declare const __VLS_base$1H: vue.DefineComponent<__VLS_Props$1h, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1h> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1$: __VLS_WithSlots$1H<typeof __VLS_base$1H, __VLS_Slots$1H>;
-declare const _default$1_: typeof __VLS_export$1$;
+declare const __VLS_base$1L: vue.DefineComponent<__VLS_Props$1m, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1m> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$2a: __VLS_WithSlots$1L<typeof __VLS_base$1L, __VLS_Slots$1L>;
+declare const _default$29: typeof __VLS_export$2a;
 
-type __VLS_WithSlots$1H<T, S> = T & {
+type __VLS_WithSlots$1L<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$1g = AlertDialogContentProps & {
+type __VLS_Props$1l = AlertDialogContentProps & {
     layoutSize?: AlertDialogLayoutSize;
     class?: string;
     style?: StyleValue;
@@ -1220,17 +1237,17 @@ type __VLS_Props$1g = AlertDialogContentProps & {
     portalDisabled?: boolean;
 };
 declare var __VLS_26$1: {};
-type __VLS_Slots$1G = {} & {
+type __VLS_Slots$1K = {} & {
     default?: (props: typeof __VLS_26$1) => any;
 };
-declare const __VLS_base$1G: vue.DefineComponent<__VLS_Props$1g, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1K: vue.DefineComponent<__VLS_Props$1l, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     escapeKeyDown: (event: KeyboardEvent) => any;
     pointerDownOutside: (event: reka_ui.PointerDownOutsideEvent) => any;
     focusOutside: (event: reka_ui.FocusOutsideEvent) => any;
     interactOutside: (event: reka_ui.PointerDownOutsideEvent | reka_ui.FocusOutsideEvent) => any;
     openAutoFocus: (event: Event) => any;
     closeAutoFocus: (event: Event) => any;
-}, string, vue.PublicProps, Readonly<__VLS_Props$1g> & Readonly<{
+}, string, vue.PublicProps, Readonly<__VLS_Props$1l> & Readonly<{
     onEscapeKeyDown?: ((event: KeyboardEvent) => any) | undefined;
     onPointerDownOutside?: ((event: reka_ui.PointerDownOutsideEvent) => any) | undefined;
     onFocusOutside?: ((event: reka_ui.FocusOutsideEvent) => any) | undefined;
@@ -1246,8 +1263,76 @@ declare const __VLS_base$1G: vue.DefineComponent<__VLS_Props$1g, {}, {}, {}, {},
     overlayBlur: number;
     portalTo: string | HTMLElement;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1_: __VLS_WithSlots$1G<typeof __VLS_base$1G, __VLS_Slots$1G>;
-declare const _default$1Z: typeof __VLS_export$1_;
+declare const __VLS_export$29: __VLS_WithSlots$1K<typeof __VLS_base$1K, __VLS_Slots$1K>;
+declare const _default$28: typeof __VLS_export$29;
+
+type __VLS_WithSlots$1K<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$1k = {
+    class?: string;
+};
+declare var __VLS_1$j: {};
+type __VLS_Slots$1J = {} & {
+    default?: (props: typeof __VLS_1$j) => any;
+};
+declare const __VLS_base$1J: vue.DefineComponent<__VLS_Props$1k, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1k> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$28: __VLS_WithSlots$1J<typeof __VLS_base$1J, __VLS_Slots$1J>;
+declare const _default$27: typeof __VLS_export$28;
+
+type __VLS_WithSlots$1J<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$1j = {
+    class?: string;
+};
+declare var __VLS_1$i: {};
+type __VLS_Slots$1I = {} & {
+    default?: (props: typeof __VLS_1$i) => any;
+};
+declare const __VLS_base$1I: vue.DefineComponent<__VLS_Props$1j, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1j> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$27: __VLS_WithSlots$1I<typeof __VLS_base$1I, __VLS_Slots$1I>;
+declare const _default$26: typeof __VLS_export$27;
+
+type __VLS_WithSlots$1I<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$1i = AlertDialogTitleProps & {
+    class?: string;
+};
+declare var __VLS_8$P: {};
+type __VLS_Slots$1H = {} & {
+    default?: (props: typeof __VLS_8$P) => any;
+};
+declare const __VLS_base$1H: vue.DefineComponent<__VLS_Props$1i, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1i> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$26: __VLS_WithSlots$1H<typeof __VLS_base$1H, __VLS_Slots$1H>;
+declare const _default$25: typeof __VLS_export$26;
+
+type __VLS_WithSlots$1H<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$1h = AlertDialogDescriptionProps & {
+    class?: string;
+};
+declare var __VLS_8$O: {};
+type __VLS_Slots$1G = {} & {
+    default?: (props: typeof __VLS_8$O) => any;
+};
+declare const __VLS_base$1G: vue.DefineComponent<__VLS_Props$1h, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1h> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$25: __VLS_WithSlots$1G<typeof __VLS_base$1G, __VLS_Slots$1G>;
+declare const _default$24: typeof __VLS_export$25;
 
 type __VLS_WithSlots$1G<T, S> = T & {
     new (): {
@@ -1255,16 +1340,16 @@ type __VLS_WithSlots$1G<T, S> = T & {
     };
 };
 
-type __VLS_Props$1f = {
+type __VLS_Props$1g = {
     class?: string;
 };
 declare var __VLS_1$h: {};
 type __VLS_Slots$1F = {} & {
     default?: (props: typeof __VLS_1$h) => any;
 };
-declare const __VLS_base$1F: vue.DefineComponent<__VLS_Props$1f, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1f> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1Z: __VLS_WithSlots$1F<typeof __VLS_base$1F, __VLS_Slots$1F>;
-declare const _default$1Y: typeof __VLS_export$1Z;
+declare const __VLS_base$1F: vue.DefineComponent<__VLS_Props$1g, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1g> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$24: __VLS_WithSlots$1F<typeof __VLS_base$1F, __VLS_Slots$1F>;
+declare const _default$23: typeof __VLS_export$24;
 
 type __VLS_WithSlots$1F<T, S> = T & {
     new (): {
@@ -1272,75 +1357,7 @@ type __VLS_WithSlots$1F<T, S> = T & {
     };
 };
 
-type __VLS_Props$1e = {
-    class?: string;
-};
-declare var __VLS_1$g: {};
-type __VLS_Slots$1E = {} & {
-    default?: (props: typeof __VLS_1$g) => any;
-};
-declare const __VLS_base$1E: vue.DefineComponent<__VLS_Props$1e, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1e> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1Y: __VLS_WithSlots$1E<typeof __VLS_base$1E, __VLS_Slots$1E>;
-declare const _default$1X: typeof __VLS_export$1Y;
-
-type __VLS_WithSlots$1E<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
-};
-
-type __VLS_Props$1d = AlertDialogTitleProps & {
-    class?: string;
-};
-declare var __VLS_8$P: {};
-type __VLS_Slots$1D = {} & {
-    default?: (props: typeof __VLS_8$P) => any;
-};
-declare const __VLS_base$1D: vue.DefineComponent<__VLS_Props$1d, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1d> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1X: __VLS_WithSlots$1D<typeof __VLS_base$1D, __VLS_Slots$1D>;
-declare const _default$1W: typeof __VLS_export$1X;
-
-type __VLS_WithSlots$1D<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
-};
-
-type __VLS_Props$1c = AlertDialogDescriptionProps & {
-    class?: string;
-};
-declare var __VLS_8$O: {};
-type __VLS_Slots$1C = {} & {
-    default?: (props: typeof __VLS_8$O) => any;
-};
-declare const __VLS_base$1C: vue.DefineComponent<__VLS_Props$1c, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1c> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1W: __VLS_WithSlots$1C<typeof __VLS_base$1C, __VLS_Slots$1C>;
-declare const _default$1V: typeof __VLS_export$1W;
-
-type __VLS_WithSlots$1C<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
-};
-
-type __VLS_Props$1b = {
-    class?: string;
-};
-declare var __VLS_1$f: {};
-type __VLS_Slots$1B = {} & {
-    default?: (props: typeof __VLS_1$f) => any;
-};
-declare const __VLS_base$1B: vue.DefineComponent<__VLS_Props$1b, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1b> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1V: __VLS_WithSlots$1B<typeof __VLS_base$1B, __VLS_Slots$1B>;
-declare const _default$1U: typeof __VLS_export$1V;
-
-type __VLS_WithSlots$1B<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
-};
-
-type __VLS_Props$1a = Omit<AlertDialogActionProps, 'as'> & {
+type __VLS_Props$1f = Omit<AlertDialogActionProps, 'as'> & {
     as?: string;
     variant?: ButtonVariant;
     disabled?: boolean;
@@ -1348,58 +1365,58 @@ type __VLS_Props$1a = Omit<AlertDialogActionProps, 'as'> & {
     closeOnClick?: boolean;
     class?: string;
 };
-declare var __VLS_14$3: {};
-type __VLS_Slots$1A = {} & {
-    default?: (props: typeof __VLS_14$3) => any;
+declare var __VLS_14$4: {};
+type __VLS_Slots$1E = {} & {
+    default?: (props: typeof __VLS_14$4) => any;
 };
-declare const __VLS_base$1A: vue.DefineComponent<__VLS_Props$1a, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1a> & Readonly<{}>, {
+declare const __VLS_base$1E: vue.DefineComponent<__VLS_Props$1f, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1f> & Readonly<{}>, {
     variant: ButtonVariant;
     class: string;
     as: string;
     closeOnClick: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1U: __VLS_WithSlots$1A<typeof __VLS_base$1A, __VLS_Slots$1A>;
-declare const _default$1T: typeof __VLS_export$1U;
+declare const __VLS_export$23: __VLS_WithSlots$1E<typeof __VLS_base$1E, __VLS_Slots$1E>;
+declare const _default$22: typeof __VLS_export$23;
 
-type __VLS_WithSlots$1A<T, S> = T & {
+type __VLS_WithSlots$1E<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$19 = Omit<AlertDialogCancelProps, 'as'> & {
+type __VLS_Props$1e = Omit<AlertDialogCancelProps, 'as'> & {
     as?: string;
     disabled?: boolean;
     class?: string;
 };
-declare var __VLS_14$2: {};
-type __VLS_Slots$1z = {} & {
-    default?: (props: typeof __VLS_14$2) => any;
+declare var __VLS_14$3: {};
+type __VLS_Slots$1D = {} & {
+    default?: (props: typeof __VLS_14$3) => any;
 };
-declare const __VLS_base$1z: vue.DefineComponent<__VLS_Props$19, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$19> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1T: __VLS_WithSlots$1z<typeof __VLS_base$1z, __VLS_Slots$1z>;
-declare const _default$1S: typeof __VLS_export$1T;
+declare const __VLS_base$1D: vue.DefineComponent<__VLS_Props$1e, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1e> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$22: __VLS_WithSlots$1D<typeof __VLS_base$1D, __VLS_Slots$1D>;
+declare const _default$21: typeof __VLS_export$22;
 
-type __VLS_WithSlots$1z<T, S> = T & {
+type __VLS_WithSlots$1D<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-declare const AlertDialog: typeof _default$22 & AlertDialogService;
+declare const AlertDialog: typeof _default$2d & AlertDialogService;
 
-type __VLS_Props$18 = {
+type __VLS_Props$1d = {
     class?: string;
 };
-declare var __VLS_1$e: {};
-type __VLS_Slots$1y = {} & {
-    default?: (props: typeof __VLS_1$e) => any;
+declare var __VLS_1$g: {};
+type __VLS_Slots$1C = {} & {
+    default?: (props: typeof __VLS_1$g) => any;
 };
-declare const __VLS_base$1y: vue.DefineComponent<__VLS_Props$18, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$18> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1S: __VLS_WithSlots$1y<typeof __VLS_base$1y, __VLS_Slots$1y>;
-declare const _default$1R: typeof __VLS_export$1S;
+declare const __VLS_base$1C: vue.DefineComponent<__VLS_Props$1d, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1d> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$21: __VLS_WithSlots$1C<typeof __VLS_base$1C, __VLS_Slots$1C>;
+declare const _default$20: typeof __VLS_export$21;
 
-type __VLS_WithSlots$1y<T, S> = T & {
+type __VLS_WithSlots$1C<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -1420,58 +1437,58 @@ interface InputGroupButtonProps {
     class?: string;
 }
 
-type __VLS_Props$17 = {
+type __VLS_Props$1c = {
     align?: InputGroupAddonAlign;
     class?: string;
 };
-declare var __VLS_1$d: {};
-type __VLS_Slots$1x = {} & {
-    default?: (props: typeof __VLS_1$d) => any;
+declare var __VLS_1$f: {};
+type __VLS_Slots$1B = {} & {
+    default?: (props: typeof __VLS_1$f) => any;
 };
-declare const __VLS_base$1x: vue.DefineComponent<__VLS_Props$17, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$17> & Readonly<{}>, {
+declare const __VLS_base$1B: vue.DefineComponent<__VLS_Props$1c, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1c> & Readonly<{}>, {
     class: string;
     align: InputGroupAddonAlign;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1R: __VLS_WithSlots$1x<typeof __VLS_base$1x, __VLS_Slots$1x>;
-declare const _default$1Q: typeof __VLS_export$1R;
+declare const __VLS_export$20: __VLS_WithSlots$1B<typeof __VLS_base$1B, __VLS_Slots$1B>;
+declare const _default$1$: typeof __VLS_export$20;
 
-type __VLS_WithSlots$1x<T, S> = T & {
+type __VLS_WithSlots$1B<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
 declare var __VLS_8$N: {};
-type __VLS_Slots$1w = {} & {
+type __VLS_Slots$1A = {} & {
     default?: (props: typeof __VLS_8$N) => any;
 };
-declare const __VLS_base$1w: vue.DefineComponent<InputGroupButtonProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<InputGroupButtonProps> & Readonly<{}>, {
+declare const __VLS_base$1A: vue.DefineComponent<InputGroupButtonProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<InputGroupButtonProps> & Readonly<{}>, {
     variant: ButtonVariant;
     size: InputGroupButtonSize;
     class: string;
     type: "button" | "submit" | "reset";
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1Q: __VLS_WithSlots$1w<typeof __VLS_base$1w, __VLS_Slots$1w>;
-declare const _default$1P: typeof __VLS_export$1Q;
+declare const __VLS_export$1$: __VLS_WithSlots$1A<typeof __VLS_base$1A, __VLS_Slots$1A>;
+declare const _default$1_: typeof __VLS_export$1$;
 
-type __VLS_WithSlots$1w<T, S> = T & {
+type __VLS_WithSlots$1A<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$16 = {
+type __VLS_Props$1b = {
     class?: string;
 };
-declare var __VLS_1$c: {};
-type __VLS_Slots$1v = {} & {
-    default?: (props: typeof __VLS_1$c) => any;
+declare var __VLS_1$e: {};
+type __VLS_Slots$1z = {} & {
+    default?: (props: typeof __VLS_1$e) => any;
 };
-declare const __VLS_base$1v: vue.DefineComponent<__VLS_Props$16, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$16> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1P: __VLS_WithSlots$1v<typeof __VLS_base$1v, __VLS_Slots$1v>;
-declare const _default$1O: typeof __VLS_export$1P;
+declare const __VLS_base$1z: vue.DefineComponent<__VLS_Props$1b, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1b> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1_: __VLS_WithSlots$1z<typeof __VLS_base$1z, __VLS_Slots$1z>;
+declare const _default$1Z: typeof __VLS_export$1_;
 
-type __VLS_WithSlots$1v<T, S> = T & {
+type __VLS_WithSlots$1z<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -1483,40 +1500,40 @@ type __VLS_WithSlots$1v<T, S> = T & {
  * v-model 与原生属性 (placeholder / disabled / maxlength ...) 透传.
  * 默认 md 尺寸 (h-8), 需要其它尺寸用 class 覆盖.
  */
-type __VLS_Props$15 = {
+type __VLS_Props$1a = {
     modelValue?: string | number | null;
     type?: string;
     class?: string;
 };
-declare const __VLS_export$1O: vue.DefineComponent<__VLS_Props$15, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
+declare const __VLS_export$1Z: vue.DefineComponent<__VLS_Props$1a, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
     blur: (event: FocusEvent) => any;
     focus: (event: FocusEvent) => any;
     "update:modelValue": (value: string | number) => any;
-}, string, vue.PublicProps, Readonly<__VLS_Props$15> & Readonly<{
+}, string, vue.PublicProps, Readonly<__VLS_Props$1a> & Readonly<{
     onBlur?: ((event: FocusEvent) => any) | undefined;
     onFocus?: ((event: FocusEvent) => any) | undefined;
     "onUpdate:modelValue"?: ((value: string | number) => any) | undefined;
 }>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const _default$1N: typeof __VLS_export$1O;
+declare const _default$1Y: typeof __VLS_export$1Z;
 
 /**
  * 手动组合 <InputGroup> 时用的裸 textarea (通常配合 block-start / block-end addon).
  * v-model 与原生属性透传; 默认 min-h-16, 需要其它尺寸用 class 覆盖.
  */
-type __VLS_Props$14 = {
+type __VLS_Props$19 = {
     modelValue?: string | number | null;
     class?: string;
 };
-declare const __VLS_export$1N: vue.DefineComponent<__VLS_Props$14, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
+declare const __VLS_export$1Y: vue.DefineComponent<__VLS_Props$19, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {} & {
     blur: (event: FocusEvent) => any;
     focus: (event: FocusEvent) => any;
     "update:modelValue": (value: string | number) => any;
-}, string, vue.PublicProps, Readonly<__VLS_Props$14> & Readonly<{
+}, string, vue.PublicProps, Readonly<__VLS_Props$19> & Readonly<{
     onBlur?: ((event: FocusEvent) => any) | undefined;
     onFocus?: ((event: FocusEvent) => any) | undefined;
     "onUpdate:modelValue"?: ((value: string | number) => any) | undefined;
 }>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const _default$1M: typeof __VLS_export$1N;
+declare const _default$1X: typeof __VLS_export$1Y;
 
 interface SelectOption<V = unknown> {
     label: string;
@@ -1584,7 +1601,7 @@ interface SelectProps<V = unknown, Mode extends SelectMode | undefined = SelectM
     keepPopperSize?: boolean;
 }
 
-declare const __VLS_export$1M: <V, Mode extends SelectMode | undefined = undefined>(__VLS_props: NonNullable<Awaited<typeof __VLS_setup>>["props"], __VLS_ctx?: __VLS_PrettifyLocal$8<Pick<NonNullable<Awaited<typeof __VLS_setup>>, "attrs" | "emit" | "slots">>, __VLS_exposed?: NonNullable<Awaited<typeof __VLS_setup>>["expose"], __VLS_setup?: Promise<{
+declare const __VLS_export$1X: <V, Mode extends SelectMode | undefined = undefined>(__VLS_props: NonNullable<Awaited<typeof __VLS_setup>>["props"], __VLS_ctx?: __VLS_PrettifyLocal$8<Pick<NonNullable<Awaited<typeof __VLS_setup>>, "attrs" | "emit" | "slots">>, __VLS_exposed?: NonNullable<Awaited<typeof __VLS_setup>>["expose"], __VLS_setup?: Promise<{
     props: vue.PublicProps & __VLS_PrettifyLocal$8<SelectProps<V, Mode> & {
         onSelect?: ((value: V, option: SelectOption<V>) => any) | undefined;
         onClear?: (() => any) | undefined;
@@ -1646,7 +1663,7 @@ declare const __VLS_export$1M: <V, Mode extends SelectMode | undefined = undefin
 }> & {
     __ctx?: NonNullable<Awaited<typeof __VLS_setup>>;
 };
-declare const _default$1L: typeof __VLS_export$1M;
+declare const _default$1W: typeof __VLS_export$1X;
 
 type __VLS_PrettifyLocal$8<T> = (T extends any ? {
     [K in keyof T]: T[K];
@@ -1654,74 +1671,74 @@ type __VLS_PrettifyLocal$8<T> = (T extends any ? {
     [K in keyof T as K]: T[K];
 }) & {};
 
-type __VLS_Props$13 = SelectRootProps;
+type __VLS_Props$18 = SelectRootProps;
 declare var __VLS_8$M: {};
-type __VLS_Slots$1u = {} & {
+type __VLS_Slots$1y = {} & {
     default?: (props: typeof __VLS_8$M) => any;
 };
-declare const __VLS_base$1u: vue.DefineComponent<__VLS_Props$13, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1y: vue.DefineComponent<__VLS_Props$18, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     "update:modelValue": (value: reka_ui.AcceptableValue) => any;
     "update:open": (value: boolean) => any;
-}, string, vue.PublicProps, Readonly<__VLS_Props$13> & Readonly<{
+}, string, vue.PublicProps, Readonly<__VLS_Props$18> & Readonly<{
     "onUpdate:modelValue"?: ((value: reka_ui.AcceptableValue) => any) | undefined;
     "onUpdate:open"?: ((value: boolean) => any) | undefined;
 }>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1L: __VLS_WithSlots$1u<typeof __VLS_base$1u, __VLS_Slots$1u>;
-declare const _default$1K: typeof __VLS_export$1L;
+declare const __VLS_export$1W: __VLS_WithSlots$1y<typeof __VLS_base$1y, __VLS_Slots$1y>;
+declare const _default$1V: typeof __VLS_export$1W;
 
-type __VLS_WithSlots$1u<T, S> = T & {
+type __VLS_WithSlots$1y<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$12 = SelectTriggerProps & {
+type __VLS_Props$17 = SelectTriggerProps & {
     class?: string;
     size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 declare var __VLS_8$L: {};
-type __VLS_Slots$1t = {} & {
+type __VLS_Slots$1x = {} & {
     default?: (props: typeof __VLS_8$L) => any;
 };
-declare const __VLS_base$1t: vue.DefineComponent<__VLS_Props$12, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$12> & Readonly<{}>, {
+declare const __VLS_base$1x: vue.DefineComponent<__VLS_Props$17, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$17> & Readonly<{}>, {
     size: "xs" | "sm" | "md" | "lg";
     class: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1K: __VLS_WithSlots$1t<typeof __VLS_base$1t, __VLS_Slots$1t>;
-declare const _default$1J: typeof __VLS_export$1K;
+declare const __VLS_export$1V: __VLS_WithSlots$1x<typeof __VLS_base$1x, __VLS_Slots$1x>;
+declare const _default$1U: typeof __VLS_export$1V;
 
-type __VLS_WithSlots$1t<T, S> = T & {
+type __VLS_WithSlots$1x<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
 declare var __VLS_8$K: {};
-type __VLS_Slots$1s = {} & {
+type __VLS_Slots$1w = {} & {
     default?: (props: typeof __VLS_8$K) => any;
 };
-declare const __VLS_base$1s: vue.DefineComponent<SelectValueProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<SelectValueProps> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1J: __VLS_WithSlots$1s<typeof __VLS_base$1s, __VLS_Slots$1s>;
-declare const _default$1I: typeof __VLS_export$1J;
+declare const __VLS_base$1w: vue.DefineComponent<SelectValueProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<SelectValueProps> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1U: __VLS_WithSlots$1w<typeof __VLS_base$1w, __VLS_Slots$1w>;
+declare const _default$1T: typeof __VLS_export$1U;
 
-type __VLS_WithSlots$1s<T, S> = T & {
+type __VLS_WithSlots$1w<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$11 = SelectContentProps & {
+type __VLS_Props$16 = SelectContentProps & {
     class?: string;
 };
-type __VLS_Slots$1r = {
+type __VLS_Slots$1v = {
     default?: () => unknown;
     footer?: () => unknown;
 };
-declare const __VLS_base$1r: vue.DefineComponent<__VLS_Props$11, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1v: vue.DefineComponent<__VLS_Props$16, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     escapeKeyDown: (event: KeyboardEvent) => any;
     pointerDownOutside: (event: reka_ui.PointerDownOutsideEvent) => any;
     closeAutoFocus: (event: Event) => any;
-}, string, vue.PublicProps, Readonly<__VLS_Props$11> & Readonly<{
+}, string, vue.PublicProps, Readonly<__VLS_Props$16> & Readonly<{
     onEscapeKeyDown?: ((event: KeyboardEvent) => any) | undefined;
     onPointerDownOutside?: ((event: reka_ui.PointerDownOutsideEvent) => any) | undefined;
     onCloseAutoFocus?: ((event: Event) => any) | undefined;
@@ -1734,8 +1751,88 @@ declare const __VLS_base$1r: vue.DefineComponent<__VLS_Props$11, {}, {}, {}, {},
     sideFlip: boolean;
     alignFlip: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1I: __VLS_WithSlots$1r<typeof __VLS_base$1r, __VLS_Slots$1r>;
-declare const _default$1H: typeof __VLS_export$1I;
+declare const __VLS_export$1T: __VLS_WithSlots$1v<typeof __VLS_base$1v, __VLS_Slots$1v>;
+declare const _default$1S: typeof __VLS_export$1T;
+
+type __VLS_WithSlots$1v<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$15 = SelectItemProps & {
+    class?: string;
+};
+declare var __VLS_25: {};
+type __VLS_Slots$1u = {} & {
+    default?: (props: typeof __VLS_25) => any;
+};
+declare const __VLS_base$1u: vue.DefineComponent<__VLS_Props$15, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$15> & Readonly<{}>, {
+    class: string;
+    disabled: boolean;
+    asChild: boolean;
+    as: reka_ui.AsTag | vue.Component;
+    textValue: string;
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1S: __VLS_WithSlots$1u<typeof __VLS_base$1u, __VLS_Slots$1u>;
+declare const _default$1R: typeof __VLS_export$1S;
+
+type __VLS_WithSlots$1u<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$14 = SelectGroupProps & {
+    class?: string;
+};
+declare var __VLS_8$J: {};
+type __VLS_Slots$1t = {} & {
+    default?: (props: typeof __VLS_8$J) => any;
+};
+declare const __VLS_base$1t: vue.DefineComponent<__VLS_Props$14, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$14> & Readonly<{}>, {
+    class: string;
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1R: __VLS_WithSlots$1t<typeof __VLS_base$1t, __VLS_Slots$1t>;
+declare const _default$1Q: typeof __VLS_export$1R;
+
+type __VLS_WithSlots$1t<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$13 = SelectLabelProps & {
+    class?: string;
+};
+declare var __VLS_8$I: {};
+type __VLS_Slots$1s = {} & {
+    default?: (props: typeof __VLS_8$I) => any;
+};
+declare const __VLS_base$1s: vue.DefineComponent<__VLS_Props$13, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$13> & Readonly<{}>, {
+    class: string;
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1Q: __VLS_WithSlots$1s<typeof __VLS_base$1s, __VLS_Slots$1s>;
+declare const _default$1P: typeof __VLS_export$1Q;
+
+type __VLS_WithSlots$1s<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$12 = SelectScrollUpButtonProps & {
+    class?: string;
+};
+declare var __VLS_8$H: {};
+type __VLS_Slots$1r = {} & {
+    default?: (props: typeof __VLS_8$H) => any;
+};
+declare const __VLS_base$1r: vue.DefineComponent<__VLS_Props$12, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$12> & Readonly<{}>, {
+    class: string;
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1P: __VLS_WithSlots$1r<typeof __VLS_base$1r, __VLS_Slots$1r>;
+declare const _default$1O: typeof __VLS_export$1P;
 
 type __VLS_WithSlots$1r<T, S> = T & {
     new (): {
@@ -1743,22 +1840,18 @@ type __VLS_WithSlots$1r<T, S> = T & {
     };
 };
 
-type __VLS_Props$10 = SelectItemProps & {
+type __VLS_Props$11 = SelectScrollDownButtonProps & {
     class?: string;
 };
-declare var __VLS_25: {};
+declare var __VLS_8$G: {};
 type __VLS_Slots$1q = {} & {
-    default?: (props: typeof __VLS_25) => any;
+    default?: (props: typeof __VLS_8$G) => any;
 };
-declare const __VLS_base$1q: vue.DefineComponent<__VLS_Props$10, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$10> & Readonly<{}>, {
+declare const __VLS_base$1q: vue.DefineComponent<__VLS_Props$11, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$11> & Readonly<{}>, {
     class: string;
-    disabled: boolean;
-    asChild: boolean;
-    as: reka_ui.AsTag | vue.Component;
-    textValue: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1H: __VLS_WithSlots$1q<typeof __VLS_base$1q, __VLS_Slots$1q>;
-declare const _default$1G: typeof __VLS_export$1H;
+declare const __VLS_export$1O: __VLS_WithSlots$1q<typeof __VLS_base$1q, __VLS_Slots$1q>;
+declare const _default$1N: typeof __VLS_export$1O;
 
 type __VLS_WithSlots$1q<T, S> = T & {
     new (): {
@@ -1766,102 +1859,26 @@ type __VLS_WithSlots$1q<T, S> = T & {
     };
 };
 
-type __VLS_Props$$ = SelectGroupProps & {
-    class?: string;
-};
-declare var __VLS_8$J: {};
-type __VLS_Slots$1p = {} & {
-    default?: (props: typeof __VLS_8$J) => any;
-};
-declare const __VLS_base$1p: vue.DefineComponent<__VLS_Props$$, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$$> & Readonly<{}>, {
-    class: string;
-}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1G: __VLS_WithSlots$1p<typeof __VLS_base$1p, __VLS_Slots$1p>;
-declare const _default$1F: typeof __VLS_export$1G;
-
-type __VLS_WithSlots$1p<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
-};
-
-type __VLS_Props$_ = SelectLabelProps & {
-    class?: string;
-};
-declare var __VLS_8$I: {};
-type __VLS_Slots$1o = {} & {
-    default?: (props: typeof __VLS_8$I) => any;
-};
-declare const __VLS_base$1o: vue.DefineComponent<__VLS_Props$_, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$_> & Readonly<{}>, {
-    class: string;
-}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1F: __VLS_WithSlots$1o<typeof __VLS_base$1o, __VLS_Slots$1o>;
-declare const _default$1E: typeof __VLS_export$1F;
-
-type __VLS_WithSlots$1o<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
-};
-
-type __VLS_Props$Z = SelectScrollUpButtonProps & {
-    class?: string;
-};
-declare var __VLS_8$H: {};
-type __VLS_Slots$1n = {} & {
-    default?: (props: typeof __VLS_8$H) => any;
-};
-declare const __VLS_base$1n: vue.DefineComponent<__VLS_Props$Z, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$Z> & Readonly<{}>, {
-    class: string;
-}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1E: __VLS_WithSlots$1n<typeof __VLS_base$1n, __VLS_Slots$1n>;
-declare const _default$1D: typeof __VLS_export$1E;
-
-type __VLS_WithSlots$1n<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
-};
-
-type __VLS_Props$Y = SelectScrollDownButtonProps & {
-    class?: string;
-};
-declare var __VLS_8$G: {};
-type __VLS_Slots$1m = {} & {
-    default?: (props: typeof __VLS_8$G) => any;
-};
-declare const __VLS_base$1m: vue.DefineComponent<__VLS_Props$Y, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$Y> & Readonly<{}>, {
-    class: string;
-}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1D: __VLS_WithSlots$1m<typeof __VLS_base$1m, __VLS_Slots$1m>;
-declare const _default$1C: typeof __VLS_export$1D;
-
-type __VLS_WithSlots$1m<T, S> = T & {
-    new (): {
-        $slots: S;
-    };
-};
-
 type TabsListVariant = 'default' | 'line';
-type __VLS_Props$X = TabsListProps & {
+type __VLS_Props$10 = TabsListProps & {
     variant?: TabsListVariant;
     class?: string;
 };
 declare var __VLS_8$F: {};
-type __VLS_Slots$1l = {} & {
+type __VLS_Slots$1p = {} & {
     default?: (props: typeof __VLS_8$F) => any;
 };
-declare const __VLS_base$1l: vue.DefineComponent<__VLS_Props$X, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$X> & Readonly<{}>, {
+declare const __VLS_base$1p: vue.DefineComponent<__VLS_Props$10, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$10> & Readonly<{}>, {
     variant: TabsListVariant;
     class: string;
     asChild: boolean;
     as: reka_ui.AsTag | vue.Component;
     loop: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1C: __VLS_WithSlots$1l<typeof __VLS_base$1l, __VLS_Slots$1l>;
-declare const _default$1B: typeof __VLS_export$1C;
+declare const __VLS_export$1N: __VLS_WithSlots$1p<typeof __VLS_base$1p, __VLS_Slots$1p>;
+declare const _default$1M: typeof __VLS_export$1N;
 
-type __VLS_WithSlots$1l<T, S> = T & {
+type __VLS_WithSlots$1p<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -1879,7 +1896,7 @@ interface TabsProps extends TabsRootProps {
     listLabel?: string;
 }
 
-type __VLS_Slots$1k = {
+type __VLS_Slots$1o = {
     default?: () => VNodeChild;
     label?: (props: {
         item: TabsItem;
@@ -1888,82 +1905,82 @@ type __VLS_Slots$1k = {
         item: TabsItem;
     }) => VNodeChild;
 };
-declare const __VLS_base$1k: vue.DefineComponent<TabsProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1o: vue.DefineComponent<TabsProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     "update:modelValue": (payload: reka_ui.StringOrNumber) => any;
 }, string, vue.PublicProps, Readonly<TabsProps> & Readonly<{
     "onUpdate:modelValue"?: ((payload: reka_ui.StringOrNumber) => any) | undefined;
 }>, {
     unmountOnHide: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1B: __VLS_WithSlots$1k<typeof __VLS_base$1k, __VLS_Slots$1k>;
-declare const _default$1A: typeof __VLS_export$1B;
+declare const __VLS_export$1M: __VLS_WithSlots$1o<typeof __VLS_base$1o, __VLS_Slots$1o>;
+declare const _default$1L: typeof __VLS_export$1M;
 
-type __VLS_WithSlots$1k<T, S> = T & {
+type __VLS_WithSlots$1o<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$W = TabsRootProps & {
+type __VLS_Props$$ = TabsRootProps & {
     appearance?: 'shadcn';
 };
 declare var __VLS_8$E: {};
-type __VLS_Slots$1j = {} & {
+type __VLS_Slots$1n = {} & {
     default?: (props: typeof __VLS_8$E) => any;
 };
-declare const __VLS_base$1j: vue.DefineComponent<__VLS_Props$W, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1n: vue.DefineComponent<__VLS_Props$$, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     "update:modelValue": (payload: reka_ui.StringOrNumber) => any;
-}, string, vue.PublicProps, Readonly<__VLS_Props$W> & Readonly<{
+}, string, vue.PublicProps, Readonly<__VLS_Props$$> & Readonly<{
     "onUpdate:modelValue"?: ((payload: reka_ui.StringOrNumber) => any) | undefined;
 }>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1A: __VLS_WithSlots$1j<typeof __VLS_base$1j, __VLS_Slots$1j>;
-declare const _default$1z: typeof __VLS_export$1A;
+declare const __VLS_export$1L: __VLS_WithSlots$1n<typeof __VLS_base$1n, __VLS_Slots$1n>;
+declare const _default$1K: typeof __VLS_export$1L;
 
-type __VLS_WithSlots$1j<T, S> = T & {
+type __VLS_WithSlots$1n<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$V = TabsTriggerProps & {
+type __VLS_Props$_ = TabsTriggerProps & {
     class?: string;
 };
 declare var __VLS_8$D: {};
-type __VLS_Slots$1i = {} & {
+type __VLS_Slots$1m = {} & {
     default?: (props: typeof __VLS_8$D) => any;
 };
-declare const __VLS_base$1i: vue.DefineComponent<__VLS_Props$V, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$V> & Readonly<{}>, {
+declare const __VLS_base$1m: vue.DefineComponent<__VLS_Props$_, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$_> & Readonly<{}>, {
     class: string;
     disabled: boolean;
     asChild: boolean;
     as: reka_ui.AsTag | vue.Component;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1z: __VLS_WithSlots$1i<typeof __VLS_base$1i, __VLS_Slots$1i>;
-declare const _default$1y: typeof __VLS_export$1z;
+declare const __VLS_export$1K: __VLS_WithSlots$1m<typeof __VLS_base$1m, __VLS_Slots$1m>;
+declare const _default$1J: typeof __VLS_export$1K;
 
-type __VLS_WithSlots$1i<T, S> = T & {
+type __VLS_WithSlots$1m<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
 
-type __VLS_Props$U = TabsContentProps & {
+type __VLS_Props$Z = TabsContentProps & {
     class?: string;
 };
 declare var __VLS_8$C: {};
-type __VLS_Slots$1h = {} & {
+type __VLS_Slots$1l = {} & {
     default?: (props: typeof __VLS_8$C) => any;
 };
-declare const __VLS_base$1h: vue.DefineComponent<__VLS_Props$U, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$U> & Readonly<{}>, {
+declare const __VLS_base$1l: vue.DefineComponent<__VLS_Props$Z, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$Z> & Readonly<{}>, {
     class: string;
     asChild: boolean;
     as: reka_ui.AsTag | vue.Component;
     forceMount: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1y: __VLS_WithSlots$1h<typeof __VLS_base$1h, __VLS_Slots$1h>;
-declare const _default$1x: typeof __VLS_export$1y;
+declare const __VLS_export$1J: __VLS_WithSlots$1l<typeof __VLS_base$1l, __VLS_Slots$1l>;
+declare const _default$1I: typeof __VLS_export$1J;
 
-type __VLS_WithSlots$1h<T, S> = T & {
+type __VLS_WithSlots$1l<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -1985,7 +2002,7 @@ interface AccordionProps extends AccordionRootProps {
     items?: readonly AccordionItemOption[];
 }
 
-type __VLS_Slots$1g = {
+type __VLS_Slots$1k = {
     default?: () => VNodeChild;
     label?: (props: {
         item: AccordionItemOption;
@@ -1996,17 +2013,17 @@ type __VLS_Slots$1g = {
         open: boolean;
     }) => VNodeChild;
 };
-declare const __VLS_base$1g: vue.DefineComponent<AccordionProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1k: vue.DefineComponent<AccordionProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     "update:modelValue": (value: string | string[] | undefined) => any;
 }, string, vue.PublicProps, Readonly<AccordionProps> & Readonly<{
     "onUpdate:modelValue"?: ((value: string | string[] | undefined) => any) | undefined;
 }>, {
     unmountOnHide: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1x: __VLS_WithSlots$1g<typeof __VLS_base$1g, __VLS_Slots$1g>;
-declare const _default$1w: typeof __VLS_export$1x;
+declare const __VLS_export$1I: __VLS_WithSlots$1k<typeof __VLS_base$1k, __VLS_Slots$1k>;
+declare const _default$1H: typeof __VLS_export$1I;
 
-type __VLS_WithSlots$1g<T, S> = T & {
+type __VLS_WithSlots$1k<T, S> = T & {
     new (): {
         $slots: S;
     };
@@ -2015,18 +2032,100 @@ type __VLS_WithSlots$1g<T, S> = T & {
 declare var __VLS_8$B: {
     modelValue: reka_ui.AcceptableValue | reka_ui.AcceptableValue[] | undefined;
 };
-type __VLS_Slots$1f = {} & {
+type __VLS_Slots$1j = {} & {
     default?: (props: typeof __VLS_8$B) => any;
 };
-declare const __VLS_base$1f: vue.DefineComponent<AccordionRootProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+declare const __VLS_base$1j: vue.DefineComponent<AccordionRootProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
     "update:modelValue": (value: string | string[] | undefined) => any;
 }, string, vue.PublicProps, Readonly<AccordionRootProps> & Readonly<{
     "onUpdate:modelValue"?: ((value: string | string[] | undefined) => any) | undefined;
 }>, {
     unmountOnHide: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1w: __VLS_WithSlots$1f<typeof __VLS_base$1f, __VLS_Slots$1f>;
-declare const _default$1v: typeof __VLS_export$1w;
+declare const __VLS_export$1H: __VLS_WithSlots$1j<typeof __VLS_base$1j, __VLS_Slots$1j>;
+declare const _default$1G: typeof __VLS_export$1H;
+
+type __VLS_WithSlots$1j<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$Y = AccordionItemProps & {
+    class?: HTMLAttributes['class'];
+};
+declare var __VLS_8$A: {
+    open: boolean;
+};
+type __VLS_Slots$1i = {} & {
+    default?: (props: typeof __VLS_8$A) => any;
+};
+declare const __VLS_base$1i: vue.DefineComponent<__VLS_Props$Y, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$Y> & Readonly<{}>, {
+    class: string | false | Record<string, any> | vue.ClassValue[] | null;
+    unmountOnHide: boolean;
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1G: __VLS_WithSlots$1i<typeof __VLS_base$1i, __VLS_Slots$1i>;
+declare const _default$1F: typeof __VLS_export$1G;
+
+type __VLS_WithSlots$1i<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$X = AccordionHeaderProps & {
+    class?: HTMLAttributes['class'];
+};
+declare var __VLS_8$z: {};
+type __VLS_Slots$1h = {} & {
+    default?: (props: typeof __VLS_8$z) => any;
+};
+declare const __VLS_base$1h: vue.DefineComponent<__VLS_Props$X, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$X> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1F: __VLS_WithSlots$1h<typeof __VLS_base$1h, __VLS_Slots$1h>;
+declare const _default$1E: typeof __VLS_export$1F;
+
+type __VLS_WithSlots$1h<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$W = AccordionTriggerProps & {
+    class?: HTMLAttributes['class'];
+};
+declare var __VLS_8$y: {};
+declare var __VLS_10$6: {};
+declare var __VLS_12$1: {};
+type __VLS_Slots$1g = {} & {
+    default?: (props: typeof __VLS_8$y) => any;
+} & {
+    default?: (props: typeof __VLS_10$6) => any;
+} & {
+    icon?: (props: typeof __VLS_12$1) => any;
+};
+declare const __VLS_base$1g: vue.DefineComponent<__VLS_Props$W, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$W> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1E: __VLS_WithSlots$1g<typeof __VLS_base$1g, __VLS_Slots$1g>;
+declare const _default$1D: typeof __VLS_export$1E;
+
+type __VLS_WithSlots$1g<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+type __VLS_Props$V = AccordionContentProps & {
+    class?: HTMLAttributes['class'];
+};
+declare var __VLS_8$x: {};
+declare var __VLS_10$5: {};
+type __VLS_Slots$1f = {} & {
+    default?: (props: typeof __VLS_8$x) => any;
+} & {
+    default?: (props: typeof __VLS_10$5) => any;
+};
+declare const __VLS_base$1f: vue.DefineComponent<__VLS_Props$V, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$V> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1D: __VLS_WithSlots$1f<typeof __VLS_base$1f, __VLS_Slots$1f>;
+declare const _default$1C: typeof __VLS_export$1D;
 
 type __VLS_WithSlots$1f<T, S> = T & {
     new (): {
@@ -2034,21 +2133,17 @@ type __VLS_WithSlots$1f<T, S> = T & {
     };
 };
 
-type __VLS_Props$T = AccordionItemProps & {
-    class?: HTMLAttributes['class'];
-};
-declare var __VLS_8$A: {
-    open: boolean;
-};
+declare var __VLS_8$w: {};
 type __VLS_Slots$1e = {} & {
-    default?: (props: typeof __VLS_8$A) => any;
+    default?: (props: typeof __VLS_8$w) => any;
 };
-declare const __VLS_base$1e: vue.DefineComponent<__VLS_Props$T, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$T> & Readonly<{}>, {
-    class: string | false | Record<string, any> | vue.ClassValue[] | null;
-    unmountOnHide: boolean;
-}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1v: __VLS_WithSlots$1e<typeof __VLS_base$1e, __VLS_Slots$1e>;
-declare const _default$1u: typeof __VLS_export$1v;
+declare const __VLS_base$1e: vue.DefineComponent<CollapsibleRootProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+    "update:open": (value: boolean) => any;
+}, string, vue.PublicProps, Readonly<CollapsibleRootProps> & Readonly<{
+    "onUpdate:open"?: ((value: boolean) => any) | undefined;
+}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1C: __VLS_WithSlots$1e<typeof __VLS_base$1e, __VLS_Slots$1e>;
+declare const _default$1B: typeof __VLS_export$1C;
 
 type __VLS_WithSlots$1e<T, S> = T & {
     new (): {
@@ -2056,16 +2151,20 @@ type __VLS_WithSlots$1e<T, S> = T & {
     };
 };
 
-type __VLS_Props$S = AccordionHeaderProps & {
-    class?: HTMLAttributes['class'];
+type __VLS_Props$U = CollapsibleTriggerProps & {
+    class?: string;
 };
-declare var __VLS_8$z: {};
+declare var __VLS_8$v: {};
 type __VLS_Slots$1d = {} & {
-    default?: (props: typeof __VLS_8$z) => any;
+    default?: (props: typeof __VLS_8$v) => any;
 };
-declare const __VLS_base$1d: vue.DefineComponent<__VLS_Props$S, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$S> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1u: __VLS_WithSlots$1d<typeof __VLS_base$1d, __VLS_Slots$1d>;
-declare const _default$1t: typeof __VLS_export$1u;
+declare const __VLS_base$1d: vue.DefineComponent<__VLS_Props$U, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$U> & Readonly<{}>, {
+    class: string;
+    asChild: boolean;
+    as: reka_ui.AsTag | vue.Component;
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1B: __VLS_WithSlots$1d<typeof __VLS_base$1d, __VLS_Slots$1d>;
+declare const _default$1A: typeof __VLS_export$1B;
 
 type __VLS_WithSlots$1d<T, S> = T & {
     new (): {
@@ -2073,22 +2172,20 @@ type __VLS_WithSlots$1d<T, S> = T & {
     };
 };
 
-type __VLS_Props$R = AccordionTriggerProps & {
-    class?: HTMLAttributes['class'];
+type __VLS_Props$T = CollapsibleContentProps & {
+    class?: string;
 };
-declare var __VLS_8$y: {};
-declare var __VLS_10$5: {};
-declare var __VLS_12$1: {};
+declare var __VLS_8$u: {};
 type __VLS_Slots$1c = {} & {
-    default?: (props: typeof __VLS_8$y) => any;
-} & {
-    default?: (props: typeof __VLS_10$5) => any;
-} & {
-    icon?: (props: typeof __VLS_12$1) => any;
+    default?: (props: typeof __VLS_8$u) => any;
 };
-declare const __VLS_base$1c: vue.DefineComponent<__VLS_Props$R, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$R> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1t: __VLS_WithSlots$1c<typeof __VLS_base$1c, __VLS_Slots$1c>;
-declare const _default$1s: typeof __VLS_export$1t;
+declare const __VLS_base$1c: vue.DefineComponent<__VLS_Props$T, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$T> & Readonly<{}>, {
+    class: string;
+    asChild: boolean;
+    forceMount: boolean;
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1A: __VLS_WithSlots$1c<typeof __VLS_base$1c, __VLS_Slots$1c>;
+declare const _default$1z: typeof __VLS_export$1A;
 
 type __VLS_WithSlots$1c<T, S> = T & {
     new (): {
@@ -2096,19 +2193,61 @@ type __VLS_WithSlots$1c<T, S> = T & {
     };
 };
 
-type __VLS_Props$Q = AccordionContentProps & {
-    class?: HTMLAttributes['class'];
+interface PaginationRootProps {
+    class?: string;
+    total?: number;
+    pageSizeOptions?: readonly number[];
+    disabled?: boolean;
+    size?: UiSize;
+}
+interface PaginationProps extends PaginationRootProps {
+    page?: number;
+    pageSize?: number;
+    showTotal?: boolean;
+    showSizeChanger?: boolean;
+    showQuickJumper?: boolean;
+}
+
+type __VLS_Props$S = Omit<PaginationProps, 'page' | 'pageSize'>;
+type __VLS_ModelProps$1 = {
+    'page'?: number;
+    'pageSize'?: number;
 };
-declare var __VLS_8$x: {};
-declare var __VLS_10$4: {};
+type __VLS_PublicProps$1 = __VLS_Props$S & __VLS_ModelProps$1;
+declare const __VLS_export$1z: vue.DefineComponent<__VLS_PublicProps$1, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+    "update:page": (value: number) => any;
+    "update:pageSize": (value: number) => any;
+}, string, vue.PublicProps, Readonly<__VLS_PublicProps$1> & Readonly<{
+    "onUpdate:page"?: ((value: number) => any) | undefined;
+    "onUpdate:pageSize"?: ((value: number) => any) | undefined;
+}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const _default$1y: typeof __VLS_export$1z;
+
+type __VLS_Props$R = PaginationRootProps;
+type __VLS_ModelProps = {
+    'page'?: number;
+    'pageSize'?: number;
+};
+type __VLS_PublicProps = __VLS_Props$R & __VLS_ModelProps;
+declare var __VLS_10$4: {
+    page: number;
+    pageCount: number;
+};
 type __VLS_Slots$1b = {} & {
-    default?: (props: typeof __VLS_8$x) => any;
-} & {
     default?: (props: typeof __VLS_10$4) => any;
 };
-declare const __VLS_base$1b: vue.DefineComponent<__VLS_Props$Q, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$Q> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1s: __VLS_WithSlots$1b<typeof __VLS_base$1b, __VLS_Slots$1b>;
-declare const _default$1r: typeof __VLS_export$1s;
+declare const __VLS_base$1b: vue.DefineComponent<__VLS_PublicProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
+    "update:page": (value: number) => any;
+    "update:pageSize": (value: number) => any;
+}, string, vue.PublicProps, Readonly<__VLS_PublicProps> & Readonly<{
+    "onUpdate:page"?: ((value: number) => any) | undefined;
+    "onUpdate:pageSize"?: ((value: number) => any) | undefined;
+}>, {
+    total: number;
+    pageSizeOptions: readonly number[];
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1y: __VLS_WithSlots$1b<typeof __VLS_base$1b, __VLS_Slots$1b>;
+declare const _default$1x: typeof __VLS_export$1y;
 
 type __VLS_WithSlots$1b<T, S> = T & {
     new (): {
@@ -2116,17 +2255,13 @@ type __VLS_WithSlots$1b<T, S> = T & {
     };
 };
 
-declare var __VLS_8$w: {};
+declare var __VLS_1$d: {};
 type __VLS_Slots$1a = {} & {
-    default?: (props: typeof __VLS_8$w) => any;
+    default?: (props: typeof __VLS_1$d) => any;
 };
-declare const __VLS_base$1a: vue.DefineComponent<CollapsibleRootProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {
-    "update:open": (value: boolean) => any;
-}, string, vue.PublicProps, Readonly<CollapsibleRootProps> & Readonly<{
-    "onUpdate:open"?: ((value: boolean) => any) | undefined;
-}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1r: __VLS_WithSlots$1a<typeof __VLS_base$1a, __VLS_Slots$1a>;
-declare const _default$1q: typeof __VLS_export$1r;
+declare const __VLS_base$1a: vue.DefineComponent<{}, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
+declare const __VLS_export$1x: __VLS_WithSlots$1a<typeof __VLS_base$1a, __VLS_Slots$1a>;
+declare const _default$1w: typeof __VLS_export$1x;
 
 type __VLS_WithSlots$1a<T, S> = T & {
     new (): {
@@ -2134,20 +2269,31 @@ type __VLS_WithSlots$1a<T, S> = T & {
     };
 };
 
-type __VLS_Props$P = CollapsibleTriggerProps & {
-    class?: string;
+type __VLS_Props$Q = {
+    iconOnly?: boolean;
 };
-declare var __VLS_8$v: {};
+declare const __VLS_export$1w: vue.DefineComponent<__VLS_Props$Q, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$Q> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const _default$1v: typeof __VLS_export$1w;
+
+type __VLS_Props$P = {
+    iconOnly?: boolean;
+};
+declare const __VLS_export$1v: vue.DefineComponent<__VLS_Props$P, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$P> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const _default$1u: typeof __VLS_export$1v;
+
+declare const __VLS_export$1u: vue.DefineComponent<{}, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
+declare const _default$1t: typeof __VLS_export$1u;
+
+type __VLS_Props$O = {
+    value: number;
+};
+declare var __VLS_14$2: {};
 type __VLS_Slots$19 = {} & {
-    default?: (props: typeof __VLS_8$v) => any;
+    default?: (props: typeof __VLS_14$2) => any;
 };
-declare const __VLS_base$19: vue.DefineComponent<__VLS_Props$P, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$P> & Readonly<{}>, {
-    class: string;
-    asChild: boolean;
-    as: reka_ui.AsTag | vue.Component;
-}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1q: __VLS_WithSlots$19<typeof __VLS_base$19, __VLS_Slots$19>;
-declare const _default$1p: typeof __VLS_export$1q;
+declare const __VLS_base$19: vue.DefineComponent<__VLS_Props$O, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$O> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$1t: __VLS_WithSlots$19<typeof __VLS_base$19, __VLS_Slots$19>;
+declare const _default$1s: typeof __VLS_export$1t;
 
 type __VLS_WithSlots$19<T, S> = T & {
     new (): {
@@ -2155,26 +2301,30 @@ type __VLS_WithSlots$19<T, S> = T & {
     };
 };
 
-type __VLS_Props$O = CollapsibleContentProps & {
-    class?: string;
+declare const __VLS_export$1s: vue.DefineComponent<{}, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
+declare const _default$1r: typeof __VLS_export$1s;
+
+declare var __VLS_1$c: {
+    total: number;
 };
-declare var __VLS_8$u: {};
 type __VLS_Slots$18 = {} & {
-    default?: (props: typeof __VLS_8$u) => any;
+    default?: (props: typeof __VLS_1$c) => any;
 };
-declare const __VLS_base$18: vue.DefineComponent<__VLS_Props$O, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$O> & Readonly<{}>, {
-    class: string;
-    asChild: boolean;
-    forceMount: boolean;
-}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
-declare const __VLS_export$1p: __VLS_WithSlots$18<typeof __VLS_base$18, __VLS_Slots$18>;
-declare const _default$1o: typeof __VLS_export$1p;
+declare const __VLS_base$18: vue.DefineComponent<{}, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
+declare const __VLS_export$1r: __VLS_WithSlots$18<typeof __VLS_base$18, __VLS_Slots$18>;
+declare const _default$1q: typeof __VLS_export$1r;
 
 type __VLS_WithSlots$18<T, S> = T & {
     new (): {
         $slots: S;
     };
 };
+
+declare const __VLS_export$1q: vue.DefineComponent<{}, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
+declare const _default$1p: typeof __VLS_export$1q;
+
+declare const __VLS_export$1p: vue.DefineComponent<{}, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
+declare const _default$1o: typeof __VLS_export$1p;
 
 declare const switchRootStyles: (props?: ({
     size?: "xs" | "sm" | "md" | "lg" | null | undefined;
@@ -5806,5 +5956,5 @@ interface SidebarContext {
 }
 declare function useSidebar(): SidebarContext;
 
-export { _default$1w as Accordion, _default$1r as AccordionContent, _default$1t as AccordionHeader, _default$1u as AccordionItem, _default$1v as AccordionRoot, _default$1s as AccordionTrigger, _default$26 as Alert, _default$23 as AlertAction, _default$24 as AlertDescription, AlertDialog, _default$1T as AlertDialogAction, _default$1S as AlertDialogCancel, _default$1Z as AlertDialogContent, _default$1V as AlertDialogDescription, _default$1U as AlertDialogFooter, _default$1Y as AlertDialogHeader, _default$1X as AlertDialogMedia, _default$1_ as AlertDialogOverlay, _default$1$ as AlertDialogPortal, _default$21 as AlertDialogRoot, _default$1W as AlertDialogTitle, _default$20 as AlertDialogTrigger, _default$25 as AlertTitle, _default$2b as AutoComplete, _default$2j as Button, _default$2i as ButtonGroup, _default$2h as ButtonGroupSeparator, _default$2g as ButtonGroupText, CONTROL_TEXT_SIZE_CLASS, _default$s as Card, _default$n as CardAction, _default$m as CardContent, _default$o as CardDescription, _default$l as CardFooter, _default$q as CardHeader, _default$r as CardRoot, _default$p as CardTitle, _default$x as Cascader, _default$w as CascaderPanel, _default$1m as Checkbox, _default$15 as CheckboxGroup, _default$1q as Collapsible, _default$1o as CollapsibleContent, _default$1p as CollapsibleTrigger, _default$v as ColorPicker, _default$k as ContextMenu, _default$g as ContextMenuCheckboxItem, _default$j as ContextMenuContent, _default$h as ContextMenuItem, _default$d as ContextMenuLabel, _default$f as ContextMenuRadioItem, _default$c as ContextMenuSeparator, _default$b as ContextMenuShortcut, _default$i as ContextMenuSubContent, _default$e as ContextMenuSubTrigger, _default$u as DatePicker, _default$14 as Dialog, _default$$ as DialogClose, _default$11 as DialogContent, _default$X as DialogDescription, _default$Z as DialogFooter, _default$_ as DialogHeader, _default$10 as DialogOverlay, _default$13 as DialogRoot, _default$Y as DialogTitle, _default$12 as DialogTrigger, _default$W as DropdownMenu, _default$U as DropdownMenuContent, _default$S as DropdownMenuGroup, _default$T as DropdownMenuItem, _default$Q as DropdownMenuLabel, _default$R as DropdownMenuSeparator, _default$P as DropdownMenuShortcut, _default$V as DropdownMenuTrigger, FORM_CONTEXT_KEY, _default$28 as Form, _default$27 as FormItem, _default$2e as Image, _default$2d as ImagePreviewGroup, _default$2f as Input, _default$1R as InputGroup, _default$1Q as InputGroupAddon, _default$1P as InputGroupButton, _default$1N as InputGroupInput, _default$1O as InputGroupText, _default$1M as InputGroupTextarea, _default$29 as Label, _default$F as LocaleMessagesProvider, METHOD_CALLBACK_KEY, _default$1h as NavigationMenu, _default$1c as NavigationMenuContent, _default$19 as NavigationMenuIndicator, _default$1e as NavigationMenuItem, _default$1b as NavigationMenuLink, _default$1f as NavigationMenuList, _default$1g as NavigationMenuRoot, _default$1d as NavigationMenuTrigger, _default$1a as NavigationMenuViewport, _default$2a as NumberInput, _default$O as Popover, _default$M as PopoverContent, _default$L as PopoverPortal, _default$O as PopoverRoot, _default$N as PopoverTrigger, _default$18 as RadioGroup, _default$16 as RadioGroupItem, _default$17 as RadioGroupRoot, _default$1k as Rate, _default$D as Resizable, _default$A as ResizableHandle, _default$B as ResizablePanel, _default$C as ResizablePanelGroup, _default$E as ScrollArea, _default_1 as Segmented, _default$1i as SegmentedItem, _default$1j as SegmentedRoot, _default$1L as Select, _default$1H as SelectContent, _default$1F as SelectGroup, _default$1G as SelectItem, _default$1E as SelectLabel, _default$1K as SelectRoot, _default$1C as SelectScrollDownButton, _default$1D as SelectScrollUpButton, _default$1J as SelectTrigger, _default$1I as SelectValue, _default$8 as Sheet, _default$$ as SheetClose, _default$7 as SheetContent, _default$X as SheetDescription, SheetFooter, SheetHeader, _default$13 as SheetRoot, _default$Y as SheetTitle, _default$12 as SheetTrigger, _default$6 as Sidebar, _default$3 as SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, _default$2 as SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, _default$2 as SidebarMenuSubButton, SidebarMenuSubItem, _default$4 as SidebarProvider, _default as SidebarRail, _default$5 as SidebarRoot, SidebarSeparator, _default$1 as SidebarTrigger, _default$1l as Slider, _default$1n as Switch, _default$1A as Tabs, _default$1x as TabsContent, _default$1B as TabsList, _default$1z as TabsRoot, _default$1y as TabsTrigger, _default$t as TimePicker, _default$K as Tooltip, _default$J as TooltipContent, _default$I as TooltipProvider, _default$H as TooltipText, _default$G as TooltipTrigger, _default$z as Tree, _default$y as TreeSelect, UPLOAD_LIST_IGNORE, UiSize, _default$2c as Upload, _default$a as VirtualList, _default$9 as VirtualRegion, cn, formatDatePickerValue, formatTimePickerValue, navigationMenuTriggerStyle, toast, useAlertDialog, useLocaleMessages, useMarqueeSelection, useMethodCallback, useSidebar, useVirtualList, useVirtualViewport, vTooltip };
-export type { AccordionItemOption, AccordionProps, AccordionRootProps, AccordionValue, AlertDialogActionContext, AlertDialogExpose, AlertDialogHandle, AlertDialogLayoutSize, AlertDialogOptions, AlertDialogProps, AlertDialogResult, AlertDialogService, AlertProps, AlertType, AlertVariant, AutoCompleteExpose, AutoCompleteFilterOption, AutoCompleteOption, AutoCompleteOptionGroup, AutoCompleteOptionsProp, AutoCompleteProps, AutosizeOptions, AutosizeProp, ButtonGroupOrientation, ButtonGroupProps, ButtonGroupSeparatorProps, ButtonGroupTextProps, ButtonShape, ButtonSize, ButtonVariant, CardProps, CascaderBaseProps, CascaderCheckedStrategy, CascaderEntry, CascaderExpandTrigger, CascaderExpose, CascaderModelValue, CascaderOption, CascaderPanelExpose, CascaderPanelProps, CascaderProps, CascaderValue, CheckboxGroupOption, CheckboxGroupOrientation, CheckboxGroupProps, CheckboxGroupValue, CheckboxSize, ColorPickerFormat, ColorPickerPlacement, ColorPickerPreset, ColorPickerProps, ColorPickerSize, ColorPickerTrigger, ContextMenuOption, ContextMenuProps, DatePickerDisabledDate, DatePickerDisabledDateInfo, PickerExpose as DatePickerExpose, DatePickerKind, DatePickerMode, DatePickerModelValue, DatePickerPreset, DatePickerProps, DatePickerShowTimeOptions, DialogActionContext, DialogExpose, DialogFooterLayout, DialogProps, DialogWidth, DropdownItemVariant, FormContentAlign, FormContentJustify, FormContext, FormLabelAlign, FormLabelWidth, FormSize, ImagePlaceholder, ImagePreviewGroupExpose, ImagePreviewGroupProps, ImagePreviewItem, ImagePreviewOptions, ImageProps, ImageTransform, ImageTransformAction, InputGroupAddonAlign, InputGroupButtonProps, InputGroupButtonSize, InputProps, InputSize, InputType, LocaleMessageDictionary, LocaleMessageParams, MarqueeSelectionOptions, MarqueeSelectionRect, MarqueeSelectionResult, MarqueeSelectionTarget, NavigationMenuLinkOption, NavigationMenuOption, NavigationMenuProps, NavigationMenuRootProps, NumberInputProps, PickerDisabledTime, PickerInvalidInfo, PickerPlacement, PickerScalar, PickerTimeParts, RadioGroupOption, RadioGroupOrientation, RadioGroupProps, RadioGroupSize, RadioGroupValue, RadioGroupVariant, RateProps, RateSize, ResizablePanelOption, ResizableProps, SegmentedOption, SegmentedOrientation, SegmentedProps, SegmentedRootProps, SegmentedShape, SegmentedSize, SegmentedValue, SelectMode, SelectModelValue, SelectOption, SelectOptionGroup, SelectOptionsProp, SelectProps, SheetProps, SheetSide, SidebarGroupOption, SidebarItemOption, SidebarProps, SliderOrientation, SliderProps, SliderSize, SliderValue, SwitchSize, TabsItem, TabsListVariant, TabsProps, PickerExpose as TimePickerExpose, TimePickerModelValue, TimePickerProps, ToastAction, ToastOptions, ToastPosition, ToastPromiseOptions, TooltipAlign, TooltipDirectiveOptions, TooltipDirectiveValue, TooltipSide, TooltipTextProps, TreeExpose, TreeItemSlotProps, TreeKey, TreeNode, TreeProps, TreeSelectCheckedStrategy, TreeSelectEntry, TreeSelectExpose, TreeSelectModelValue, TreeSelectNodeSlotProps, TreeSelectProps, TreeSelectionMode, TreeVirtualOptions, UploadAction, UploadBeforeResult, UploadData, UploadDataFields, UploadExpose, UploadFile, UploadListActionOption, UploadListOptions, UploadListType, UploadProps, UploadRequest, UploadRequestOptions, UploadStatus, VirtualKey, VirtualListEntry, VirtualListOptions, VirtualViewport };
+export { _default$1H as Accordion, _default$1C as AccordionContent, _default$1E as AccordionHeader, _default$1F as AccordionItem, _default$1G as AccordionRoot, _default$1D as AccordionTrigger, _default$2j as Alert, _default$2g as AlertAction, _default$2h as AlertDescription, AlertDialog, _default$22 as AlertDialogAction, _default$21 as AlertDialogCancel, _default$28 as AlertDialogContent, _default$24 as AlertDialogDescription, _default$23 as AlertDialogFooter, _default$27 as AlertDialogHeader, _default$26 as AlertDialogMedia, _default$29 as AlertDialogOverlay, _default$2a as AlertDialogPortal, _default$2c as AlertDialogRoot, _default$25 as AlertDialogTitle, _default$2b as AlertDialogTrigger, _default$2i as AlertTitle, _default$2o as AutoComplete, _default$2w as Button, _default$2v as ButtonGroup, _default$2u as ButtonGroupSeparator, _default$2t as ButtonGroupText, CONTROL_TEXT_SIZE_CLASS, _default$s as Card, _default$n as CardAction, _default$m as CardContent, _default$o as CardDescription, _default$l as CardFooter, _default$q as CardHeader, _default$r as CardRoot, _default$p as CardTitle, _default$x as Cascader, _default$w as CascaderPanel, _default$1m as Checkbox, _default$15 as CheckboxGroup, _default$1B as Collapsible, _default$1z as CollapsibleContent, _default$1A as CollapsibleTrigger, _default$v as ColorPicker, _default$k as ContextMenu, _default$g as ContextMenuCheckboxItem, _default$j as ContextMenuContent, _default$h as ContextMenuItem, _default$d as ContextMenuLabel, _default$f as ContextMenuRadioItem, _default$c as ContextMenuSeparator, _default$b as ContextMenuShortcut, _default$i as ContextMenuSubContent, _default$e as ContextMenuSubTrigger, _default$u as DatePicker, _default$14 as Dialog, _default$$ as DialogClose, _default$11 as DialogContent, _default$X as DialogDescription, _default$Z as DialogFooter, _default$_ as DialogHeader, _default$10 as DialogOverlay, _default$13 as DialogRoot, _default$Y as DialogTitle, _default$12 as DialogTrigger, _default$W as DropdownMenu, _default$U as DropdownMenuContent, _default$S as DropdownMenuGroup, _default$T as DropdownMenuItem, _default$Q as DropdownMenuLabel, _default$R as DropdownMenuSeparator, _default$P as DropdownMenuShortcut, _default$V as DropdownMenuTrigger, FORM_CONTEXT_KEY, _default$2l as Form, _default$2k as FormItem, _default$2r as Image, _default$2q as ImagePreviewGroup, _default$2s as Input, _default$20 as InputGroup, _default$1$ as InputGroupAddon, _default$1_ as InputGroupButton, _default$1Y as InputGroupInput, _default$1Z as InputGroupText, _default$1X as InputGroupTextarea, _default$2m as Label, _default$F as LocaleMessagesProvider, METHOD_CALLBACK_KEY, _default$1h as NavigationMenu, _default$1c as NavigationMenuContent, _default$19 as NavigationMenuIndicator, _default$1e as NavigationMenuItem, _default$1b as NavigationMenuLink, _default$1f as NavigationMenuList, _default$1g as NavigationMenuRoot, _default$1d as NavigationMenuTrigger, _default$1a as NavigationMenuViewport, _default$2n as NumberInput, _default$1y as Pagination, _default$1w as PaginationContent, _default$1r as PaginationEllipsis, _default$1s as PaginationItem, _default$1u as PaginationNext, _default$1p as PaginationPageSize, _default$1t as PaginationPages, _default$1v as PaginationPrevious, _default$1o as PaginationQuickJumper, _default$1x as PaginationRoot, _default$1q as PaginationTotal, _default$O as Popover, _default$M as PopoverContent, _default$L as PopoverPortal, _default$O as PopoverRoot, _default$N as PopoverTrigger, _default$18 as RadioGroup, _default$16 as RadioGroupItem, _default$17 as RadioGroupRoot, _default$1k as Rate, _default$D as Resizable, _default$A as ResizableHandle, _default$B as ResizablePanel, _default$C as ResizablePanelGroup, _default$E as ScrollArea, _default_1 as Segmented, _default$1i as SegmentedItem, _default$1j as SegmentedRoot, _default$1W as Select, _default$1S as SelectContent, _default$1Q as SelectGroup, _default$1R as SelectItem, _default$1P as SelectLabel, _default$1V as SelectRoot, _default$1N as SelectScrollDownButton, _default$1O as SelectScrollUpButton, _default$1U as SelectTrigger, _default$1T as SelectValue, _default$2f as Separator, _default$2e as SeparatorRoot, _default$8 as Sheet, _default$$ as SheetClose, _default$7 as SheetContent, _default$X as SheetDescription, SheetFooter, SheetHeader, _default$13 as SheetRoot, _default$Y as SheetTitle, _default$12 as SheetTrigger, _default$6 as Sidebar, _default$3 as SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, _default$2 as SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, _default$2 as SidebarMenuSubButton, SidebarMenuSubItem, _default$4 as SidebarProvider, _default as SidebarRail, _default$5 as SidebarRoot, SidebarSeparator, _default$1 as SidebarTrigger, _default$1l as Slider, _default$1n as Switch, _default$1L as Tabs, _default$1I as TabsContent, _default$1M as TabsList, _default$1K as TabsRoot, _default$1J as TabsTrigger, _default$t as TimePicker, _default$K as Tooltip, _default$J as TooltipContent, _default$I as TooltipProvider, _default$H as TooltipText, _default$G as TooltipTrigger, _default$z as Tree, _default$y as TreeSelect, UPLOAD_LIST_IGNORE, UiSize, _default$2p as Upload, _default$a as VirtualList, _default$9 as VirtualRegion, cn, formatDatePickerValue, formatTimePickerValue, navigationMenuTriggerStyle, toast, useAlertDialog, useLocaleMessages, useMarqueeSelection, useMethodCallback, useSidebar, useVirtualList, useVirtualViewport, vTooltip };
+export type { AccordionItemOption, AccordionProps, AccordionRootProps, AccordionValue, AlertDialogActionContext, AlertDialogExpose, AlertDialogHandle, AlertDialogLayoutSize, AlertDialogOptions, AlertDialogProps, AlertDialogResult, AlertDialogService, AlertProps, AlertType, AlertVariant, AutoCompleteExpose, AutoCompleteFilterOption, AutoCompleteOption, AutoCompleteOptionGroup, AutoCompleteOptionsProp, AutoCompleteProps, AutosizeOptions, AutosizeProp, ButtonGroupOrientation, ButtonGroupProps, ButtonGroupSeparatorProps, ButtonGroupTextProps, ButtonShape, ButtonSize, ButtonVariant, CardProps, CascaderBaseProps, CascaderCheckedStrategy, CascaderEntry, CascaderExpandTrigger, CascaderExpose, CascaderModelValue, CascaderOption, CascaderPanelExpose, CascaderPanelProps, CascaderProps, CascaderValue, CheckboxGroupOption, CheckboxGroupOrientation, CheckboxGroupProps, CheckboxGroupValue, CheckboxSize, ColorPickerFormat, ColorPickerPlacement, ColorPickerPreset, ColorPickerProps, ColorPickerSize, ColorPickerTrigger, ContextMenuOption, ContextMenuProps, DatePickerDisabledDate, DatePickerDisabledDateInfo, PickerExpose as DatePickerExpose, DatePickerKind, DatePickerMode, DatePickerModelValue, DatePickerPreset, DatePickerProps, DatePickerShowTimeOptions, DialogActionContext, DialogExpose, DialogFooterLayout, DialogProps, DialogWidth, DropdownItemVariant, FormContentAlign, FormContentJustify, FormContext, FormLabelAlign, FormLabelWidth, FormSize, ImagePlaceholder, ImagePreviewGroupExpose, ImagePreviewGroupProps, ImagePreviewItem, ImagePreviewOptions, ImageProps, ImageTransform, ImageTransformAction, InputGroupAddonAlign, InputGroupButtonProps, InputGroupButtonSize, InputProps, InputSize, InputType, LocaleMessageDictionary, LocaleMessageParams, MarqueeSelectionOptions, MarqueeSelectionRect, MarqueeSelectionResult, MarqueeSelectionTarget, NavigationMenuLinkOption, NavigationMenuOption, NavigationMenuProps, NavigationMenuRootProps, NumberInputProps, PaginationProps, PickerDisabledTime, PickerInvalidInfo, PickerPlacement, PickerScalar, PickerTimeParts, RadioGroupOption, RadioGroupOrientation, RadioGroupProps, RadioGroupSize, RadioGroupValue, RadioGroupVariant, RateProps, RateSize, ResizablePanelOption, ResizableProps, SegmentedOption, SegmentedOrientation, SegmentedProps, SegmentedRootProps, SegmentedShape, SegmentedSize, SegmentedValue, SelectMode, SelectModelValue, SelectOption, SelectOptionGroup, SelectOptionsProp, SelectProps, SheetProps, SheetSide, SidebarGroupOption, SidebarItemOption, SidebarProps, SliderOrientation, SliderProps, SliderSize, SliderValue, SwitchSize, TabsItem, TabsListVariant, TabsProps, PickerExpose as TimePickerExpose, TimePickerModelValue, TimePickerProps, ToastAction, ToastOptions, ToastPosition, ToastPromiseOptions, TooltipAlign, TooltipDirectiveOptions, TooltipDirectiveValue, TooltipSide, TooltipTextProps, TreeExpose, TreeItemSlotProps, TreeKey, TreeNode, TreeProps, TreeSelectCheckedStrategy, TreeSelectEntry, TreeSelectExpose, TreeSelectModelValue, TreeSelectNodeSlotProps, TreeSelectProps, TreeSelectionMode, TreeVirtualOptions, UploadAction, UploadBeforeResult, UploadData, UploadDataFields, UploadExpose, UploadFile, UploadListActionOption, UploadListOptions, UploadListType, UploadProps, UploadRequest, UploadRequestOptions, UploadStatus, VirtualKey, VirtualListEntry, VirtualListOptions, VirtualViewport };

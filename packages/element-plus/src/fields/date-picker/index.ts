@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { defineField, useFieldLocale } from '@form-making/core'
 import { focusValueEvents } from '@form-making/renderer/shared'
 import { CalendarDays } from 'lucide-vue-next'
@@ -43,6 +44,12 @@ export const datePickerField = defineField<DatePickerFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      handleOpen: methods.handleOpen,
+      handleClose: methods.handleClose,
+    },
     propsConfig: {
       type: {
         label: t('props.type'),

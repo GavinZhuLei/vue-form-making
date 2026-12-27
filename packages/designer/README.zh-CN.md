@@ -9,10 +9,8 @@ Vue 3 可视化表单设计器，通过拖拽和属性配置生成 FormMaking Sc
 ## 安装
 
 ```sh
-pnpm add @form-making/designer@latest @form-making/core@latest vue@^3.5.0
+pnpm add @form-making/core @form-making/designer @form-making/shadcn vue@^3.5.0
 ```
-
-示例使用[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)中 `packages/shadcn` 的字段源码。请先在工程根目录运行 `pnpm install`，再在 `playground/` 中使用示例。
 
 ## 快速开始
 

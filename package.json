@@ -10,6 +10,7 @@
   },
   "packageManager": "pnpm@11.7.0",
   "scripts": {
+    "pack:npm": "tsx scripts/community/pack-fields.ts && tsx scripts/publish.ts verify",
     "dev": "pnpm --filter playground dev",
     "build": "pnpm -r --filter './packages/*' build && pnpm --filter playground build",
     "typecheck": "pnpm -r typecheck",

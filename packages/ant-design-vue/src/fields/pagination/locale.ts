@@ -1,0 +1,41 @@
+import { defineFieldLocale } from '@form-making/core'
+
+export const paginationLocale = defineFieldLocale({
+  defaultLocale: 'zh-CN',
+  messages: {
+    'zh-CN': {
+      title: '分页',
+      pageKey: '当前页标识',
+      pageSizeKey: '每页条数标识',
+      page: '当前页',
+      pageSize: '每页条数',
+      total: '总条数',
+      pageSizeOptions: '每页条数选项',
+      showTotal: '显示总条数',
+      showSizeChanger: '显示每页条数选择器',
+      showQuickJumper: '显示快速跳转',
+      pageChange: '当前页变化',
+      pageSizeChange: '每页条数变化',
+      setTotal: '设置总条数',
+      setPage: '设置当前页',
+      setPageSize: '设置每页条数',
+    },
+    'en-US': {
+      title: 'Pagination',
+      pageKey: 'Page key',
+      pageSizeKey: 'Page size key',
+      page: 'Page',
+      pageSize: 'Page size',
+      total: 'Total items',
+      pageSizeOptions: 'Page size options',
+      showTotal: 'Show total',
+      showSizeChanger: 'Show page size selector',
+      showQuickJumper: 'Show quick jumper',
+      pageChange: 'Page changed',
+      pageSizeChange: 'Page size changed',
+      setTotal: 'Set total items',
+      setPage: 'Set current page',
+      setPageSize: 'Set page size',
+    },
+  },
+})

@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { FolderTree } from 'lucide-vue-next'
 import {
   defineField,
@@ -77,6 +78,12 @@ export const treeSelectField = defineField<TreeSelectFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      open: methods.open,
+      close: methods.close,
+    },
     propsConfig: {
       defaultValue: {
         setterProps: { allowPrimitives: ({ field }) => field.props?.multiple !== true },

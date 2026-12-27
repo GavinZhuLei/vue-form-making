@@ -1,4 +1,4 @@
-/*! @form-making/ui v1.0.0-beta.3 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/ui v1.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
 declare const enUS: {
     readonly code: "en-US";
     readonly fallback: {
@@ -59,6 +59,18 @@ declare const enUS: {
                 readonly empty: "暂无数据";
                 readonly remove: "移除";
                 readonly more: "更多";
+            };
+            readonly pagination: {
+                readonly label: "分页";
+                readonly previous: "上一页";
+                readonly next: "下一页";
+                readonly page: "第 {page} 页";
+                readonly more: "更多页码";
+                readonly total: "共 {total} 条";
+                readonly pageSize: "每页条数";
+                readonly perPage: "{size} 条/页";
+                readonly jump: "跳至";
+                readonly suffix: "页";
             };
             readonly dialog: {
                 readonly title: "对话框";
@@ -173,6 +185,18 @@ declare const enUS: {
             readonly empty: "No data";
             readonly remove: "Remove";
             readonly more: "more";
+        };
+        readonly pagination: {
+            readonly label: "Pagination";
+            readonly previous: "Previous";
+            readonly next: "Next";
+            readonly page: "Page {page}";
+            readonly more: "More pages";
+            readonly total: "Total {total} items";
+            readonly pageSize: "Rows per page";
+            readonly perPage: "{size} / page";
+            readonly jump: "Go to";
+            readonly suffix: "";
         };
         readonly dialog: {
             readonly title: "Dialog";

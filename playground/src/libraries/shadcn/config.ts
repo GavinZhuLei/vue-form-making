@@ -2,6 +2,7 @@ import { defineConfig, defineScriptApi, type ScriptRuntime } from '@form-making/
 import { builtinActions, builtinExpressionFunctions } from '@form-making/renderer'
 import {
   alertField,
+  dividerField,
   textField,
   buttonField,
   buttonGroupField,
@@ -29,6 +30,7 @@ import {
   radioGroupField,
   rateField,
   selectField,
+  paginationField,
   sliderField,
   switchField,
   textareaField,
@@ -85,6 +87,7 @@ export const designerFields = [
   checkboxGroupField,
   checkboxField,
   switchField,
+  paginationField,
   sliderField,
   rateField,
   colorPickerField,
@@ -108,6 +111,7 @@ export const designerFields = [
   tableLayoutField,
   tableCellField,
   alertField,
+  dividerField,
   textField,
   buttonField,
   buttonGroupField,
@@ -148,6 +152,7 @@ export const designerConfig = defineConfig({
         'switch',
         'cascader',
         'treeSelect',
+        'pagination',
         'slider',
         'rate',
         'colorPicker',
@@ -156,7 +161,7 @@ export const designerConfig = defineConfig({
     {
       key: 'general',
       title: paletteT('palette.general'),
-      fields: ['text', 'alert', 'button', 'button-group'],
+      fields: ['text', 'alert', 'divider', 'button', 'button-group'],
     },
     {
       key: 'sub-form',

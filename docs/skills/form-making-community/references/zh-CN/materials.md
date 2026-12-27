@@ -31,7 +31,7 @@
 - 让 `children` 容器保持透明时，在 Schema 节点上省略 `name` 或设置 `bind: false`。订单分区示例省略了 `name`，子字段沿用当前数据作用域，例如 `{ "orderReference": "PO-1001" }`。
 - 需要对象作用域时，在字段定义中允许绑定（省略 `bindable` 或设置 `bindable: true`），并在 Schema 节点上设置有效的 `name`（例如 `order`），省略 `bind` 或设置 `bind: true`。这样，公式编辑器提示 `$values.order.orderReference`，提交数据中的对应路径为 `order.orderReference`。
 - `items` 是记录数组模板，遵循独立的子表契约。
-- 常规容器使用默认投放区。当子字段必须直接参与容器的 CSS 布局时，用 `sortableHost` 指向组件根节点或唯一的直接子元素，并在该元素中直接渲染默认插槽。投放、排序和结构校验由 SDK 处理。
+- 常规容器使用默认投放区。当子字段必须直接参与容器的 CSS 布局时，用 `design.sortableHost` 指向组件根节点或唯一的直接子元素，并在该元素中直接渲染默认插槽。投放、排序和结构校验由 SDK 处理。
 
 ## 接入自检
 

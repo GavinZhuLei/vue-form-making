@@ -9,10 +9,8 @@ Embed the designer in a Vue page to add fields, edit properties, and preview a f
 ## Install
 
 ```sh
-pnpm add @form-making/designer@latest @form-making/core@latest vue@^3.5.0
+pnpm add @form-making/core @form-making/designer @form-making/shadcn vue@^3.5.0
 ```
-
-The example uses the local `packages/shadcn` source in the [community workspace](https://github.com/GavinZhuLei/vue-form-making/tree/v4). Run `pnpm install` at the workspace root and use the example in `playground/`.
 
 ## Quick start
 

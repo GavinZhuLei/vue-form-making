@@ -23,6 +23,7 @@
 | `@form-making/renderer` | 填写组件、动作和公式定义 |
 | `@form-making/renderer/shared` | 字段包可复用的事件、值、图标、语言和样式支持 |
 | `@form-making/ui`、`@form-making/ui/provider` | `ConfigProvider`、主题与语言工具 |
-| `@form-making/designer/browser`、`@form-making/renderer/browser` | 浏览器全局使用的包入口与类型。普通 HTML 例子见[社区仓库 README](https://github.com/GavinZhulei/vue-form-making/blob/v4/README.zh-CN.md#在-html-中直接使用) |
+| `@form-making/shadcn`、`@form-making/element-plus`、`@form-making/ant-design-vue` | 按需导入并注册字段定义，设计器和渲染器共用 |
+| `@form-making/designer/browser`、`@form-making/renderer/browser` | npm 包中的浏览器全局脚本和类型。社区仓库的本地 ESM 包不提供这两个入口 |
 
 字段库按[内置字段清单](../../catalog.md)选择。自行开发的字段模块使用 renderer 的 `shared` 入口获得复用能力。

@@ -13,13 +13,31 @@ FormMaking 是基于 Vue 3 和 TypeScript 的可视化表单设计器，支持�
 
 项目采用 pnpm monorepo 管理，设计器、渲染器和各 UI 库的字段包独立组织。设计器与渲染器共用字段定义，支持扩展字段、容器、属性编辑器、动作和样式。
 
+## 通过 npm 安装
+
+在 Vue 3.5+ 项目中，只需填写表单时，安装渲染器和一套字段库即可。
+
+```bash
+pnpm add @form-making/renderer @form-making/shadcn
+```
+
+运行下方设计器和填写页示例时，安装示例直接导入的四个包。
+
+```bash
+pnpm add @form-making/core @form-making/designer @form-making/renderer @form-making/shadcn
+```
+
+不指定标签时默认安装 `latest`。当前社区版发布流程会将较新的 beta 版本同步到 `latest`。如需固定版本，请按包锁定同一批次的版本号。
+
 ## 支持的 UI 库
 
 | UI 库          | 接入方式                                                                                                 |
 | -------------- | -------------------------------------------------------------------------------------------------------- |
-| shadcn         | 使用社区仓库中的字段源码，参考 [Playground 注册配置](./playground/src/libraries/shadcn/config.ts)。      |
-| Element Plus   | 使用社区仓库中的字段包，参考 [Playground 注册配置](./playground/src/libraries/element-plus/index.ts)。   |
-| Ant Design Vue | 使用社区仓库中的字段包，参考 [Playground 注册配置](./playground/src/libraries/ant-design-vue/index.ts)。 |
+| shadcn         | `@form-making/shadcn` · [Playground 注册配置](./playground/src/libraries/shadcn/config.ts) |
+| Element Plus   | `@form-making/element-plus` · [Playground 注册配置](./playground/src/libraries/element-plus/index.ts) |
+| Ant Design Vue | `@form-making/ant-design-vue` · [Playground 注册配置](./playground/src/libraries/ant-design-vue/index.ts) |
+
+Element Plus 和 Ant Design Vue 的 Playground 配置还从 `@form-making/shadcn` 导入分组、栅格等布局。复用这些布局时，请同时安装该包。
 
 后续会扩展更多 UI 库。你可以将项目已有的 Vue 控件封装为自定义字段，也可以[提交 Issue](https://github.com/GavinZhulei/vue-form-making/issues)，说明希望接入的 UI 库、所需控件和使用场景。
 
@@ -45,14 +63,14 @@ FormMaking 是基于 Vue 3 和 TypeScript 的可视化表单设计器，支持�
 
 ## 在 Vue 项目中快速使用
 
-工程使用 Vue 3.5+。GitHub 分支和自动生成的源码归档均在 `packages/` 下提供四个核心包的本地 ESM 和三套字段库源码。各核心包入口为 `index.js` 和 `index.d.ts`。在工程根目录执行以下命令，示例位于 `playground/`。
+如需运行仓库示例或修改字段源码，在社区仓库根目录执行以下命令。`playground/` 使用 `packages/` 中的四个本地 ESM 核心包和三套字段库源码。
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-在 `src/form-fields.ts` 中集中注册设计器和业务页面共用的字段定义。
+在自己的 Vue 项目中，先按上方说明安装设计器和填写页依赖。在 `src/form-fields.ts` 中集中注册设计器和业务页面共用的字段定义。
 
 ```ts
 import {

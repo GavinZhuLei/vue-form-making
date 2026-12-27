@@ -8,7 +8,9 @@ Choose input, select, date, and other fields as needed, together with groups, Fl
 
 ## Install
 
-The example uses the local `packages/shadcn` source in the [community workspace](https://github.com/GavinZhuLei/vue-form-making/tree/v4). Run `pnpm install` at the workspace root and use the example in `playground/`.
+```sh
+pnpm add @form-making/renderer @form-making/shadcn vue@^3.5.0
+```
 
 ## Quick start
 

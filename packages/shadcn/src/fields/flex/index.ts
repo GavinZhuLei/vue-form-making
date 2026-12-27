@@ -29,8 +29,6 @@ export const flexField = defineField<FlexFieldProps>({
   icon: { kind: 'component', component: AlignHorizontalDistributeCenter },
   component: FlexControl,
   printComponent: FlexControl,
-  canvasComponent: FlexCanvasControl,
-  sortableHost: '.fm-flex-control',
   formItem: false,
   defaultSchema: {
     meta: {},
@@ -47,6 +45,8 @@ export const flexField = defineField<FlexFieldProps>({
     children: [],
   },
   design: {
+    canvasComponent: FlexCanvasControl,
+    sortableHost: '.fm-flex-control',
     propsConfig: {
       direction: {
         label: t('props.direction'),

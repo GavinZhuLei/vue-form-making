@@ -1,6 +1,7 @@
 // 字段能力由调用方显式组合，设计器与渲染器共用同一份定义。
 export { inputField, InputControl } from './fields/input'
 export { numberInputField, NumberInputControl } from './fields/number-input'
+export { paginationField, PaginationControl, type PaginationFieldProps } from './fields/pagination'
 export { sliderField, SliderControl } from './fields/slider'
 export { rateField, RateControl } from './fields/rate'
 export { colorPickerField, ColorPickerControl } from './fields/color-picker'
@@ -29,6 +30,7 @@ export {
 } from './fields/table-layout'
 export type { TableLayoutProps, TableCellProps } from './fields/table-layout'
 export { buttonField, ButtonControl } from './fields/button'
+export { dividerField, DividerControl, type DividerFieldProps } from './fields/divider'
 export { alertField, AlertControl } from './fields/alert'
 export {
   inlineSubFormField,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ActionButton } from '@form-making/core'
-import { cardActionButton } from './actionArea'
+import ButtonControl from '../button/ButtonControl.vue'
 import 'element-plus/theme-chalk/el-button.css'
 import type { FieldSize } from '../../utils/size'
 
@@ -27,8 +27,7 @@ const appearance = computed(() => {
 })
 </script>
 <template>
-  <component
-    :is="cardActionButton.component"
+  <ButtonControl
     v-bind="appearance"
     native-type="button"
     :size="size ?? 'md'"
@@ -40,7 +39,7 @@ const appearance = computed(() => {
       :class="!footer && action.props?.circle === true ? 'fm-card-circle-label' : undefined"
       :title="label"
       >{{ label }}</span
-    ></component
+    ></ButtonControl
   >
 </template>
 <style scoped>

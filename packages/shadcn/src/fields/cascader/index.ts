@@ -1,3 +1,4 @@
+import { methods } from '../../controlMethods'
 import { ListTree } from 'lucide-vue-next'
 import {
   defineField,
@@ -88,6 +89,12 @@ export const cascaderField = defineField<CascaderFieldProps>({
     styles: {},
   },
   design: {
+    methodsConfig: {
+      focus: methods.focus,
+      blur: methods.blur,
+      open: methods.open,
+      close: methods.close,
+    },
     propsConfig: {
       defaultValue: {
         setterProps: {

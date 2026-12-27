@@ -6,18 +6,15 @@
 
 本包提供输入、选择、日期时间等字段，以及卡片、基础子表和卡片子表等容器；可用定义以包的公共导出为准。
 
-## 安装与源码接入
-
-本字段库通过主仓库和社区仓库的 `packages/element-plus` 提供源码，与 shadcn 等字段库一样，通过工作区引用本地源码。
-
-在仓库根目录安装依赖并启动示例：
+## 安装
 
 ```sh
-pnpm install
-pnpm --filter playground dev
+pnpm add @form-making/renderer @form-making/element-plus vue@^3.5.0
 ```
 
-在示例中选择 Element Plus。工作区应用通过 `"@form-making/element-plus": "workspace:*"` 引用本地字段包，沿用仓库的 Vite 和 TypeScript 源码解析配置。独立项目需要接入字段源码及相应构建配置，或自行构建分发。
+社区版不支持表单打印。下文的打印行为仅适用于完整版。
+
+如需修改字段源码，在[社区工程](https://github.com/GavinZhuLei/vue-form-making/tree/v4)根目录运行 `pnpm install` 和 `pnpm dev`，在 Playground 中选择对应的组件库。
 
 ## 渲染一个表单
 

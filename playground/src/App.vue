@@ -17,6 +17,13 @@ const router = useRouter()
 
 const libraryId = computed(() => String(route.name))
 
+// 等设计器骨架或错误提示渲染后再移除首屏标志，避免交接时闪白。
+watch(
+  () => Boolean(active.value || error.value),
+  () => document.getElementById('playground-splash')?.remove(),
+  { flush: 'post', once: true },
+)
+
 watch(
   libraryId,
   (id, previousId, onCleanup) => {

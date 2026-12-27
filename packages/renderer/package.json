@@ -1,6 +1,6 @@
 {
   "name": "@form-making/renderer",
-  "version": "4.0.0-beta.3",
+  "version": "4.0.0-beta.4",
   "description": "公共表单渲染器与内置动作，使用内置 Form / FormItem。",
   "type": "module",
   "license": "Apache-2.0",
@@ -27,5 +27,10 @@
     "@form-making/ui": "workspace:*"
   },
   "formMakingEdition": "community",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GavinZhuLei/vue-form-making.git",
+    "directory": "packages/renderer"
+  },
   "private": true
 }
