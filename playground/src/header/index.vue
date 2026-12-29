@@ -63,7 +63,7 @@ const premiumLink = computed(() => ({
   rel: 'noopener noreferrer',
 }))
 
-const siteLinks = computed(() => {
+const siteLinks = computed<{ label: string; href: string; icon?: typeof ArrowUpRight }[]>(() => {
   const home = siteUrl + (zh.value ? '/zh-CN/' : '/en/')
 
   return [
@@ -74,11 +74,6 @@ const siteLinks = computed(() => {
     },
     { label: zh.value ? '价格' : 'Pricing', href: home + 'pricing/' },
     { label: zh.value ? '联系我们' : 'Contact Us', href: home + 'contact/' },
-    {
-      label: zh.value ? 'V3 旧版' : 'V3 Legacy',
-      href: 'https://form.making.link/v3/sample/',
-      icon: ArrowUpRight,
-    },
   ]
 })
 

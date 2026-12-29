@@ -31,10 +31,10 @@ pnpm add @form-making/core @form-making/designer @form-making/renderer @form-mak
 
 ## 支持的 UI 库
 
-| UI 库          | 接入方式                                                                                                 |
-| -------------- | -------------------------------------------------------------------------------------------------------- |
-| shadcn         | `@form-making/shadcn` · [Playground 注册配置](./playground/src/libraries/shadcn/config.ts) |
-| Element Plus   | `@form-making/element-plus` · [Playground 注册配置](./playground/src/libraries/element-plus/index.ts) |
+| UI 库          | 接入方式                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| shadcn         | `@form-making/shadcn` · [Playground 注册配置](./playground/src/libraries/shadcn/config.ts)                |
+| Element Plus   | `@form-making/element-plus` · [Playground 注册配置](./playground/src/libraries/element-plus/index.ts)     |
 | Ant Design Vue | `@form-making/ant-design-vue` · [Playground 注册配置](./playground/src/libraries/ant-design-vue/index.ts) |
 
 Element Plus 和 Ant Design Vue 的 Playground 配置还从 `@form-making/shadcn` 导入分组、栅格等布局。复用这些布局时，请同时安装该包。
