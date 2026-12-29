@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import { resolve } from 'node:path'
 import vue from '@vitejs/plugin-vue'
+import { version as coreVersion } from '../packages/core/package.json'
 import { watchSourceRoots } from '../scripts/vite/watch-source-roots'
 import { componentStyles } from '../scripts/vite/component-styles'
 import tailwind from '@tailwindcss/vite'
@@ -11,6 +12,7 @@ const sdkPackages = new Set(['core', 'ui', 'renderer', 'designer', ...fieldPacka
 const runtimePackages = new Set(['renderer', 'designer'])
 
 export default defineConfig({
+  define: { 'import.meta.env.FM_CORE_VERSION': JSON.stringify(coreVersion) },
   resolve: { conditions: ['form-making-source'] },
   plugins: [
     vue(),
