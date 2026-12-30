@@ -1,7 +1,7 @@
-/*! @form-making/core v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/core v4.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 import { FieldDefinition, FieldChildCandidate, FieldVirtualizationContext, FieldChildrenVirtualization } from '../index.js';
 import { FieldNode } from '../index.js';
-export { d as replaceNestingSelectors, e as styleSheetFieldStyles } from '../types/CVNjogre.js';
+export { d as replaceNestingSelectors, e as styleSheetFieldStyles } from '../types/BGFNN48M.js';
 import 'csstype';
 import '../types/BfCWZK7u.js';
 import 'zod';

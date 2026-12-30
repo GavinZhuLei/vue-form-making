@@ -1,4 +1,4 @@
-/*! @form-making/ui v1.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/ui v1.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 import * as vue from 'vue';
 import { InjectionKey, Ref, VNodeChild, StyleValue, HTMLAttributes, Component, ObjectDirective, ComputedRef } from 'vue';
 import * as class_variance_authority_types from 'class-variance-authority/types';
@@ -10,8 +10,51 @@ import { AlertDialogProps as AlertDialogProps$1, AlertDialogTriggerProps, AlertD
 export { ContextMenuGroup, ContextMenuPortal, ContextMenuRadioGroup, ContextMenuRoot, ContextMenuSub, ContextMenuTrigger, TreeItem, TreeRoot, TreeVirtualizer } from 'reka-ui';
 import { ClassValue } from 'clsx';
 
+type BadgeVariant = 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link';
+interface BadgeProps {
+    variant?: BadgeVariant;
+    asChild?: boolean;
+    class?: string;
+}
+
+declare var __VLS_8$Z: {};
+declare var __VLS_10$7: {};
+declare var __VLS_12$2: {};
+type __VLS_Slots$25 = {} & {
+    prefix?: (props: typeof __VLS_8$Z) => any;
+} & {
+    default?: (props: typeof __VLS_10$7) => any;
+} & {
+    suffix?: (props: typeof __VLS_12$2) => any;
+};
+declare const __VLS_base$25: vue.DefineComponent<BadgeProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<BadgeProps> & Readonly<{}>, {}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$2z: __VLS_WithSlots$25<typeof __VLS_base$25, __VLS_Slots$25>;
+declare const _default$2y: typeof __VLS_export$2z;
+
+type __VLS_WithSlots$25<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
+declare var __VLS_8$Y: {};
+type __VLS_Slots$24 = {} & {
+    default?: (props: typeof __VLS_8$Y) => any;
+};
+declare const __VLS_base$24: vue.DefineComponent<BadgeProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<BadgeProps> & Readonly<{}>, {
+    variant: BadgeVariant;
+}, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export$2y: __VLS_WithSlots$24<typeof __VLS_base$24, __VLS_Slots$24>;
+declare const _default$2x: typeof __VLS_export$2y;
+
+type __VLS_WithSlots$24<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};
+
 declare const buttonStyles: (props?: ({
-    variant?: "link" | "default" | "secondary" | "outline" | "ghost" | "destructive" | null | undefined;
+    variant?: "link" | "default" | "secondary" | "destructive" | "outline" | "ghost" | null | undefined;
     size?: "xs" | "sm" | "md" | "lg" | null | undefined;
     shape?: "circle" | "default" | "round" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
@@ -51,13 +94,13 @@ declare const __VLS_base$23: vue.DefineComponent<__VLS_Props$1v, {}, {}, {}, {},
     loading: boolean;
     ariaLabel: string;
     variant: ButtonVariant;
-    size: ButtonSize;
-    shape: ButtonShape;
-    class: string;
-    type: "button" | "submit" | "reset";
-    disabled: boolean;
     asChild: boolean;
+    class: string;
     as: string;
+    size: ButtonSize;
+    type: "button" | "submit" | "reset";
+    shape: ButtonShape;
+    disabled: boolean;
     ariaPressed: boolean | "true" | "false";
     iconOnly: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
@@ -113,8 +156,8 @@ type __VLS_Slots$21 = {} & {
     default?: (props: typeof __VLS_8$X) => any;
 };
 declare const __VLS_base$21: vue.DefineComponent<ButtonGroupTextProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<ButtonGroupTextProps> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export$2u: __VLS_WithSlots$21<typeof __VLS_base$21, __VLS_Slots$21>;
@@ -190,8 +233,8 @@ declare const __VLS_base$20: vue.DefineComponent<InputProps, {
     "onUpdate:modelValue"?: ((value: string | number) => any) | undefined;
 }>, {
     placeholder: string;
-    size: InputSize;
     class: string;
+    size: InputSize;
     type: InputType;
     disabled: boolean;
     id: string;
@@ -458,11 +501,11 @@ declare const __VLS_base$1Z: vue.DefineComponent<UploadProps, UploadExpose, {}, 
     "onUpdate:fileList"?: ((files: UploadFile[]) => any) | undefined;
 }>, {
     data: UploadData;
-    class: string;
     name: string;
+    class: string;
+    drag: boolean;
     disabled: boolean;
     method: string;
-    drag: boolean;
     onPreview: (file: UploadFile) => boolean | void | Promise<boolean | void>;
     listType: UploadListType;
     showUploadList: boolean | UploadListOptions;
@@ -574,9 +617,9 @@ declare const __VLS_base$1Y: vue.DefineComponent<AutoCompleteProps, AutoComplete
 }>, {
     loading: boolean;
     placeholder: string;
-    size: "xs" | "sm" | "md" | "lg";
-    class: string;
     name: string;
+    class: string;
+    size: "xs" | "sm" | "md" | "lg";
     disabled: boolean;
     modelValue: string;
     clearable: boolean;
@@ -653,8 +696,8 @@ declare const __VLS_base$1X: vue.DefineComponent<NumberInputProps, {
     "onUpdate:modelValue"?: ((value: number | undefined) => any) | undefined;
 }>, {
     placeholder: string;
-    size: InputSize;
     class: string;
+    size: InputSize;
     disabled: boolean;
     id: string;
     max: number;
@@ -774,8 +817,8 @@ declare const __VLS_base$1V: vue.DefineComponent<__VLS_Props$1t, {
 }, string, vue.PublicProps, Readonly<__VLS_Props$1t> & Readonly<{
     onSubmit?: ((event: Event) => any) | undefined;
 }>, {
-    size: FormSize;
     class: string;
+    size: FormSize;
     labelAlign: FormLabelAlign;
     contentJustify: FormContentJustify;
     contentAlign: FormContentAlign;
@@ -840,10 +883,10 @@ type __VLS_Slots$1U = {
 declare const __VLS_base$1U: vue.DefineComponent<__VLS_Props$1s, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$1s> & Readonly<{}>, {
     description: string;
     label: string;
-    size: FormSize;
     class: string;
-    disabled: boolean;
+    size: FormSize;
     error: string;
+    disabled: boolean;
     required: boolean;
     fieldId: string;
     labelAlign: FormLabelAlign;
@@ -1464,8 +1507,8 @@ type __VLS_Slots$1A = {} & {
 };
 declare const __VLS_base$1A: vue.DefineComponent<InputGroupButtonProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<InputGroupButtonProps> & Readonly<{}>, {
     variant: ButtonVariant;
-    size: InputGroupButtonSize;
     class: string;
+    size: InputGroupButtonSize;
     type: "button" | "submit" | "reset";
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export$1$: __VLS_WithSlots$1A<typeof __VLS_base$1A, __VLS_Slots$1A>;
@@ -1701,8 +1744,8 @@ type __VLS_Slots$1x = {} & {
     default?: (props: typeof __VLS_8$L) => any;
 };
 declare const __VLS_base$1x: vue.DefineComponent<__VLS_Props$17, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$17> & Readonly<{}>, {
-    size: "xs" | "sm" | "md" | "lg";
     class: string;
+    size: "xs" | "sm" | "md" | "lg";
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export$1V: __VLS_WithSlots$1x<typeof __VLS_base$1x, __VLS_Slots$1x>;
 declare const _default$1U: typeof __VLS_export$1V;
@@ -1768,10 +1811,10 @@ type __VLS_Slots$1u = {} & {
     default?: (props: typeof __VLS_25) => any;
 };
 declare const __VLS_base$1u: vue.DefineComponent<__VLS_Props$15, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$15> & Readonly<{}>, {
-    class: string;
-    disabled: boolean;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
+    disabled: boolean;
     textValue: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export$1S: __VLS_WithSlots$1u<typeof __VLS_base$1u, __VLS_Slots$1u>;
@@ -1870,8 +1913,8 @@ type __VLS_Slots$1p = {} & {
 };
 declare const __VLS_base$1p: vue.DefineComponent<__VLS_Props$10, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$10> & Readonly<{}>, {
     variant: TabsListVariant;
-    class: string;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
     loop: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
@@ -1950,10 +1993,10 @@ type __VLS_Slots$1m = {} & {
     default?: (props: typeof __VLS_8$D) => any;
 };
 declare const __VLS_base$1m: vue.DefineComponent<__VLS_Props$_, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$_> & Readonly<{}>, {
-    class: string;
-    disabled: boolean;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
+    disabled: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export$1K: __VLS_WithSlots$1m<typeof __VLS_base$1m, __VLS_Slots$1m>;
 declare const _default$1J: typeof __VLS_export$1K;
@@ -1972,8 +2015,8 @@ type __VLS_Slots$1l = {} & {
     default?: (props: typeof __VLS_8$C) => any;
 };
 declare const __VLS_base$1l: vue.DefineComponent<__VLS_Props$Z, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$Z> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
     forceMount: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
@@ -2159,8 +2202,8 @@ type __VLS_Slots$1d = {} & {
     default?: (props: typeof __VLS_8$v) => any;
 };
 declare const __VLS_base$1d: vue.DefineComponent<__VLS_Props$U, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$U> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export$1B: __VLS_WithSlots$1d<typeof __VLS_base$1d, __VLS_Slots$1d>;
@@ -2180,8 +2223,8 @@ type __VLS_Slots$1c = {} & {
     default?: (props: typeof __VLS_8$u) => any;
 };
 declare const __VLS_base$1c: vue.DefineComponent<__VLS_Props$T, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$T> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     forceMount: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export$1A: __VLS_WithSlots$1c<typeof __VLS_base$1c, __VLS_Slots$1c>;
@@ -2347,11 +2390,11 @@ declare const __VLS_export$1o: vue.DefineComponent<__VLS_Props$N, {
 }>, {
     ariaLabel: string;
     value: string;
-    size: SwitchSize;
-    class: string;
-    disabled: boolean;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
+    size: SwitchSize;
+    disabled: boolean;
     id: string;
     modelValue: undefined;
     defaultValue: undefined;
@@ -2384,11 +2427,11 @@ declare const __VLS_export$1n: vue.DefineComponent<CheckboxProps, {}, {}, {}, {}
 }>, {
     ariaLabel: string;
     value: reka_ui.AcceptableValue;
-    size: CheckboxSize;
-    class: string;
-    disabled: boolean;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
+    size: CheckboxSize;
+    disabled: boolean;
     id: string;
     modelValue: CheckboxModelValue;
     defaultValue: CheckboxModelValue;
@@ -2429,11 +2472,11 @@ declare const __VLS_export$1m: vue.DefineComponent<SliderProps, {}, {}, {}, {}, 
     onValueCommit?: ((value: SliderValue) => any) | undefined;
 }>, {
     ariaLabel: string;
-    size: SliderSize;
-    class: string;
-    disabled: boolean;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
+    size: SliderSize;
+    disabled: boolean;
     max: number;
     min: number;
     orientation: SliderOrientation;
@@ -2487,8 +2530,8 @@ declare const __VLS_export$1l: vue.DefineComponent<RateProps, {}, {}, {}, {}, vu
     "onUpdate:modelValue"?: ((value: number) => any) | undefined;
 }>, {
     ariaLabel: string;
-    size: RateSize;
     class: string;
+    size: RateSize;
     disabled: boolean;
     modelValue: number | null;
     readonly: boolean;
@@ -2899,13 +2942,13 @@ declare const __VLS_base$Y: vue.DefineComponent<__VLS_Props$E, {}, {}, {}, {}, v
     "onUpdate:modelValue"?: ((payload: reka_ui.AcceptableValue) => any) | undefined;
 }>, {
     ariaLabel: string;
-    variant: RadioGroupVariant;
-    size: RadioGroupSize;
-    class: string;
     name: string;
-    disabled: boolean;
+    variant: RadioGroupVariant;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
+    size: RadioGroupSize;
+    disabled: boolean;
     orientation: "horizontal" | "vertical";
     dir: reka_ui.Direction;
     modelValue: reka_ui.AcceptableValue;
@@ -2939,13 +2982,13 @@ declare const __VLS_base$X: vue.DefineComponent<__VLS_Props$D, {}, {}, {}, {}, v
 }>, {
     ariaLabel: string;
     value: reka_ui.AcceptableValue;
-    variant: RadioGroupVariant;
-    size: RadioGroupSize;
-    class: string;
     name: string;
-    disabled: boolean;
+    variant: RadioGroupVariant;
     asChild: boolean;
+    class: string;
     as: reka_ui.AsTag | vue.Component;
+    size: RadioGroupSize;
+    disabled: boolean;
     id: string;
     required: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
@@ -3173,8 +3216,8 @@ type __VLS_Props$B = DialogOverlayProps & {
 };
 declare const __VLS_export$10: vue.DefineComponent<__VLS_Props$B, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$B> & Readonly<{}>, {
     class: string;
-    local: boolean;
     blur: number;
+    local: boolean;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, false, {}, any>;
 declare const _default$10: typeof __VLS_export$10;
 
@@ -3703,8 +3746,8 @@ declare const __VLS_base$w: vue.DefineComponent<__VLS_Props$o, {
     rootEl: vue.ComputedRef<HTMLElement | null>;
     viewportEl: vue.ComputedRef<HTMLElement | null>;
 }, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<__VLS_Props$o> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     orientation: "vertical" | "horizontal" | "both";
     viewportElement: HTMLElement | null;
     contentElement: HTMLElement | null;
@@ -4338,8 +4381,8 @@ declare const __VLS_base$r: vue.DefineComponent<ColorPickerProps, {
     onFormatChange?: ((value: ColorPickerFormat) => any) | undefined;
 }>, {
     style: string | false | vue.CSSProperties | StyleValue[] | null;
-    size: ColorPickerSize;
     class: string;
+    size: ColorPickerSize;
     disabled: boolean;
     id: string;
     format: ColorPickerFormat;
@@ -4497,9 +4540,9 @@ declare const __VLS_export$u: vue.DefineComponent<DatePickerProps, PickerExpose,
     onOpenChange?: ((value: boolean) => any) | undefined;
 }>, {
     placeholder: string | [string, string];
-    size: UiSize;
-    class: string;
     name: string;
+    class: string;
+    size: UiSize;
     disabled: boolean;
     mode: DatePickerMode;
     id: string;
@@ -4550,9 +4593,9 @@ declare const __VLS_export$t: vue.DefineComponent<TimePickerProps, PickerExpose,
     onOpenChange?: ((value: boolean) => any) | undefined;
 }>, {
     placeholder: string;
-    size: UiSize;
-    class: string;
     name: string;
+    class: string;
+    size: UiSize;
     disabled: boolean;
     id: string;
     format: string;
@@ -4686,8 +4729,8 @@ type __VLS_Slots$q = {
 declare const __VLS_base$q: vue.DefineComponent<CardProps, {}, {}, {}, {}, vue.ComponentOptionsMixin, vue.ComponentOptionsMixin, {}, string, vue.PublicProps, Readonly<CardProps> & Readonly<{}>, {
     title: string;
     description: string;
-    size: UiSize;
     class: string;
+    size: UiSize;
     padding: number;
     headerActionsCollapse: boolean;
     footerActionsLayout: "vertical" | "horizontal" | "left" | "center" | "right";
@@ -5315,8 +5358,8 @@ declare const SheetHeader: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SheetFooter: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5342,8 +5385,8 @@ declare const SheetFooter: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 
@@ -5561,8 +5604,8 @@ declare const SidebarHeader: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarFooter: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5588,8 +5631,8 @@ declare const SidebarFooter: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarGroup: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5615,8 +5658,8 @@ declare const SidebarGroup: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarGroupLabel: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5642,8 +5685,8 @@ declare const SidebarGroupLabel: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarGroupContent: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5669,8 +5712,8 @@ declare const SidebarGroupContent: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarGroupAction: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5696,8 +5739,8 @@ declare const SidebarGroupAction: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarMenu: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5723,8 +5766,8 @@ declare const SidebarMenu: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarMenuItem: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5750,8 +5793,8 @@ declare const SidebarMenuItem: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarMenuSub: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5777,8 +5820,8 @@ declare const SidebarMenuSub: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarMenuSubItem: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5804,8 +5847,8 @@ declare const SidebarMenuSubItem: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarMenuAction: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5831,8 +5874,8 @@ declare const SidebarMenuAction: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarMenuBadge: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5858,8 +5901,8 @@ declare const SidebarMenuBadge: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarSeparator: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5885,8 +5928,8 @@ declare const SidebarSeparator: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarMenuSkeleton: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5912,8 +5955,8 @@ declare const SidebarMenuSkeleton: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 declare const SidebarInset: vue.DefineComponent<vue.ExtractPropTypes<{
@@ -5939,8 +5982,8 @@ declare const SidebarInset: vue.DefineComponent<vue.ExtractPropTypes<{
         default: undefined;
     };
 }>> & Readonly<{}>, {
-    class: string;
     asChild: boolean;
+    class: string;
     as: string;
 }, {}, {}, {}, string, vue.ComponentProvideOptions, true, {}, any>;
 
@@ -5956,5 +5999,5 @@ interface SidebarContext {
 }
 declare function useSidebar(): SidebarContext;
 
-export { _default$1H as Accordion, _default$1C as AccordionContent, _default$1E as AccordionHeader, _default$1F as AccordionItem, _default$1G as AccordionRoot, _default$1D as AccordionTrigger, _default$2j as Alert, _default$2g as AlertAction, _default$2h as AlertDescription, AlertDialog, _default$22 as AlertDialogAction, _default$21 as AlertDialogCancel, _default$28 as AlertDialogContent, _default$24 as AlertDialogDescription, _default$23 as AlertDialogFooter, _default$27 as AlertDialogHeader, _default$26 as AlertDialogMedia, _default$29 as AlertDialogOverlay, _default$2a as AlertDialogPortal, _default$2c as AlertDialogRoot, _default$25 as AlertDialogTitle, _default$2b as AlertDialogTrigger, _default$2i as AlertTitle, _default$2o as AutoComplete, _default$2w as Button, _default$2v as ButtonGroup, _default$2u as ButtonGroupSeparator, _default$2t as ButtonGroupText, CONTROL_TEXT_SIZE_CLASS, _default$s as Card, _default$n as CardAction, _default$m as CardContent, _default$o as CardDescription, _default$l as CardFooter, _default$q as CardHeader, _default$r as CardRoot, _default$p as CardTitle, _default$x as Cascader, _default$w as CascaderPanel, _default$1m as Checkbox, _default$15 as CheckboxGroup, _default$1B as Collapsible, _default$1z as CollapsibleContent, _default$1A as CollapsibleTrigger, _default$v as ColorPicker, _default$k as ContextMenu, _default$g as ContextMenuCheckboxItem, _default$j as ContextMenuContent, _default$h as ContextMenuItem, _default$d as ContextMenuLabel, _default$f as ContextMenuRadioItem, _default$c as ContextMenuSeparator, _default$b as ContextMenuShortcut, _default$i as ContextMenuSubContent, _default$e as ContextMenuSubTrigger, _default$u as DatePicker, _default$14 as Dialog, _default$$ as DialogClose, _default$11 as DialogContent, _default$X as DialogDescription, _default$Z as DialogFooter, _default$_ as DialogHeader, _default$10 as DialogOverlay, _default$13 as DialogRoot, _default$Y as DialogTitle, _default$12 as DialogTrigger, _default$W as DropdownMenu, _default$U as DropdownMenuContent, _default$S as DropdownMenuGroup, _default$T as DropdownMenuItem, _default$Q as DropdownMenuLabel, _default$R as DropdownMenuSeparator, _default$P as DropdownMenuShortcut, _default$V as DropdownMenuTrigger, FORM_CONTEXT_KEY, _default$2l as Form, _default$2k as FormItem, _default$2r as Image, _default$2q as ImagePreviewGroup, _default$2s as Input, _default$20 as InputGroup, _default$1$ as InputGroupAddon, _default$1_ as InputGroupButton, _default$1Y as InputGroupInput, _default$1Z as InputGroupText, _default$1X as InputGroupTextarea, _default$2m as Label, _default$F as LocaleMessagesProvider, METHOD_CALLBACK_KEY, _default$1h as NavigationMenu, _default$1c as NavigationMenuContent, _default$19 as NavigationMenuIndicator, _default$1e as NavigationMenuItem, _default$1b as NavigationMenuLink, _default$1f as NavigationMenuList, _default$1g as NavigationMenuRoot, _default$1d as NavigationMenuTrigger, _default$1a as NavigationMenuViewport, _default$2n as NumberInput, _default$1y as Pagination, _default$1w as PaginationContent, _default$1r as PaginationEllipsis, _default$1s as PaginationItem, _default$1u as PaginationNext, _default$1p as PaginationPageSize, _default$1t as PaginationPages, _default$1v as PaginationPrevious, _default$1o as PaginationQuickJumper, _default$1x as PaginationRoot, _default$1q as PaginationTotal, _default$O as Popover, _default$M as PopoverContent, _default$L as PopoverPortal, _default$O as PopoverRoot, _default$N as PopoverTrigger, _default$18 as RadioGroup, _default$16 as RadioGroupItem, _default$17 as RadioGroupRoot, _default$1k as Rate, _default$D as Resizable, _default$A as ResizableHandle, _default$B as ResizablePanel, _default$C as ResizablePanelGroup, _default$E as ScrollArea, _default_1 as Segmented, _default$1i as SegmentedItem, _default$1j as SegmentedRoot, _default$1W as Select, _default$1S as SelectContent, _default$1Q as SelectGroup, _default$1R as SelectItem, _default$1P as SelectLabel, _default$1V as SelectRoot, _default$1N as SelectScrollDownButton, _default$1O as SelectScrollUpButton, _default$1U as SelectTrigger, _default$1T as SelectValue, _default$2f as Separator, _default$2e as SeparatorRoot, _default$8 as Sheet, _default$$ as SheetClose, _default$7 as SheetContent, _default$X as SheetDescription, SheetFooter, SheetHeader, _default$13 as SheetRoot, _default$Y as SheetTitle, _default$12 as SheetTrigger, _default$6 as Sidebar, _default$3 as SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, _default$2 as SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, _default$2 as SidebarMenuSubButton, SidebarMenuSubItem, _default$4 as SidebarProvider, _default as SidebarRail, _default$5 as SidebarRoot, SidebarSeparator, _default$1 as SidebarTrigger, _default$1l as Slider, _default$1n as Switch, _default$1L as Tabs, _default$1I as TabsContent, _default$1M as TabsList, _default$1K as TabsRoot, _default$1J as TabsTrigger, _default$t as TimePicker, _default$K as Tooltip, _default$J as TooltipContent, _default$I as TooltipProvider, _default$H as TooltipText, _default$G as TooltipTrigger, _default$z as Tree, _default$y as TreeSelect, UPLOAD_LIST_IGNORE, UiSize, _default$2p as Upload, _default$a as VirtualList, _default$9 as VirtualRegion, cn, formatDatePickerValue, formatTimePickerValue, navigationMenuTriggerStyle, toast, useAlertDialog, useLocaleMessages, useMarqueeSelection, useMethodCallback, useSidebar, useVirtualList, useVirtualViewport, vTooltip };
-export type { AccordionItemOption, AccordionProps, AccordionRootProps, AccordionValue, AlertDialogActionContext, AlertDialogExpose, AlertDialogHandle, AlertDialogLayoutSize, AlertDialogOptions, AlertDialogProps, AlertDialogResult, AlertDialogService, AlertProps, AlertType, AlertVariant, AutoCompleteExpose, AutoCompleteFilterOption, AutoCompleteOption, AutoCompleteOptionGroup, AutoCompleteOptionsProp, AutoCompleteProps, AutosizeOptions, AutosizeProp, ButtonGroupOrientation, ButtonGroupProps, ButtonGroupSeparatorProps, ButtonGroupTextProps, ButtonShape, ButtonSize, ButtonVariant, CardProps, CascaderBaseProps, CascaderCheckedStrategy, CascaderEntry, CascaderExpandTrigger, CascaderExpose, CascaderModelValue, CascaderOption, CascaderPanelExpose, CascaderPanelProps, CascaderProps, CascaderValue, CheckboxGroupOption, CheckboxGroupOrientation, CheckboxGroupProps, CheckboxGroupValue, CheckboxSize, ColorPickerFormat, ColorPickerPlacement, ColorPickerPreset, ColorPickerProps, ColorPickerSize, ColorPickerTrigger, ContextMenuOption, ContextMenuProps, DatePickerDisabledDate, DatePickerDisabledDateInfo, PickerExpose as DatePickerExpose, DatePickerKind, DatePickerMode, DatePickerModelValue, DatePickerPreset, DatePickerProps, DatePickerShowTimeOptions, DialogActionContext, DialogExpose, DialogFooterLayout, DialogProps, DialogWidth, DropdownItemVariant, FormContentAlign, FormContentJustify, FormContext, FormLabelAlign, FormLabelWidth, FormSize, ImagePlaceholder, ImagePreviewGroupExpose, ImagePreviewGroupProps, ImagePreviewItem, ImagePreviewOptions, ImageProps, ImageTransform, ImageTransformAction, InputGroupAddonAlign, InputGroupButtonProps, InputGroupButtonSize, InputProps, InputSize, InputType, LocaleMessageDictionary, LocaleMessageParams, MarqueeSelectionOptions, MarqueeSelectionRect, MarqueeSelectionResult, MarqueeSelectionTarget, NavigationMenuLinkOption, NavigationMenuOption, NavigationMenuProps, NavigationMenuRootProps, NumberInputProps, PaginationProps, PickerDisabledTime, PickerInvalidInfo, PickerPlacement, PickerScalar, PickerTimeParts, RadioGroupOption, RadioGroupOrientation, RadioGroupProps, RadioGroupSize, RadioGroupValue, RadioGroupVariant, RateProps, RateSize, ResizablePanelOption, ResizableProps, SegmentedOption, SegmentedOrientation, SegmentedProps, SegmentedRootProps, SegmentedShape, SegmentedSize, SegmentedValue, SelectMode, SelectModelValue, SelectOption, SelectOptionGroup, SelectOptionsProp, SelectProps, SheetProps, SheetSide, SidebarGroupOption, SidebarItemOption, SidebarProps, SliderOrientation, SliderProps, SliderSize, SliderValue, SwitchSize, TabsItem, TabsListVariant, TabsProps, PickerExpose as TimePickerExpose, TimePickerModelValue, TimePickerProps, ToastAction, ToastOptions, ToastPosition, ToastPromiseOptions, TooltipAlign, TooltipDirectiveOptions, TooltipDirectiveValue, TooltipSide, TooltipTextProps, TreeExpose, TreeItemSlotProps, TreeKey, TreeNode, TreeProps, TreeSelectCheckedStrategy, TreeSelectEntry, TreeSelectExpose, TreeSelectModelValue, TreeSelectNodeSlotProps, TreeSelectProps, TreeSelectionMode, TreeVirtualOptions, UploadAction, UploadBeforeResult, UploadData, UploadDataFields, UploadExpose, UploadFile, UploadListActionOption, UploadListOptions, UploadListType, UploadProps, UploadRequest, UploadRequestOptions, UploadStatus, VirtualKey, VirtualListEntry, VirtualListOptions, VirtualViewport };
+export { _default$1H as Accordion, _default$1C as AccordionContent, _default$1E as AccordionHeader, _default$1F as AccordionItem, _default$1G as AccordionRoot, _default$1D as AccordionTrigger, _default$2j as Alert, _default$2g as AlertAction, _default$2h as AlertDescription, AlertDialog, _default$22 as AlertDialogAction, _default$21 as AlertDialogCancel, _default$28 as AlertDialogContent, _default$24 as AlertDialogDescription, _default$23 as AlertDialogFooter, _default$27 as AlertDialogHeader, _default$26 as AlertDialogMedia, _default$29 as AlertDialogOverlay, _default$2a as AlertDialogPortal, _default$2c as AlertDialogRoot, _default$25 as AlertDialogTitle, _default$2b as AlertDialogTrigger, _default$2i as AlertTitle, _default$2o as AutoComplete, _default$2y as Badge, _default$2x as BadgeRoot, _default$2w as Button, _default$2v as ButtonGroup, _default$2u as ButtonGroupSeparator, _default$2t as ButtonGroupText, CONTROL_TEXT_SIZE_CLASS, _default$s as Card, _default$n as CardAction, _default$m as CardContent, _default$o as CardDescription, _default$l as CardFooter, _default$q as CardHeader, _default$r as CardRoot, _default$p as CardTitle, _default$x as Cascader, _default$w as CascaderPanel, _default$1m as Checkbox, _default$15 as CheckboxGroup, _default$1B as Collapsible, _default$1z as CollapsibleContent, _default$1A as CollapsibleTrigger, _default$v as ColorPicker, _default$k as ContextMenu, _default$g as ContextMenuCheckboxItem, _default$j as ContextMenuContent, _default$h as ContextMenuItem, _default$d as ContextMenuLabel, _default$f as ContextMenuRadioItem, _default$c as ContextMenuSeparator, _default$b as ContextMenuShortcut, _default$i as ContextMenuSubContent, _default$e as ContextMenuSubTrigger, _default$u as DatePicker, _default$14 as Dialog, _default$$ as DialogClose, _default$11 as DialogContent, _default$X as DialogDescription, _default$Z as DialogFooter, _default$_ as DialogHeader, _default$10 as DialogOverlay, _default$13 as DialogRoot, _default$Y as DialogTitle, _default$12 as DialogTrigger, _default$W as DropdownMenu, _default$U as DropdownMenuContent, _default$S as DropdownMenuGroup, _default$T as DropdownMenuItem, _default$Q as DropdownMenuLabel, _default$R as DropdownMenuSeparator, _default$P as DropdownMenuShortcut, _default$V as DropdownMenuTrigger, FORM_CONTEXT_KEY, _default$2l as Form, _default$2k as FormItem, _default$2r as Image, _default$2q as ImagePreviewGroup, _default$2s as Input, _default$20 as InputGroup, _default$1$ as InputGroupAddon, _default$1_ as InputGroupButton, _default$1Y as InputGroupInput, _default$1Z as InputGroupText, _default$1X as InputGroupTextarea, _default$2m as Label, _default$F as LocaleMessagesProvider, METHOD_CALLBACK_KEY, _default$1h as NavigationMenu, _default$1c as NavigationMenuContent, _default$19 as NavigationMenuIndicator, _default$1e as NavigationMenuItem, _default$1b as NavigationMenuLink, _default$1f as NavigationMenuList, _default$1g as NavigationMenuRoot, _default$1d as NavigationMenuTrigger, _default$1a as NavigationMenuViewport, _default$2n as NumberInput, _default$1y as Pagination, _default$1w as PaginationContent, _default$1r as PaginationEllipsis, _default$1s as PaginationItem, _default$1u as PaginationNext, _default$1p as PaginationPageSize, _default$1t as PaginationPages, _default$1v as PaginationPrevious, _default$1o as PaginationQuickJumper, _default$1x as PaginationRoot, _default$1q as PaginationTotal, _default$O as Popover, _default$M as PopoverContent, _default$L as PopoverPortal, _default$O as PopoverRoot, _default$N as PopoverTrigger, _default$18 as RadioGroup, _default$16 as RadioGroupItem, _default$17 as RadioGroupRoot, _default$1k as Rate, _default$D as Resizable, _default$A as ResizableHandle, _default$B as ResizablePanel, _default$C as ResizablePanelGroup, _default$E as ScrollArea, _default_1 as Segmented, _default$1i as SegmentedItem, _default$1j as SegmentedRoot, _default$1W as Select, _default$1S as SelectContent, _default$1Q as SelectGroup, _default$1R as SelectItem, _default$1P as SelectLabel, _default$1V as SelectRoot, _default$1N as SelectScrollDownButton, _default$1O as SelectScrollUpButton, _default$1U as SelectTrigger, _default$1T as SelectValue, _default$2f as Separator, _default$2e as SeparatorRoot, _default$8 as Sheet, _default$$ as SheetClose, _default$7 as SheetContent, _default$X as SheetDescription, SheetFooter, SheetHeader, _default$13 as SheetRoot, _default$Y as SheetTitle, _default$12 as SheetTrigger, _default$6 as Sidebar, _default$3 as SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, _default$2 as SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, _default$2 as SidebarMenuSubButton, SidebarMenuSubItem, _default$4 as SidebarProvider, _default as SidebarRail, _default$5 as SidebarRoot, SidebarSeparator, _default$1 as SidebarTrigger, _default$1l as Slider, _default$1n as Switch, _default$1L as Tabs, _default$1I as TabsContent, _default$1M as TabsList, _default$1K as TabsRoot, _default$1J as TabsTrigger, _default$t as TimePicker, _default$K as Tooltip, _default$J as TooltipContent, _default$I as TooltipProvider, _default$H as TooltipText, _default$G as TooltipTrigger, _default$z as Tree, _default$y as TreeSelect, UPLOAD_LIST_IGNORE, UiSize, _default$2p as Upload, _default$a as VirtualList, _default$9 as VirtualRegion, cn, formatDatePickerValue, formatTimePickerValue, navigationMenuTriggerStyle, toast, useAlertDialog, useLocaleMessages, useMarqueeSelection, useMethodCallback, useSidebar, useVirtualList, useVirtualViewport, vTooltip };
+export type { AccordionItemOption, AccordionProps, AccordionRootProps, AccordionValue, AlertDialogActionContext, AlertDialogExpose, AlertDialogHandle, AlertDialogLayoutSize, AlertDialogOptions, AlertDialogProps, AlertDialogResult, AlertDialogService, AlertProps, AlertType, AlertVariant, AutoCompleteExpose, AutoCompleteFilterOption, AutoCompleteOption, AutoCompleteOptionGroup, AutoCompleteOptionsProp, AutoCompleteProps, AutosizeOptions, AutosizeProp, BadgeProps, BadgeVariant, ButtonGroupOrientation, ButtonGroupProps, ButtonGroupSeparatorProps, ButtonGroupTextProps, ButtonShape, ButtonSize, ButtonVariant, CardProps, CascaderBaseProps, CascaderCheckedStrategy, CascaderEntry, CascaderExpandTrigger, CascaderExpose, CascaderModelValue, CascaderOption, CascaderPanelExpose, CascaderPanelProps, CascaderProps, CascaderValue, CheckboxGroupOption, CheckboxGroupOrientation, CheckboxGroupProps, CheckboxGroupValue, CheckboxSize, ColorPickerFormat, ColorPickerPlacement, ColorPickerPreset, ColorPickerProps, ColorPickerSize, ColorPickerTrigger, ContextMenuOption, ContextMenuProps, DatePickerDisabledDate, DatePickerDisabledDateInfo, PickerExpose as DatePickerExpose, DatePickerKind, DatePickerMode, DatePickerModelValue, DatePickerPreset, DatePickerProps, DatePickerShowTimeOptions, DialogActionContext, DialogExpose, DialogFooterLayout, DialogProps, DialogWidth, DropdownItemVariant, FormContentAlign, FormContentJustify, FormContext, FormLabelAlign, FormLabelWidth, FormSize, ImagePlaceholder, ImagePreviewGroupExpose, ImagePreviewGroupProps, ImagePreviewItem, ImagePreviewOptions, ImageProps, ImageTransform, ImageTransformAction, InputGroupAddonAlign, InputGroupButtonProps, InputGroupButtonSize, InputProps, InputSize, InputType, LocaleMessageDictionary, LocaleMessageParams, MarqueeSelectionOptions, MarqueeSelectionRect, MarqueeSelectionResult, MarqueeSelectionTarget, NavigationMenuLinkOption, NavigationMenuOption, NavigationMenuProps, NavigationMenuRootProps, NumberInputProps, PaginationProps, PickerDisabledTime, PickerInvalidInfo, PickerPlacement, PickerScalar, PickerTimeParts, RadioGroupOption, RadioGroupOrientation, RadioGroupProps, RadioGroupSize, RadioGroupValue, RadioGroupVariant, RateProps, RateSize, ResizablePanelOption, ResizableProps, SegmentedOption, SegmentedOrientation, SegmentedProps, SegmentedRootProps, SegmentedShape, SegmentedSize, SegmentedValue, SelectMode, SelectModelValue, SelectOption, SelectOptionGroup, SelectOptionsProp, SelectProps, SheetProps, SheetSide, SidebarGroupOption, SidebarItemOption, SidebarProps, SliderOrientation, SliderProps, SliderSize, SliderValue, SwitchSize, TabsItem, TabsListVariant, TabsProps, PickerExpose as TimePickerExpose, TimePickerModelValue, TimePickerProps, ToastAction, ToastOptions, ToastPosition, ToastPromiseOptions, TooltipAlign, TooltipDirectiveOptions, TooltipDirectiveValue, TooltipSide, TooltipTextProps, TreeExpose, TreeItemSlotProps, TreeKey, TreeNode, TreeProps, TreeSelectCheckedStrategy, TreeSelectEntry, TreeSelectExpose, TreeSelectModelValue, TreeSelectNodeSlotProps, TreeSelectProps, TreeSelectionMode, TreeVirtualOptions, UploadAction, UploadBeforeResult, UploadData, UploadDataFields, UploadExpose, UploadFile, UploadListActionOption, UploadListOptions, UploadListType, UploadProps, UploadRequest, UploadRequestOptions, UploadStatus, VirtualKey, VirtualListEntry, VirtualListOptions, VirtualViewport };

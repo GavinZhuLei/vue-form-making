@@ -1,6 +1,6 @@
 {
   "name": "@form-making/ui",
-  "version": "1.0.0-beta.4",
+  "version": "1.0.0-beta.5",
   "description": "Vue 3 components and theme provider for FormMaking, built with Reka UI and Tailwind CSS v4 and styled after shadcn/ui.",
   "type": "module",
   "license": "Apache-2.0",

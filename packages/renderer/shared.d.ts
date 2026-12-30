@@ -1,10 +1,10 @@
-/*! @form-making/renderer v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/renderer v4.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 import * as vue from 'vue';
 import { Ref, Component, ComputedRef } from 'vue';
 import * as _form_making_ui_provider from '@form-making/ui/provider';
 import { createLocales } from '@form-making/core/internal/locale';
-import { b as RendererMessages, c as RendererTranslate } from './types/DqObEjWG.js';
-export { R as RendererLocale, a as RendererMessageKey } from './types/DqObEjWG.js';
+import { b as RendererMessages, c as RendererTranslate } from './types/Dcrakfsm.js';
+export { R as RendererLocale, a as RendererMessageKey } from './types/Dcrakfsm.js';
 import { FieldValueType, IconCatalog, IconOption, FormSchema, FieldDefinition, FieldDevice, FieldNode, FieldPrintProps, PanelConfigContext } from '@form-making/core';
 
 declare const rendererComposer: ReturnType<typeof createLocales<RendererMessages>>;

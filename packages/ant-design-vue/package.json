@@ -1,7 +1,7 @@
 {
   "name": "@form-making/ant-design-vue",
   "private": true,
-  "version": "1.0.0-beta.4",
+  "version": "1.0.0-beta.5",
   "description": "Ant Design Vue 基础字段定义、控件与设计配置。",
   "type": "module",
   "license": "Apache-2.0",

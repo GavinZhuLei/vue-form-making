@@ -1,6 +1,6 @@
-/*! @form-making/core v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/core v4.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 import { ScriptValuePath } from '../index.js';
-import '../types/1eLsH6l8.js';
+import '../types/CJthvxHy.js';
 import 'zod';
 import '../types/BfCWZK7u.js';
 

@@ -1,10 +1,10 @@
-/*! @form-making/renderer v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/renderer v4.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 import * as _form_making_core from '@form-making/core';
-import { ValidatorRule, FormApi, FieldEventFormApi, FormSchema, FieldDevice, FieldDefinition, IconCatalog, ActionDefinition, ExpressionFunctionDefinition, DataSourceProvider, DataSourceResolver, ScriptRuntime, JsonValue } from '@form-making/core';
+import { ValidatorRule, FormApi, FieldEventFormApi, FormSchema, DataSource, FieldDevice, FieldDefinition, IconCatalog, ActionDefinition, ExpressionFunctionDefinition, DataSourceProvider, DataSourceResolver, ScriptRuntime, JsonValue } from '@form-making/core';
 export { FieldDefinition, FieldMeta, FieldNode, FieldPrintProps, FormSchema, ValidatorRule } from '@form-making/core';
 import * as vue from 'vue';
 import { Component } from 'vue';
-export { R as RendererLocale, a as RendererMessageKey, b as RendererMessages, c as RendererTranslate } from './types/DqObEjWG.js';
+export { R as RendererLocale, a as RendererMessageKey, b as RendererMessages, c as RendererTranslate } from './types/Dcrakfsm.js';
 import { ToastPosition } from '@form-making/ui';
 import '@form-making/ui/provider';
 import '@form-making/core/internal/locale';
@@ -40,6 +40,8 @@ declare const __VLS_export: <Model extends Record<string, unknown> = Record<stri
     props: vue.PublicProps & __VLS_PrettifyLocal<{
         /** 要渲染的表单结构；从 schema.fields 开始递归渲染。 */
         schema: FormSchema;
+        /** 宿主预置的数据源，同 ID 的表单副本优先。 */
+        dataSources?: readonly DataSource[];
         /** 当前展示设备；未传时按视口宽度自动判断。 */
         device?: FieldDevice;
         /** 禁用整张表单；恢复时继续遵循字段自身的禁用状态。 */
@@ -61,7 +63,7 @@ declare const __VLS_export: <Model extends Record<string, unknown> = Record<stri
         /** 宿主提供的脚本执行环境。 */
         scriptRuntime?: ScriptRuntime;
     } & {
-        onSubmit?: ((value: Partial<Model>, outcome: ValidateOutcome) => any) | undefined;
+        onSubmit?: ((value: Partial<Model>) => any) | undefined;
         "onUpdate:modelValue"?: ((value: Model) => any) | undefined;
         "onState-expression-error"?: ((detail: {
             fieldId: string;
@@ -69,6 +71,7 @@ declare const __VLS_export: <Model extends Record<string, unknown> = Record<stri
             scopePath: Array<string | null>;
             diagnostics: _form_making_core.ExpressionDiagnostic[];
         }) => any) | undefined;
+        "onValidate-failed"?: ((outcome: ValidateOutcome) => any) | undefined;
         "onEvent-error"?: ((detail: EventErrorDetail) => any) | undefined;
     }> & (typeof globalThis extends {
         __VLS_PROPS_FALLBACK: infer P;
@@ -84,7 +87,8 @@ declare const __VLS_export: <Model extends Record<string, unknown> = Record<stri
             diagnostics: _form_making_core.ExpressionDiagnostic[];
         }): void;
         (e: "update:modelValue", value: Model): void;
-        (e: "submit", value: Partial<Model>, outcome: ValidateOutcome): void;
+        (e: "submit", value: Partial<Model>): void;
+        (e: "validate-failed", outcome: ValidateOutcome): void;
         (e: "event-error", detail: EventErrorDetail): void;
     };
 }>) => vue.VNode<vue.RendererNode, vue.RendererElement, {

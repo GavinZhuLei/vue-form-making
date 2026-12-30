@@ -1,8 +1,8 @@
-/*! @form-making/core v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/core v4.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 import { FieldDefinition } from '../index.js';
 import { ScriptValuePath, FieldTarget } from '../index.js';
 import { FieldNode } from '../index.js';
-export { z as zFieldMeta, v as zValidatorRule } from '../types/1eLsH6l8.js';
+export { z as zFieldMeta, v as zValidatorRule } from '../types/CJthvxHy.js';
 import 'csstype';
 import '../types/BfCWZK7u.js';
 import 'zod';

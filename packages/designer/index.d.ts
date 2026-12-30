@@ -1,4 +1,4 @@
-/*! @form-making/designer v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/designer v4.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 import * as vue from 'vue';
 import { Component, Ref, ComputedRef } from 'vue';
 import { FormSchema, ValidateResult, DesignerConfig, IconCatalog, HttpDataSource, FieldEventAction, FieldNode, ActionTarget, FieldDefinition, ScriptApiRegistry, ActionDefinition, ExpressionFunctionDefinition, FieldPosition, FieldContainerPatch, ValidatorRule, FieldState, FormStyleSheet, DataSource, FieldIcon, ExpressionContext, ExpressionValue, ExpressionEvaluationOptions } from '@form-making/core';

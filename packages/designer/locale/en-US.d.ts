@@ -1,4 +1,4 @@
-/*! @form-making/designer v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/designer v4.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 declare const enUS: {
     fallback: {
         designer: {
@@ -195,6 +195,13 @@ declare const enUS: {
                 save: string;
                 unsaved: string;
                 delete: string;
+                global: string;
+                overridden: string;
+                local: string;
+                restore: string;
+                restoreDescription: string;
+                duplicateName: string;
+                invalidRegistration: string;
                 copySource: string;
                 deleteTitle: string;
                 deleteDescription: string;
@@ -461,6 +468,8 @@ declare const enUS: {
                 formReady: string;
                 formReset: string;
                 formChange: string;
+                formSubmit: string;
+                formValidateFailed: string;
                 failurePolicy: string;
                 failureStop: string;
                 failureContinue: string;
@@ -1220,6 +1229,13 @@ declare const enUS: {
             save: string;
             unsaved: string;
             delete: string;
+            global: string;
+            overridden: string;
+            local: string;
+            restore: string;
+            restoreDescription: string;
+            duplicateName: string;
+            invalidRegistration: string;
             copySource: string;
             deleteTitle: string;
             deleteDescription: string;
@@ -1486,6 +1502,8 @@ declare const enUS: {
             formReady: string;
             formReset: string;
             formChange: string;
+            formSubmit: string;
+            formValidateFailed: string;
             failurePolicy: string;
             failureStop: string;
             failureContinue: string;

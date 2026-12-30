@@ -1,12 +1,12 @@
-/*! @form-making/core v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/core v4.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 import { ActionDefinition, ActionValidationContext } from '../index.js';
-export { m as expressionValueType, n as matchesExpressionType } from '../types/DY98wX-j.js';
+export { m as expressionValueType, n as matchesExpressionType } from '../types/BgcJ7TM0.js';
 import { ExpressionValue, ExpressionVariableDefinition, ExpressionContext, ExpressionDiagnostic, ExpressionFunctionDefinition, FieldDefinition, FieldValueType } from '../index.js';
 import { FieldEventAction, FormSchema, FieldState, FieldNode } from '../index.js';
 import { FieldTargetInfo } from './fieldTargets.js';
 import '../types/BfCWZK7u.js';
 import 'zod';
-import '../types/kwn-OxXC.js';
+import '../types/fTMPuMLs.js';
 import 'csstype';
 
 declare const expressionSizeLimit = 1000000;

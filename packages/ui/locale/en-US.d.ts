@@ -1,4 +1,4 @@
-/*! @form-making/ui v1.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
+/*! @form-making/ui v1.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
 declare const enUS: {
     readonly code: "en-US";
     readonly fallback: {

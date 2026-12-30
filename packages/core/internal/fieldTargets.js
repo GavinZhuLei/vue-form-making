@@ -1,2 +1,2 @@
-/*! @form-making/core v4.0.0-beta.4 | Apache-2.0 License | https://form.making.link */
-export{f as META_INHERIT_NAMES,a as collectFieldTargets,c as fieldTargetScope,h as readTargetValue,d as resolveFieldStateTarget,g as resolveValueInput,b as sharedArrayDepth,e as supportsContainerStyles,i as targetValuePaths}from'../chunks/XAWKYYZ7.js';export{d as zFieldMeta,c as zValidatorRule}from'../chunks/2JYIOK7Q.js';import'../chunks/6YDEAPX7.js';
+/*! @form-making/core v4.0.0-beta.5 | Apache-2.0 License | https://form.making.link */
+export{f as META_INHERIT_NAMES,a as collectFieldTargets,c as fieldTargetScope,h as readTargetValue,d as resolveFieldStateTarget,g as resolveValueInput,b as sharedArrayDepth,e as supportsContainerStyles,i as targetValuePaths}from'../chunks/XAWKYYZ7.js';export{f as zFieldMeta,e as zValidatorRule}from'../chunks/7HHI7EUE.js';import'../chunks/6YDEAPX7.js';

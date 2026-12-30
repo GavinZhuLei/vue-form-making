@@ -1,6 +1,6 @@
 {
   "name": "@form-making/designer",
-  "version": "4.0.0-beta.4",
+  "version": "4.0.0-beta.5",
   "description": "Visual form designer for Vue 3 with a drag-and-drop canvas, field palette, property panel and toolbar. Uses @form-making/ui for components and theming.",
   "type": "module",
   "license": "Apache-2.0",

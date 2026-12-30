@@ -1,0 +1,1 @@
+import{defineAction as e}from "@form-making/core";import{validationPassed as o}from "./fcojXMoI.js";import{t}from "./BjfVGzXx.js";const p=e({type:"submit",title:t("title"),description:t("description"),group:{key:"form",title:t("group")},defaultParams:{},async execute(r,i){if(!o(await i.form.submit()))return!1;}});export{p as submitAction};
