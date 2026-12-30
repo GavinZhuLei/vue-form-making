@@ -38,8 +38,10 @@ import {
   textField,
 } from '@form-making/shadcn'
 import { paletteT } from '../../locale'
+import { playgroundDataSources } from '../dataSources'
 
 export const config = defineConfig({
+  dataSources: playgroundDataSources,
   fields: [
     accordionField,
     accordionItemField,

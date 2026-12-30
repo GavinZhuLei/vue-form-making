@@ -40,11 +40,13 @@ import {
   textField,
 } from '@form-making/shadcn'
 import { paletteT } from '../../locale'
+import { playgroundDataSources } from '../dataSources'
 import './theme.css'
 
 export const contentClass = 'playground-element-plus'
 
 export const config = defineConfig({
+  dataSources: playgroundDataSources,
   expressionFunctions: builtinExpressionFunctions,
   fields: [
     accordionField,

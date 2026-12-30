@@ -41,6 +41,7 @@ import { deviceSelectField } from './custom-fields/device-select'
 import { dynamicLocalizedInputField } from './custom-fields/dynamic-localized-input'
 import { panelSectionField, sectionPanelField } from './custom-fields/section-panel'
 import { paletteT } from '../../locale'
+import { playgroundDataSources } from '../dataSources'
 import { customActions } from './custom-actions'
 
 const scriptApi = defineScriptApi({
@@ -125,6 +126,7 @@ export const designerFields = [
 export const actions = [...builtinActions, ...customActions]
 
 export const designerConfig = defineConfig({
+  dataSources: playgroundDataSources,
   expressionFunctions: builtinExpressionFunctions,
   fields: designerFields,
   actions,
