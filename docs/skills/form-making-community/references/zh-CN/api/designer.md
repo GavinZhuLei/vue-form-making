@@ -17,6 +17,7 @@
 | `schemaCache.enabled`           | `boolean`，默认 `true`                            | 有效的本地缓存可作为初始 Schema。设为 `false` 时，宿主负责保存和恢复。                                                                 |
 | `schemaCache.key`               | `string`，默认 `form-making:designer:schema:v1`   | 浏览器 localStorage 的存储键。                                                                                                         |
 | `styleSystem`                   | `StyleSystemConfig`，默认使用内置目录             | 按分组和属性覆盖样式面板能力。[样式配置](./extensions.md#样式)                                                                         |
+| `dataSources`                   | `readonly DataSource[]`，可选                     | 宿主注册的数据源列表。内置预览自动接收该列表。                                                                                         |
 | `dataSourceProvider`            | `DataSourceProvider`，可选                        | 提供 `fetch?: typeof globalThis.fetch` 和 `timeoutMs?: number`。默认全局 `fetch`，超时 `30_000` 毫秒。[数据源](./extensions.md#数据源) |
 | `scripts.runtime`               | `ScriptRuntime`，可选                             | 为脚本动作、校验和 HTTP 阶段脚本提供执行器与 API。[脚本](./extensions.md#脚本运行器)                                                   |
 | `behavior.selectAfterDrag`      | `boolean`，默认 `true`                            | 拖放完成后自动选中目标字段。                                                                                                           |
@@ -42,12 +43,12 @@ const config = defineConfig({
 
 从 `@form-making/designer` 导入。为外层容器提供明确高度，使用 `v-model:schema` 跟随设计结果。`schema: FormSchema`、`config: DesignerConfig` 必填，`icons?: IconCatalog<Component>` 为属性面板、画布和预览提供图标。主题和语言由上层 `ConfigProvider` 提供。
 
-| 接口                                 | 类型和行为                                                                                                                       |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `update:schema(schema)`              | `FormSchema` 更新，供 `v-model:schema` 使用。                                                                                    |
-| `change(schema)`                     | 同步通知 Schema 变化。初次恢复的缓存内容与传入值不同时也会通知。                                                                 |
-| `preview-submit({ value, outcome })` | 预览提交，`value` 为数据快照，通过 `outcome.valid` 判断是否通过。`outcome.errors` 含 `path: string[]`、`message` 和可选 `kind`。 |
-| `scrollToSelected(options?)`         | `FormDesignerExpose` 上的方法。`CanvasScrollToOptions` 可设置 `behavior`、`block`、`inline`。返回是否找到可滚动定位的选中节点。  |
+| 接口                                 | 类型和行为                                                                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `update:schema(schema)`              | `FormSchema` 更新，供 `v-model:schema` 使用。                                                                                   |
+| `change(schema)`                     | 同步通知 Schema 变化。初次恢复的缓存内容与传入值不同时也会通知。                                                                |
+| `preview-submit({ value, outcome })` | 预览提交校验通过后提供数据快照和校验结果。                                                                                      |
+| `scrollToSelected(options?)`         | `FormDesignerExpose` 上的方法。`CanvasScrollToOptions` 可设置 `behavior`、`block`、`inline`。返回是否找到可滚动定位的选中节点。 |
 
 ## `useDesigner()` 与 `DesignerApi`
 
@@ -80,7 +81,7 @@ const api: DesignerApi = useDesigner(designer)
 
 ## 自定义预览
 
-`previewComponent` 会接收 `schema`、`fields`、`device`、`disabled`、`actions`、`expressionFunctions`、`dataSourceResolver`、`scriptRuntime` 和 `modelValue`。包装 `FormRenderer` 时保留这些输入并转发 `update:modelValue` 及 `submit(value, outcome)`。透传 `dataSourceResolver` 可复用画布的数据源请求和缓存。保持包装器处于宿主的语言和图标配置范围内。
+`previewComponent` 会接收 `schema`、`fields`、`device`、`disabled`、`actions`、`expressionFunctions`、`dataSources`、`dataSourceProvider`、`dataSourceResolver`、`scriptRuntime` 和 `modelValue`。包装 `FormRenderer` 时保留这些输入并转发 `update:modelValue`、`submit(value)` 和 `validate-failed(outcome)`。透传 `dataSourceResolver` 可复用画布的数据源请求和缓存。保持包装器处于宿主的语言和图标配置范围内。
 
 要支持预览工具栏，包装器应暴露 `submit()`、`validate()` 和 `reset()`，返回值沿用 [FormRendererExpose](./renderer.md#实例与脚本方法)。社区版不支持打印。配置自定义预览时，设计器隐藏内置打印入口。
 

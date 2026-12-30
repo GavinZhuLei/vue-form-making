@@ -46,6 +46,6 @@ import OrderFormDemo from './form-making-demo/index.vue'
 
 - [共享注册](../../assets/vue/form-config.ts)调用 `defineConfig({ fields, palette, actions, expressionFunctions })`。设计页使用 `<FormDesigner v-model:schema="schema" :config="config" />`，并为设计器容器设置明确的高度。
 - [示例页面](../../assets/vue/index.vue)用 `JSON.stringify()` 导出 Schema。导入时先检查 [Schema、字段注册和字段结构](./api/fields.md#默认模板与实例)，全部通过才替换当前表单。业务应用可以把 JSON 保存到自己的接口或存储。示例关闭设计器的 localStorage 缓存，加载时以显式传入的 Schema 为准。
-- 填写页把同一份字段、动作和函数列表传给 `FormRenderer`。`v-model` 绑定填写数据，`submit` 事件处理校验后的结果。按项目需求调用表单实例的 `submit()`，将通过校验的数据交给业务接口。
+- 填写页把同一份字段、动作和函数列表传给 `FormRenderer`。`v-model` 绑定填写数据，`submit` 事件处理校验后的结果。调用一次 `submit()` 即可完成校验。用 `@submit` 接收提交数据，用 `@validate-failed` 读取错误。按钮配置了「提交表单」动作时，两端都要注册 `submitAction`。
 
 设计器和填写页的完整参数、事件与方法见 [API 参考](./api/README.md)。如有自己的语言配置，按[宿主语言指南](./localization.md)把它传给设计器和填写页。可以先查[内置能力](../catalog.md)，再按需[新增物料](./materials.md)或[扩展属性、动作和公式](./extensions.md)。

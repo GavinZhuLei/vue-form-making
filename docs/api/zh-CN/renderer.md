@@ -16,6 +16,7 @@
 | `icons`               | 可选 `IconCatalog<Component>`。省略时可继承上层图标目录。                        |
 | `actions`             | 可选 `ActionDefinition[]`。省略时没有注册动作。                                  |
 | `expressionFunctions` | 可选 `readonly ExpressionFunctionDefinition[]`。显式传入可在表达式中使用的函数。 |
+| `dataSources`         | 可选 `readonly DataSource[]`。传入设计器注册的列表，表单内同 ID 的数据源优先。   |
 | `dataSourceProvider`  | 可选 `DataSourceProvider`，配置请求能力和超时。                                  |
 | `dataSourceResolver`  | 可选 `DataSourceResolver`。自定义预览可转发设计器提供的 resolver，复用加载结果。 |
 | `scriptRuntime`       | 可选 `ScriptRuntime`。宿主为脚本动作、脚本校验及 HTTP 脚本提供执行器。           |
@@ -23,13 +24,24 @@
 | 事件                     | 载荷和时机                                                                                                                                         |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `update:modelValue`      | `(value: Model)`，同步填写数据和运行时更新。                                                                                                       |
-| `submit`                 | `(value: Partial<Model>, outcome: ValidateOutcome)`，提交尝试的校验完成后发出。仅在 `outcome.valid` 时将数据交给业务接口。                         |
+| `submit`                 | `(value: Partial<Model>)`，仅提交校验通过后触发。                                                                                                  |
+| `validate-failed`        | `(outcome: ValidateOutcome)`，整表校验失败时触发。                                                                                                 |
 | `event-error`            | `{ source?: 'form', fieldId?: string, event: string, actionId?: string, message: string }`，运行时事件诊断。                                       |
 | `state-expression-error` | `{ fieldId, property: 'hidden' \| 'disabled', scopePath: Array<string \| null>, diagnostics: ExpressionDiagnostic[] }`，隐藏或禁用表达式求值失败。 |
 
 条件必填的求值错误写入宿主控制台。
 
-`ValidateOutcome` 为 `{ valid: boolean, errors: ValidationError[] }`。`ValidationError` 的 `path` 为 `string[]`，`message` 为字符串，`kind` 为校验规则种类或 `dataSource`。表单事件 `ready` 在初始化动态值后运行，`reset`、`change` 是 Schema 内的事件名。[事件配置](./extensions.md#动作)
+`ValidateOutcome` 为 `{ valid: boolean, errors: ValidationError[] }`。`ValidationError` 的 `path` 为 `string[]`，`message` 为字符串，`kind` 为校验规则种类或 `dataSource`。表单事件 `ready` 在初始化动态值后运行，`reset`、`change`、`submit`、`validateFailed` 是 Schema 内的事件名。[事件配置](./extensions.md#动作)
+
+### 提交按钮的执行顺序
+
+在设计器和填写页注册 `submitAction` 后，可将它配置到按钮的点击事件。动作调用 `submit()`，无需先调用 `validate()`。
+
+- 校验通过后，先执行 `form.events.submit`，再触发 `@submit(value)`，然后继续按钮后续动作。`value` 是按字段提交配置过滤的校验快照。
+- 校验失败后，先执行 `form.events.validateFailed`，再触发 `@validate-failed(outcome)`，并结束按钮动作链。正常校验失败不触发 `event-error`。
+- 表单事件动作可通过 `$event.value` 读取对应的提交快照或校验结果。渲染器等待动作完成，但不会等待 Vue 监听器内的保存请求。
+
+单独调用 `validate()` 也会通知整表校验失败。单字段校验不会触发上述事件。升级时将原来依赖 `submit` 第二个参数的错误处理移到 `@validate-failed`。
 
 ## 实例与脚本方法
 
@@ -47,7 +59,7 @@
 | `setHidden(target, hidden)`、`setDisabled(target, disabled)` | 按路径或 ID 设置运行时隐藏或禁用，可定位单行，或以省略索引的路径覆盖整列。重置会清除这些运行时覆盖。              |
 | `reset()`                                                    | 恢复初始值及运行时状态，清理校验错误。                                                                            |
 | `validate()`                                                 | 实例返回 `Promise<ValidateOutcome>`，执行全表校验。                                                               |
-| `submit()`                                                   | 实例返回 `Promise<ValidateOutcome>`，校验后发出 `submit`。                                                        |
+| `submit()`                                                   | 实例返回 `Promise<ValidateOutcome>`，校验通过后发出 `submit`。                                                    |
 | `refreshDynamicValues()`                                     | 重新计算当前表单或草稿中启用的动态值，返回 `void` 或 `Promise<void>`。                                            |
 | `requestDataSource(id)`                                      | 强制加载已配置的数据源并返回 `Promise<JsonValue>`。                                                               |
 | `setValue({ id }, value)`                                    | `RendererFormApi` 按 Schema 节点 ID 写入 JSON 值；共享子表层级使用当前行，其他层级更新所有已有记录。              |

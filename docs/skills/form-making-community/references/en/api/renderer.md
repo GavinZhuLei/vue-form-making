@@ -16,20 +16,32 @@ Import from `@form-making/renderer`. `Model` is `Record<string, unknown>` or you
 | `icons`               | Optional `IconCatalog<Component>`. Can inherit a parent catalog.                                               |
 | `actions`             | Optional `ActionDefinition[]`. Omission means no registered actions.                                           |
 | `expressionFunctions` | Optional `readonly ExpressionFunctionDefinition[]`. Explicitly declare the functions available to expressions. |
+| `dataSources`         | Optional `readonly DataSource[]`. Pass the designer’s registered list. Local entries take precedence by ID.    |
 | `dataSourceProvider`  | Optional `DataSourceProvider`, configures request handling and timeouts.                                       |
 | `dataSourceResolver`  | Optional `DataSourceResolver`. A custom preview can forward the designer's resolver to share loaded results.   |
 | `scriptRuntime`       | Optional `ScriptRuntime`. Host executor for action scripts, script validation, and HTTP scripts.               |
 
-| Event                    | Payload and timing                                                                                                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `update:modelValue`      | `(value: Model)`, synchronizes entered data and runtime updates.                                                                                                                   |
-| `submit`                 | `(value: Partial<Model>, outcome: ValidateOutcome)`, emitted when a submission attempt completes validation. Send the payload to the application API when `outcome.valid` is true. |
-| `event-error`            | `{ source?: 'form', fieldId?: string, event: string, actionId?: string, message: string }`, a runtime event diagnostic.                                                            |
-| `state-expression-error` | `{ fieldId, property: 'hidden' \| 'disabled', scopePath: Array<string \| null>, diagnostics: ExpressionDiagnostic[] }` for errors evaluating hidden or disabled expressions.       |
+| Event                    | Payload and timing                                                                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `update:modelValue`      | `(value: Model)`, synchronizes entered data and runtime updates.                                                                                                             |
+| `submit`                 | `(value: Partial<Model>)` on valid submission only.                                                                                                                          |
+| `validate-failed`        | `(outcome: ValidateOutcome)` on failed whole-form validation.                                                                                                                |
+| `event-error`            | `{ source?: 'form', fieldId?: string, event: string, actionId?: string, message: string }`, a runtime event diagnostic.                                                      |
+| `state-expression-error` | `{ fieldId, property: 'hidden' \| 'disabled', scopePath: Array<string \| null>, diagnostics: ExpressionDiagnostic[] }` for errors evaluating hidden or disabled expressions. |
 
 Errors evaluating conditional required rules are reported to the host console.
 
-`ValidateOutcome` is `{ valid: boolean, errors: ValidationError[] }`. A `ValidationError` has a `path: string[]`, a `message`, and a `kind` equal to a validation rule kind or `dataSource`. Form Schema events use the `ready`, `reset`, and `change` keys. `ready` runs after initial dynamic values settle. [Event configuration](./extensions.md#actions)
+`ValidateOutcome` is `{ valid: boolean, errors: ValidationError[] }`. A `ValidationError` has a `path: string[]`, a `message`, and a `kind` equal to a validation rule kind or `dataSource`. Form Schema events use the `ready`, `reset`, `change`, `submit`, and `validateFailed` keys. `ready` runs after initial dynamic values settle. [Event configuration](./extensions.md#actions)
+
+### Submit button execution order
+
+Register `submitAction` in both the designer and the renderer and assign it to the button’s click event. It calls `submit()`, which already validates the form.
+
+- On success, the renderer runs `form.events.submit`, emits `@submit(value)`, then continues the button’s actions. The payload is the validated snapshot filtered by field submission settings.
+- On failure, the renderer runs `form.events.validateFailed`, emits `@validate-failed(outcome)`, then stops the button’s actions. Ordinary validation failures do not emit `event-error`.
+- Form actions read the payload or validation result from `$event.value`. The renderer waits for these actions to finish. It does not wait for save requests in Vue listeners.
+
+Standalone `validate()` also reports whole-form failures. Single-field checks emit neither event. When upgrading, move failure handling from the second argument of `submit` to `@validate-failed`.
 
 ## Instance and script methods
 
@@ -47,7 +59,7 @@ Import `FieldTarget` and `FieldConfigResult<T>` from `@form-making/core`. A targ
 | `setHidden(target, hidden)`, `setDisabled(target, disabled)` | Override runtime state by path or ID. Target one row with an index or all rows through a path with no index. Reset clears overrides.                                           |
 | `reset()`                                                    | Restore initial values and runtime state, and clear validation errors.                                                                                                         |
 | `validate()`                                                 | Validate all fields. The component method returns `Promise<ValidateOutcome>`.                                                                                                  |
-| `submit()`                                                   | Validate and emit `submit`. The component method returns `Promise<ValidateOutcome>`.                                                                                           |
+| `submit()`                                                   | Emit `submit` only on success. The component method returns `Promise<ValidateOutcome>`.                                                                                        |
 | `refreshDynamicValues()`                                     | Recalculate enabled dynamic values in the current form or draft. Returns `void` or `Promise<void>`.                                                                            |
 | `requestDataSource(id)`                                      | Force load a configured source and return `Promise<JsonValue>`.                                                                                                                |
 | `setValue({ id }, value)`                                    | `RendererFormApi` writes a JSON value by Schema node ID. Shared subform levels use the current row. Other levels update existing rows.                                         |

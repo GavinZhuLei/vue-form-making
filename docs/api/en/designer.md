@@ -17,6 +17,7 @@ Import `defineConfig(config: DesignerConfig): DesignerConfig` from `@form-making
 | `schemaCache.enabled`           | `boolean`, defaults to `true`                                             | Valid local cache can supply the initial Schema. Set `false` for host-managed persistence.                                                                     |
 | `schemaCache.key`               | `string`, defaults to `form-making:designer:schema:v1`                    | Browser localStorage key.                                                                                                                                      |
 | `styleSystem`                   | `StyleSystemConfig`, built-in catalog by default                          | Override style panel groups and properties. [Styles](./extensions.md#styles)                                                                                   |
+| `dataSources`                   | Optional `readonly DataSource[]`                                          | Host-provided sources. The built-in preview receives this list automatically.                                                                                  |
 | `dataSourceProvider`            | Optional `DataSourceProvider`                                             | `fetch?: typeof globalThis.fetch` and `timeoutMs?: number`. Defaults to global `fetch` and `30_000` milliseconds. [Data sources](./extensions.md#data-sources) |
 | `scripts.runtime`               | Optional `ScriptRuntime`                                                  | Provides execution and host APIs for action scripts, validation, and HTTP stages. [Scripts](./extensions.md#script-runtime)                                    |
 | `behavior.selectAfterDrag`      | `boolean`, defaults to `true`                                             | Select the field after a drop.                                                                                                                                 |
@@ -46,7 +47,7 @@ Import from `@form-making/designer`. Give the surrounding container an explicit 
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `update:schema(schema)`              | A `FormSchema` update for `v-model:schema`.                                                                                                                  |
 | `change(schema)`                     | Notification of a Schema change. Also emitted when a restored cache differs from the supplied Schema.                                                        |
-| `preview-submit({ value, outcome })` | Preview submission with a data snapshot. Read `outcome.valid` to check validity. Errors include `path: string[]`, `message`, and optional `kind`.            |
+| `preview-submit({ value, outcome })` | A valid preview submission provides the payload snapshot and validation result.                                                                              |
 | `scrollToSelected(options?)`         | Method on `FormDesignerExpose`. `CanvasScrollToOptions` supports `behavior`, `block`, and `inline`. Returns whether a selected node was found for scrolling. |
 
 ## `useDesigner()` and `DesignerApi`
@@ -80,7 +81,7 @@ Check `result.ok` after calling `setSchema()`. On success, `result.value` contai
 
 ## Custom preview
 
-`previewComponent` receives `schema`, `fields`, `device`, `disabled`, `actions`, `expressionFunctions`, `dataSourceResolver`, `scriptRuntime`, and `modelValue`. When wrapping `FormRenderer`, forward those inputs and relay `update:modelValue` and `submit(value, outcome)`. Forward `dataSourceResolver` to share the canvas's data source requests and cache. Keep the wrapper inside the host's locale and icon configuration.
+`previewComponent` receives `schema`, `fields`, `device`, `disabled`, `actions`, `expressionFunctions`, `dataSources`, `dataSourceProvider`, `dataSourceResolver`, `scriptRuntime`, and `modelValue`. When wrapping `FormRenderer`, forward those inputs and relay `update:modelValue`, `submit(value)`, and `validate-failed(outcome)`. Forward `dataSourceResolver` to share the canvas's data source requests and cache. Keep the wrapper inside the host's locale and icon configuration.
 
 Expose `submit()`, `validate()`, and `reset()` to support the preview toolbar. See [FormRendererExpose](./renderer.md#instance-and-script-methods) for return values. The Community edition has no printing support. With a custom preview, the designer hides its built-in print entry.
 

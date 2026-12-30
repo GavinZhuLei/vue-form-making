@@ -29,7 +29,7 @@ import { ref } from 'vue'
 import { defineConfig, type FormSchema } from '@form-making/core'
 import { FormDesigner } from '@form-making/designer'
 import enUS from '@form-making/designer/locale/en-US'
-import { FormRenderer, type FormRendererExpose, type ValidateOutcome } from '@form-making/renderer'
+import { FormRenderer, type FormRendererExpose } from '@form-making/renderer'
 import { inputField } from '@form-making/shadcn'
 import { ConfigProvider } from '@form-making/ui'
 
@@ -45,8 +45,8 @@ const values = ref<Record<string, unknown>>({})
 const renderer = ref<FormRendererExpose | null>(null)
 const submitted = ref<Record<string, unknown>>()
 
-function onSubmit(data: Record<string, unknown>, outcome: ValidateOutcome) {
-  submitted.value = outcome.valid ? data : undefined
+function onSubmit(data: Record<string, unknown>) {
+  submitted.value = data
 }
 </script>
 
@@ -61,6 +61,7 @@ function onSubmit(data: Record<string, unknown>, outcome: ValidateOutcome) {
       :schema="schema"
       :fields="fields"
       @submit="onSubmit"
+      @validate-failed="submitted = undefined"
     />
     <button type="button" @click="renderer?.submit()">Submit</button>
     <pre v-if="submitted">{{ JSON.stringify(submitted, null, 2) }}</pre>
@@ -73,7 +74,7 @@ function onSubmit(data: Record<string, unknown>, outcome: ValidateOutcome) {
 - `defineConfig({ fields, palette })` configures the designer. `fields` registers the supported field types, and `palette` controls which materials appear and in what order.
 - `defineField()` defines a reusable field type with its control, default template, and editable properties. Check the built-in catalog and choose a unique `type` before adding a new field.
 - `v-model:schema` holds the current form definition. Save it as JSON in your application. When loading a form, parse the JSON and run [Schema and field structure validation](./en/fields.md#default-templates-and-instances).
-- The renderer's `v-model` contains entered values. The `submit` event provides a payload and validation outcome. Check `outcome.valid` before calling your application's save API.
+- `@submit` provides the validated payload. Use `@validate-failed` for whole-form validation errors.
 - Pass the corresponding actions, formulas, data source providers, or scripts to both the designer and fill page when your form uses them. See the chapters above for their parameters.
 
 Public exports and Community capabilities can vary by SDK version. Consult the installed package declarations and the edition notes in each chapter.

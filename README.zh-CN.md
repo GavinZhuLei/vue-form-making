@@ -132,12 +132,15 @@ const config = defineConfig({
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { FormSchema } from '@form-making/core'
-import { FormRenderer, type FormRendererExpose } from '@form-making/renderer'
+import { FormRenderer, type FormRendererExpose, type ValidateOutcome } from '@form-making/renderer'
 import { fields } from './form-fields'
 
 defineProps<{ schema: FormSchema }>()
 
-const emit = defineEmits<{ submit: [data: Record<string, unknown>] }>()
+const emit = defineEmits<{
+  submit: [data: Record<string, unknown>]
+  'validate-failed': [outcome: ValidateOutcome]
+}>()
 const renderer = ref<FormRendererExpose | null>(null)
 const values = ref<Record<string, unknown>>({})
 </script>
@@ -148,11 +151,14 @@ const values = ref<Record<string, unknown>>({})
     v-model="values"
     :schema="schema"
     :fields="fields"
-    @submit="(data, outcome) => outcome.valid && emit('submit', data)"
+    @submit="(data) => emit('submit', data)"
+    @validate-failed="(outcome) => emit('validate-failed', outcome)"
   />
   <button type="button" @click="renderer?.submit()">提交</button>
 </template>
 ```
+
+`submit()` 会执行整表校验。校验通过后在 `@submit` 中保存数据，失败时通过 `@validate-failed` 读取错误。若使用设计器配置的提交按钮，请在设计器和渲染器中注册同一份包含 `submitAction` 的动作列表。
 
 ## API 参考
 

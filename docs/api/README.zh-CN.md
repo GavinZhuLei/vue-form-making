@@ -29,7 +29,7 @@ import { ref } from 'vue'
 import { defineConfig, type FormSchema } from '@form-making/core'
 import { FormDesigner } from '@form-making/designer'
 import zhCN from '@form-making/designer/locale/zh-CN'
-import { FormRenderer, type FormRendererExpose, type ValidateOutcome } from '@form-making/renderer'
+import { FormRenderer, type FormRendererExpose } from '@form-making/renderer'
 import { inputField } from '@form-making/shadcn'
 import { ConfigProvider } from '@form-making/ui'
 
@@ -45,8 +45,8 @@ const values = ref<Record<string, unknown>>({})
 const renderer = ref<FormRendererExpose | null>(null)
 const submitted = ref<Record<string, unknown>>()
 
-function onSubmit(data: Record<string, unknown>, outcome: ValidateOutcome) {
-  submitted.value = outcome.valid ? data : undefined
+function onSubmit(data: Record<string, unknown>) {
+  submitted.value = data
 }
 </script>
 
@@ -61,6 +61,7 @@ function onSubmit(data: Record<string, unknown>, outcome: ValidateOutcome) {
       :schema="schema"
       :fields="fields"
       @submit="onSubmit"
+      @validate-failed="submitted = undefined"
     />
     <button type="button" @click="renderer?.submit()">提交</button>
     <pre v-if="submitted">{{ JSON.stringify(submitted, null, 2) }}</pre>
@@ -73,7 +74,7 @@ function onSubmit(data: Record<string, unknown>, outcome: ValidateOutcome) {
 - `defineConfig({ fields, palette })` 配置设计器。`fields` 注册可识别的字段类型，`palette` 决定物料库展示和顺序。
 - `defineField()` 定义一种可复用字段，包含控件、默认模板和可编辑属性。新增独立字段前，先查内置能力并确认 `type` 唯一。
 - `v-model:schema` 保存具体表单。业务页面可将 Schema 序列化为 JSON，导入时先解析，再执行 [Schema 校验和字段结构校验](./zh-CN/fields.md#默认模板与实例)。
-- `FormRenderer` 的 `v-model` 保存填写值，`submit` 事件提供提交数据和校验结果。调用业务保存接口时先检查 `outcome.valid`。
+- `@submit` 只在校验通过后提供提交数据。通过 `@validate-failed` 获取整表校验错误。
 - 使用动作、公式、数据源或脚本时，分别给设计器和填写页传入同一份宿主能力，具体参数见上面的章节。
 
 不同 SDK 版本的公开导出和社区能力可能不同。查看与项目实际安装版本对应的类型声明和章节里的社区版说明。

@@ -100,9 +100,8 @@ function loadSchema() {
         :fields="designerConfig.fields"
         :actions="designerConfig.actions"
         :expression-functions="designerConfig.expressionFunctions"
-        @submit="
-          (data, outcome) => (submitted = outcome.valid ? JSON.stringify(data, null, 2) : '')
-        "
+        @submit="(data) => (submitted = JSON.stringify(data, null, 2))"
+        @validate-failed="submitted = ''"
       />
       <Button @click="renderer?.submit()">{{ messages.submit }}</Button>
       <pre v-if="submitted" role="status">{{ submitted }}</pre>

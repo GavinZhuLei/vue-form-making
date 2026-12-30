@@ -20,7 +20,7 @@
 
 `ActionValidationContext` 公开 `schema`、`targets`、`node?`、`fields?`、`source?`、`locale?`、`api?`、`translate?`、`resultVariables?`。`ActionTarget` 是 `{ id, label, bound }`；`ActionValidationMessage` 是传给 `translate` 的校验消息键。`ActionEditorContext` 增加 `scriptContext`；`ActionParameterContext` 再增加 `params`、`name`、`value`。`ActionExecutionContext` 提供 `form`、`actionId`、`signal?`、`field?`、`event`、`results?`、物化后的 `api`、`validation` 与 `runScript(code, actionId)`。事件携带 `type`、`value`、`previousValue`、可选 `path`。
 
-`FieldEventAction` 保存 `{ id, type, params, condition?, onError? }`。`condition` 是布尔表达式源码，`onError` 支持 `stop` / `continue`，默认停止动作链。`FieldEventConfig` 为 `{ actions: FieldEventAction[] }`。`FORM_EVENT_NAMES` 为 `ready`、`reset`、`change`（`FormEventName`），`FormEvents` 从它们映射到事件配置。字段事件名来自字段定义。`EventSource` 为 `{ kind: 'form' }` 或 `{ kind: 'field', fieldId }`。
+`FieldEventAction` 保存 `{ id, type, params, condition?, onError? }`。`condition` 是布尔表达式源码，`onError` 支持 `stop` / `continue`，默认停止动作链。`FieldEventConfig` 为 `{ actions: FieldEventAction[] }`。`FORM_EVENT_NAMES` 为 `ready`、`reset`、`change`、`submit`、`validateFailed`（`FormEventName`），`FormEvents` 从它们映射到事件配置。字段事件名来自字段定义。`EventSource` 为 `{ kind: 'form' }` 或 `{ kind: 'field', fieldId }`。
 
 - `isFieldEventConfig(value)` 检查单个事件配置。`collectEventBindings(schema)` 返回 `EventBinding[]`，每项有 `source`、`event`、`config`。`readEventConfig(schema, source, event)` 查找配置。`updateEventConfig(schema, source, event, config)` 返回新 Schema，传 `undefined` 可删除配置。
 - `validateActionParams(definition, params, context)` 校验 JSON、必填和定义的 `validate`。`createActionExecutor(actions?, { expressionFunctions? })` 返回 `ActionExecutor`，其 `execute(action, context)` 处理单个动作（参数校验、条件和执行）。`ActionExecutorOptions` 控制可用公式列表。宿主按表单配置注册动作；示例见[扩展指南](../extensions.md#事件和动作)。
@@ -43,6 +43,8 @@
 向设计器 `expressionFunctions` 和渲染器同名 prop 显式传入同一列表。内置函数与单独导出见[公式签名](../../builtin-api.md)。
 
 ## 数据源
+
+调用 `mergeDataSources(registered?, local?)` 合并注册列表与表单列表。两个参数均为 `readonly DataSource[]`，默认空数组。同 ID 的表单副本完整替换注册项，表单独有项追加到末尾。函数校验两份列表及合并后的名称冲突，返回新的 `DataSource[]`，不写回 Schema。
 
 `FormSchema.dataSources` 保存 `DataSource[]`，每项的 `id` 和 `name` 唯一。`DataSourceBase` 包含 `id`、`name`，可用 `createDataSourceId()` 生成 ID。`JsonValue` 表示 JSON 可序列化的数据。
 

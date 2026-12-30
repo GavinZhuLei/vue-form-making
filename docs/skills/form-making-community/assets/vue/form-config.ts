@@ -1,5 +1,5 @@
 import { defineConfig, type FormSchema } from '@form-making/core'
-import { builtinExpressionFunctions, showMessageAction } from '@form-making/renderer'
+import { builtinExpressionFunctions, showMessageAction, submitAction } from '@form-making/renderer'
 import { buttonField, numberInputField } from '@form-making/shadcn'
 import { doubleFunction, fillOrderReference } from './extensions'
 import { demoMessages, demoText, type DemoLanguage } from './locale'
@@ -30,7 +30,7 @@ export function createDesignerConfig(language: DemoLanguage) {
         fields: [numberInputField.type, buttonField.type],
       },
     ],
-    actions: [showMessageAction, fillOrderReference],
+    actions: [showMessageAction, submitAction, fillOrderReference],
     expressionFunctions: [...builtinExpressionFunctions, doubleFunction],
     schemaCache: { enabled: false },
   })
