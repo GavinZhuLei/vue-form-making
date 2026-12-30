@@ -91,6 +91,40 @@ function packages(preflight: boolean): Package[] {
   })
 }
 
+function versionsChanged(batch: Package[]) {
+  const before = process.env.BEFORE
+  assert(before && /^[0-9a-f]{40}$/.test(before), '缺少有效的推送前提交')
+  if (/^0+$/.test(before)) return false
+
+  // 比较整次推送的两个端点，忽略仅修改依赖或描述的提交。
+  const files = batch.map(({ name }) => 'packages/' + name.split('/')[1] + '/package.json')
+  const diff = execFileSync(
+    'git',
+    ['diff', '--name-only', '--diff-filter=M', before, 'HEAD', '--', ...files],
+    {
+      encoding: 'utf8',
+    },
+  )
+  const modified = new Set(diff.split('\n'))
+
+  const changed = batch.some(({ name, version }, index) => {
+    const path = files[index]!
+    if (!modified.has(path)) return false
+
+    const previous = JSON.parse(
+      execFileSync('git', ['show', before + ':' + path], { encoding: 'utf8' }),
+    )
+    if (previous.version === version) return false
+
+    console.log(name, previous.version, '→', version)
+
+    return true
+  })
+  if (!changed) console.log('未检测到包版本变化，跳过 npm 发布')
+
+  return changed
+}
+
 export function verify(batch: Package[]) {
   assert.deepEqual(
     readdirSync('dist/npm')
@@ -285,15 +319,22 @@ export async function releaseBatch(batch: Package[]) {
   }
 }
 
+async function needsPublish(batch: Package[]) {
+  const { uploads, promotions } = await plan(batch)
+  const changed = uploads.length + promotions.length > 0
+  console.log(changed ? '需要发布或更新 latest' : '版本及标签未变化')
+
+  return changed
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const mode = process.argv[2]
-  const batch = packages(mode === 'plan')
-  if (mode === 'plan') {
-    const { uploads, promotions } = await plan(batch)
-    const changed = uploads.length + promotions.length > 0
+  const batch = packages(mode === 'plan' || mode === 'versions')
+  if (mode === 'versions' || mode === 'plan') {
+    const changed = mode === 'versions' ? versionsChanged(batch) : await needsPublish(batch)
+
     if (process.env.GITHUB_OUTPUT)
       appendFileSync(process.env.GITHUB_OUTPUT, 'changed=' + changed + '\n')
-    console.log(changed ? '需要发布或更新 latest' : '版本及标签未变化')
   } else {
     assert(mode === 'verify' || mode === 'publish')
     verify(batch)

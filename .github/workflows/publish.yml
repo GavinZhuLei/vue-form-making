@@ -7,24 +7,26 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: community-npm
-  cancel-in-progress: false
-
 jobs:
   build:
-    if: github.repository == 'GavinZhuLei/vue-form-making'
+    if: github.repository == 'GavinZhuLei/vue-form-making' && !github.event.deleted
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.plan.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - id: versions
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/publish.ts versions
       - id: plan
+        if: steps.versions.outputs.changed == 'true'
         run: node scripts/publish.ts plan
       - if: steps.plan.outputs.changed == 'true'
         uses: pnpm/action-setup@v6
@@ -44,6 +46,9 @@ jobs:
   publish:
     needs: build
     if: needs.build.outputs.changed == 'true'
+    concurrency:
+      group: community-npm
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: read
