@@ -260,7 +260,10 @@ const widths = computed(() => context.fields.map(columnWidth))
               :custom-row="
                 (row: Entry) => ({
                   class: row.kind === 'space' ? 'fm-ant-spacer' : undefined,
-                  style: row.kind === 'space' ? { height: row.size + 'px' } : {},
+                  style:
+                    row.kind === 'space'
+                      ? { height: row.size + 'px' }
+                      : { '--fm-virtual-row-size': row.size + 'px' },
                 })
               "
               :locale="{ emptyText: t('subForm.empty') }"
@@ -416,5 +419,9 @@ const widths = computed(() => context.fields.map(columnWidth))
 }
 :deep(.fm-ant-field-cell) {
   --fm-cell-placeholder-height: 0px;
+}
+/* 单元格待挂载时保留整行估值，挂载完成后由实际内容决定行高。 */
+.fm-ant-inline-table :deep(tr:has(> td.fm-ant-field-cell > [data-virtual-shell])) {
+  height: var(--fm-virtual-row-size);
 }
 </style>
